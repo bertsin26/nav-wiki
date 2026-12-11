@@ -1,0 +1,52 @@
+{
+  "repo_notes": [
+    {
+      "content": "This repository is a bilingual (Chinese + English) documentation site built with VitePress, not an application codebase. The real content lives in docs/zh/ and docs/en/, which are mirror images of each other. Two algorithm reproduction and adaptation entries are the core content: docs/*/entries/mt-real2sim-tutorial.md and docs/*/entries/odin-nav-stack2.md. The guide pages under docs/*/guide/ describe how to read the wiki and the fixed nine-section entry template. Generated documentation should summarise those entries, not the build tooling. Keep commands, ROS topic names, file paths, parameter names and platform codenames verbatim; do not invent numbers that are not in the source files.",
+      "author": "Manifold Tech"
+    },
+    {
+      "content": "Each entry follows a fixed nine-section order: what it is and what problem it solves, upstream source, how it works step by step, environment to reproduce, how to run, what we changed (adaptations), results (relative values only), known limitations, related entries. Preserve that order when summarising.",
+      "author": "Manifold Tech"
+    },
+    {
+      "content": "Only content that is already public may be described. Do not infer or add internal infrastructure details, site names, dataset names, IP addresses or absolute performance numbers that do not appear in the repository.",
+      "author": "Manifold Tech"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "Explain what this wiki is, who it is for, the directory layout (docs/zh, docs/en, docs/.vitepress, scripts, .github), and how to preview and build it locally."
+    },
+    {
+      "title": "MT-Real2Sim-Tutorial",
+      "purpose": "Summarise the entry in docs/zh/entries/mt-real2sim-tutorial.md and its English mirror: what it is, the Isaac Sim to ROS1 bridge pipeline, the reproduction environment, how to run it, the adaptations we made, the results and the known limitations.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Odin-Nav-Stack2 (ONS2)",
+      "purpose": "Summarise the entry in docs/zh/entries/odin-nav-stack2.md and its English mirror: what it is, the perception to planning to control pipeline, the environment, how to run it, the adaptations we made, the results and the known limitations.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Entry template and writing rules",
+      "purpose": "Describe the fixed nine-section entry template, the frontmatter fields, the writing rules and the list of things that must never appear, based on docs/zh/guide/style.md and docs/en/guide/style.md.",
+      "parent": "Overview"
+    },
+    {
+      "title": "How to read this wiki",
+      "purpose": "Describe the reading conventions, the nine sections and the meaning of the status badge, based on docs/zh/guide/index.md and docs/en/guide/index.md.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Theme and layout",
+      "purpose": "Describe the VitePress configuration in docs/.vitepress: base path handling, the zh and en locales, navigation generated from shared.ts, local search, the EntryMeta and Figure components, and the design tokens in theme/style.css.",
+      "parent": "Overview"
+    },
+    {
+      "title": "Checks and deployment",
+      "purpose": "Describe scripts/check-i18n.mjs and scripts/check-secrets.mjs, what they enforce, and how the GitHub Actions workflows build and publish the site to GitHub Pages.",
+      "parent": "Overview"
+    }
+  ]
+}
