@@ -2,6 +2,8 @@
 
 中英双语 Wiki，记录我们复现过、适配过的算法。VitePress 1.6.4，独立站点，不依赖任何外链 CDN。
 
+[![Ask DeepWiki](https://devin.ai/assets/askdeepwiki.png)](https://deepwiki.com/bertsin26/nav-wiki)
+
 ## 本地预览
 
 ```bash
