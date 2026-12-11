@@ -52,7 +52,7 @@ watch([lang, () => route.path], async () => {
       </a>
     </template>
 
-    <template #sidebar-nav-before>
+    <template #sidebar-nav-after>
       <p v-if="meta?.updated" class="dw-indexed">
         {{ isZh ? '最后更新' : 'Updated' }}: {{ meta.updated }}
         <span v-if="meta.commit">({{ meta.commit }})</span>

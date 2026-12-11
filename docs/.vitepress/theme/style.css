@@ -68,17 +68,30 @@
  * Nav bar: title + repo path on the left, tools on the right
  * ------------------------------------------------------------------ */
 
+/* Stack the site name over the repo name, DeepWiki-style, with the logo
+   spanning both lines. */
 .VPNavBarTitle .title {
-  font-size: 18px;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  align-items: center;
+  justify-content: start;
+  column-gap: 10px;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
   letter-spacing: -0.01em;
+}
+
+.VPNavBarTitle .title > .brand-logo {
+  grid-row: 1 / span 2;
+  grid-column: 1;
 }
 
 .brand-logo {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
-  margin-right: 10px;
 }
 
 .brand-logo__disc {
@@ -98,8 +111,9 @@
 }
 
 .dw-repo {
-  margin-left: 10px;
-  font-size: 15px;
+  grid-row: 2;
+  grid-column: 2;
+  font-size: 12px;
   font-weight: 400;
   color: var(--vp-c-text-3);
 }
@@ -168,21 +182,17 @@
 
 @media (min-width: 960px) {
   .VPSidebar {
-    padding-right: 24px;
-    padding-left: 24px;
     border-right: 1px solid var(--vp-c-divider);
-  }
-
-  .VPNavBar.has-sidebar .VPNavBarTitle .title {
-    padding: 0 24px;
   }
 }
 
 .dw-indexed {
-  margin: 0 0 12px;
-  padding: 0 10px;
+  margin: 24px 10px 0;
+  padding-top: 12px;
   font-size: 12px;
+  line-height: 1.6;
   color: var(--vp-c-text-3);
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .VPSidebar .nav .group {
@@ -243,6 +253,39 @@
 .VPSidebarItem.level-5 .items {
   padding-left: 16px;
   border-left: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Wide screens: the default theme centres the whole layout above
+ * 1440px, leaving a wide empty gutter left of the sidebar. Keep the
+ * sidebar flush against the left edge and the content right after it.
+ * ------------------------------------------------------------------ */
+
+@media (min-width: 1440px) {
+  .Layout > .VPSidebar {
+    padding-right: 32px;
+    padding-left: 32px;
+    width: var(--vp-sidebar-width);
+  }
+
+  .VPNavBar.has-sidebar .wrapper > .container > .title {
+    padding: 0 32px;
+    width: var(--vp-sidebar-width);
+  }
+
+  .VPNavBar.has-sidebar .wrapper > .container > .content {
+    padding-right: 32px;
+    padding-left: var(--vp-sidebar-width);
+  }
+
+  .VPNavBar.has-sidebar > .wrapper + .divider {
+    padding-left: var(--vp-sidebar-width);
+  }
+
+  .Layout > .VPContent.has-sidebar {
+    padding-right: 0;
+    padding-left: var(--vp-sidebar-width);
+  }
 }
 
 /* ------------------------------------------------------------------ *
