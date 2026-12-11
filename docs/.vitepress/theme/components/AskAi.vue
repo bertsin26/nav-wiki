@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import type { WikiMeta } from '../../shared'
 import { renderAnswer } from './askAiMarkdown'
@@ -11,12 +11,13 @@ const { lang, theme, page, frontmatter } = useData()
 
 const isZh = computed(() => lang.value.startsWith('zh'))
 const repo = computed(() => (theme.value as { dw?: WikiMeta }).dw?.repo ?? 'bertsin26/nav-wiki')
+const repoShort = computed(() => repo.value.split('/').pop() ?? repo.value)
 const pageTitle = computed(() => frontmatter.value.title ?? page.value.relativePath)
 
 const labels = computed(() =>
   isZh.value
     ? {
-        placeholder: `向 AI 提问关于 ${repo.value}`,
+        placeholder: `向 AI 提问关于 ${repoShort.value}`,
         ask: 'Ask',
         scopePage: '基于当前页面',
         scopeRepo: '整个 wiki',
@@ -27,7 +28,7 @@ const labels = computed(() =>
         send: '发送'
       }
     : {
-        placeholder: `Ask AI about ${repo.value}`,
+        placeholder: `Ask AI about ${repoShort.value}`,
         ask: 'Ask',
         scopePage: 'This page',
         scopeRepo: 'Whole wiki',
@@ -49,12 +50,27 @@ type Scope = 'page' | 'repo'
 
 const scope = ref<Scope>('page')
 const scopeOpen = ref(false)
+const scopeEl = ref<HTMLElement | null>(null)
 const question = ref('')
 const loading = ref(false)
 const error = ref('')
 const messages = ref<Message[]>([])
 const body = ref<HTMLElement | null>(null)
 const input = ref<HTMLTextAreaElement | null>(null)
+
+const scopeLabel = computed(() => (scope.value === 'page' ? labels.value.scopePage : labels.value.scopeRepo))
+
+function setScope(next: Scope) {
+  scope.value = next
+  scopeOpen.value = false
+}
+
+function onDocumentClick(event: MouseEvent) {
+  if (scopeOpen.value && !scopeEl.value?.contains(event.target as Node)) scopeOpen.value = false
+}
+
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 
 function autoGrow() {
   const el = input.value
@@ -64,11 +80,6 @@ function autoGrow() {
 }
 
 watch(question, () => nextTick(autoGrow))
-
-function setScope(next: Scope) {
-  scope.value = next
-  scopeOpen.value = false
-}
 
 function reset() {
   messages.value = []
@@ -216,7 +227,7 @@ async function ask() {
       ></textarea>
 
       <div class="ask-ai__bar">
-        <div class="ask-ai__scope">
+        <div ref="scopeEl" class="ask-ai__scope">
           <button
             type="button"
             class="ask-ai__scope-btn"
@@ -225,14 +236,27 @@ async function ask() {
           >
             <span aria-hidden="true">✦</span>
             {{ labels.ask }}
+            <span class="ask-ai__scope-current">{{ scopeLabel }}</span>
             <span class="ask-ai__chevron" aria-hidden="true">⌄</span>
           </button>
 
-          <div v-if="scopeOpen" class="ask-ai__scope-menu">
-            <button type="button" :class="{ active: scope === 'page' }" @click="setScope('page')">
+          <div v-if="scopeOpen" class="ask-ai__scope-menu" role="menu">
+            <button
+              type="button"
+              role="menuitem"
+              :class="{ active: scope === 'page' }"
+              @click="setScope('page')"
+            >
+              <span class="ask-ai__check" aria-hidden="true">{{ scope === 'page' ? '✓' : '' }}</span>
               {{ labels.scopePage }}
             </button>
-            <button type="button" :class="{ active: scope === 'repo' }" @click="setScope('repo')">
+            <button
+              type="button"
+              role="menuitem"
+              :class="{ active: scope === 'repo' }"
+              @click="setScope('repo')"
+            >
+              <span class="ask-ai__check" aria-hidden="true">{{ scope === 'repo' ? '✓' : '' }}</span>
               {{ labels.scopeRepo }}
             </button>
           </div>
