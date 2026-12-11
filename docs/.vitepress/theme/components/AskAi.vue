@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import type { WikiMeta } from '../../shared'
 import { renderAnswer } from './askAiMarkdown'
@@ -16,24 +16,26 @@ const pageTitle = computed(() => frontmatter.value.title ?? page.value.relativeP
 const labels = computed(() =>
   isZh.value
     ? {
-        title: 'Ask AI',
-        placeholder: '问点什么，比如：ONS2 的局部规划用的什么？',
-        send: '发送',
+        placeholder: `向 AI 提问关于 ${repo.value}`,
+        ask: 'Ask',
+        scopePage: '基于当前页面',
+        scopeRepo: '整个 wiki',
         sending: '生成中…',
-        empty: '还没有提问。',
         failed: '请求失败：',
         note: '答案由 DeepWiki（Devin）根据本仓库索引生成，可能落后于页面。',
-        close: '关闭'
+        clear: '清空对话',
+        send: '发送'
       }
     : {
-        title: 'Ask AI',
-        placeholder: 'Ask anything, e.g. what local planner does ONS2 use?',
-        send: 'Send',
+        placeholder: `Ask AI about ${repo.value}`,
+        ask: 'Ask',
+        scopePage: 'This page',
+        scopeRepo: 'Whole wiki',
         sending: 'Thinking…',
-        empty: 'No questions yet.',
         failed: 'Request failed: ',
         note: 'Answers come from DeepWiki (Devin) indexing this repository and may lag behind the pages.',
-        close: 'Close'
+        clear: 'Clear conversation',
+        send: 'Send'
       }
 )
 
@@ -43,19 +45,42 @@ interface Message {
   html?: string
 }
 
-const open = ref(false)
+type Scope = 'page' | 'repo'
+
+const scope = ref<Scope>('page')
+const scopeOpen = ref(false)
 const question = ref('')
 const loading = ref(false)
 const error = ref('')
 const messages = ref<Message[]>([])
 const body = ref<HTMLElement | null>(null)
+const input = ref<HTMLTextAreaElement | null>(null)
+
+function autoGrow() {
+  const el = input.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = `${Math.min(el.scrollHeight, 160)}px`
+}
+
+watch(question, () => nextTick(autoGrow))
+
+function setScope(next: Scope) {
+  scope.value = next
+  scopeOpen.value = false
+}
+
+function reset() {
+  messages.value = []
+  error.value = ''
+}
 
 async function scrollToBottom() {
   await nextTick()
   if (body.value) body.value.scrollTop = body.value.scrollHeight
 }
 
-/** Long answers start at the top of the panel instead of being cut off by the scroll. */
+/** Long answers start at the top of the thread instead of being cut off by the scroll. */
 async function revealAnswer() {
   await nextTick()
   const el = body.value
@@ -96,7 +121,10 @@ function extractText(raw: string): string {
 }
 
 async function askDeepWiki(q: string): Promise<string> {
-  const context = `${isZh.value ? '当前页面' : 'Current page'}: ${pageTitle.value} (${page.value.relativePath})`
+  const context =
+    scope.value === 'page'
+      ? `${isZh.value ? '当前页面' : 'Current page'}: ${pageTitle.value} (${page.value.relativePath})\n`
+      : ''
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
@@ -112,7 +140,7 @@ async function askDeepWiki(q: string): Promise<string> {
         method: 'tools/call',
         params: {
           name: 'ask_wiki_question',
-          arguments: { repoName: repo.value, question: `${context}\n${q}` }
+          arguments: { repoName: repo.value, question: `${context}${q}` }
         }
       }),
       signal: controller.signal
@@ -150,52 +178,84 @@ async function ask() {
 
 <template>
   <div class="ask-ai">
-    <button v-if="!open" class="ask-ai__fab" type="button" @click="open = true">
-      <span aria-hidden="true">✦</span>
-      {{ labels.title }}
-    </button>
-
-    <section v-else class="ask-ai__panel" role="dialog" :aria-label="labels.title">
-      <header class="ask-ai__head">
-        <span class="ask-ai__title">
+    <div v-if="messages.length || loading || error" ref="body" class="ask-ai__thread">
+      <div class="ask-ai__thread-head">
+        <span class="ask-ai__thread-title">
           <span aria-hidden="true">✦</span>
-          {{ labels.title }}
+          {{ labels.ask }}
         </span>
-        <button class="ask-ai__close" type="button" :aria-label="labels.close" @click="open = false">
-          ×
-        </button>
-      </header>
-
-      <div ref="body" class="ask-ai__body">
-        <p v-if="!messages.length" class="ask-ai__empty">{{ labels.empty }}</p>
-
-        <template v-for="(message, index) in messages" :key="index">
-          <p v-if="message.role === 'user'" class="ask-ai__msg ask-ai__msg--user">
-            {{ message.text }}
-          </p>
-          <div v-else class="ask-ai__msg ask-ai__msg--ai" v-html="message.html"></div>
-        </template>
-
-        <p v-if="loading" class="ask-ai__status">{{ labels.sending }}</p>
-        <p v-if="error" class="ask-ai__status ask-ai__status--error">{{ labels.failed }}{{ error }}</p>
+        <button type="button" class="ask-ai__clear" @click="reset">{{ labels.clear }}</button>
       </div>
+
+      <template v-for="(message, index) in messages" :key="index">
+        <p v-if="message.role === 'user'" class="ask-ai__msg ask-ai__msg--user">
+          {{ message.text }}
+        </p>
+        <div v-else class="ask-ai__msg ask-ai__msg--ai" v-html="message.html"></div>
+      </template>
+
+      <p v-if="loading" class="ask-ai__status">{{ labels.sending }}</p>
+      <p v-if="error" class="ask-ai__status ask-ai__status--error">{{ labels.failed }}{{ error }}</p>
 
       <p class="ask-ai__note">
         {{ labels.note }}
-        <a :href="`https://deepwiki.com/${repo}`" target="_blank" rel="noopener noreferrer">DeepWiki ↗</a>
+        <a :href="`https://deepwiki.com/${repo}`" target="_blank" rel="noopener noreferrer">
+          DeepWiki ↗
+        </a>
       </p>
+    </div>
 
-      <form class="ask-ai__form" @submit.prevent="ask">
-        <textarea
-          v-model="question"
-          rows="2"
-          :placeholder="labels.placeholder"
-          @keydown.enter.exact.prevent="ask"
-        ></textarea>
-        <button type="submit" :disabled="loading || !question.trim()">
-          {{ loading ? labels.sending : labels.send }}
+    <form class="ask-ai__composer" @submit.prevent="ask">
+      <textarea
+        ref="input"
+        v-model="question"
+        rows="1"
+        :placeholder="labels.placeholder"
+        @keydown.enter.exact.prevent="ask"
+        @input="autoGrow"
+      ></textarea>
+
+      <div class="ask-ai__bar">
+        <div class="ask-ai__scope">
+          <button
+            type="button"
+            class="ask-ai__scope-btn"
+            :aria-expanded="scopeOpen"
+            @click="scopeOpen = !scopeOpen"
+          >
+            <span aria-hidden="true">✦</span>
+            {{ labels.ask }}
+            <span class="ask-ai__chevron" aria-hidden="true">⌄</span>
+          </button>
+
+          <div v-if="scopeOpen" class="ask-ai__scope-menu">
+            <button type="button" :class="{ active: scope === 'page' }" @click="setScope('page')">
+              {{ labels.scopePage }}
+            </button>
+            <button type="button" :class="{ active: scope === 'repo' }" @click="setScope('repo')">
+              {{ labels.scopeRepo }}
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="ask-ai__send"
+          type="submit"
+          :disabled="loading || !question.trim()"
+          :aria-label="labels.send"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path
+              d="M12 19V5M5 12l7-7 7 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </button>
-      </form>
-    </section>
+      </div>
+    </form>
   </div>
 </template>
