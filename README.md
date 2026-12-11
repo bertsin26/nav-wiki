@@ -17,7 +17,8 @@ npm run check        # 中英结构一致性 + 脱敏扫描
 ```
 docs/
 ├── .vitepress/      # 配置、主题、共享导航数据
-├── public/          # 根路径跳转页、favicon、自绘 SVG 图
+├── public/          # favicon、自绘 SVG 图
+├── index.md         # 根路径语言入口：按浏览器语言跳 /zh/ 或 /en/
 ├── zh/              # 中文：首页、指南、条目
 └── en/              # 英文：与 zh/ 完全同构
 scripts/             # check-i18n.mjs、check-secrets.mjs

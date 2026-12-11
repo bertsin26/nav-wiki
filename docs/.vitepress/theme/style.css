@@ -250,3 +250,33 @@
 .VPHome .VPFeature {
   border-radius: var(--w-radius-card);
 }
+
+/* ------------------------------------------------------------------ *
+ * Root language gate
+ * ------------------------------------------------------------------ */
+
+.lang-gate {
+  max-width: 640px;
+  margin: 96px auto;
+  text-align: center;
+}
+
+.lang-gate ul {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  padding: 0;
+  list-style: none;
+}
+
+.lang-gate li a {
+  display: inline-block;
+  padding: 8px 20px;
+  color: var(--vp-c-brand-1);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-pill);
+}
+
+.lang-gate li a:hover {
+  background-color: var(--vp-c-bg-soft);
+}
