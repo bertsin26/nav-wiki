@@ -21,6 +21,20 @@ tags:
 
 <EntryMeta />
 
+<SourceFiles
+  :paths="[
+    'README.md',
+    'docs/architecture/ONS2_ARCHITECTURE.md',
+    'NeuPAN/neupan/neupan.py',
+    'robots/go2/robot.yaml',
+    'ros2_ws/scripts/sru_cmd_vel_relay.py',
+    'scripts/ons2_sw01.sh',
+    'scripts/ons2_go2.sh',
+    'scripts/ons2_sim_ros2.sh',
+    'docker/docker-compose.yml'
+  ]"
+/>
+
 ## What it is / what problem it solves
 
 In one sentence: ONS2 is an autonomous patrol navigation stack that runs on the Odin1 spatial sensing module and chains perception, global planning, local avoidance, chassis control and mission management into one pipeline.

@@ -1,7 +1,26 @@
+import { execFileSync } from 'node:child_process'
 import { defineConfig } from 'vitepress'
-import { nav, sidebar } from './shared'
+import type { DefaultTheme } from 'vitepress/theme'
+import { sidebar, type WikiMeta } from './shared'
 
 const base = process.env.BASE_PATH ?? '/nav-wiki/'
+
+/**
+ * The chrome shows which revision the site was built from, the way
+ * deepwiki.com shows "Last indexed: <date> (<commit>)".
+ */
+function buildMeta(): WikiMeta {
+  try {
+    const [commit = '', updated = ''] = execFileSync('git', ['log', '-1', '--format=%h %cs'], {
+      encoding: 'utf8'
+    })
+      .trim()
+      .split(' ')
+    return { repo: 'bertsin26/nav-wiki', commit, updated }
+  } catch {
+    return { repo: 'bertsin26/nav-wiki', commit: '', updated: '' }
+  }
+}
 
 /**
  * Default MiniSearch tokenisation splits on whitespace, which makes Chinese
@@ -23,6 +42,50 @@ function tokenize(text: string): string[] {
   return tokens
 }
 
+const themeConfig = {
+  siteTitle: 'Manifold Tech',
+  dw: buildMeta(),
+  search: {
+    provider: 'local',
+    options: {
+      miniSearch: { options: { tokenize } },
+      translations: {
+        button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+        modal: {
+          displayDetails: '显示详细列表',
+          resetButtonTitle: '清除查询条件',
+          backButtonTitle: '关闭搜索',
+          noResultsText: '找不到相关结果',
+          footer: {
+            selectText: '选择',
+            navigateText: '切换',
+            closeText: '关闭'
+          }
+        }
+      },
+      locales: {
+        zh: {},
+        en: {
+          translations: {
+            button: { buttonText: 'Search docs', buttonAriaLabel: 'Search docs' },
+            modal: {
+              displayDetails: 'Display detailed list',
+              resetButtonTitle: 'Clear the query',
+              backButtonTitle: 'Close search',
+              noResultsText: 'No results for',
+              footer: {
+                selectText: 'to select',
+                navigateText: 'to navigate',
+                closeText: 'to close'
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+} as DefaultTheme.Config
+
 export default defineConfig({
   base,
   lang: 'zh-CN',
@@ -43,7 +106,6 @@ export default defineConfig({
       title: 'Manifold Tech · 算法复现与适配记录',
       description: '我们复现、适配过哪些算法，怎么跑起来，改了什么，还有哪些坑。',
       themeConfig: {
-        nav: nav('zh'),
         sidebar: sidebar('zh'),
         outline: { label: '本页目录', level: [2, 3] },
         docFooter: { prev: '上一篇', next: '下一篇' },
@@ -62,7 +124,6 @@ export default defineConfig({
       description:
         'Which algorithms we reproduced and adapted, how to run them, what we changed, and what still bites.',
       themeConfig: {
-        nav: nav('en'),
         sidebar: sidebar('en'),
         outline: { label: 'On this page', level: [2, 3] },
         docFooter: { prev: 'Previous page', next: 'Next page' },
@@ -74,45 +135,5 @@ export default defineConfig({
       }
     }
   },
-  themeConfig: {
-    search: {
-      provider: 'local',
-      options: {
-        miniSearch: { options: { tokenize } },
-        translations: {
-          button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
-          modal: {
-            displayDetails: '显示详细列表',
-            resetButtonTitle: '清除查询条件',
-            backButtonTitle: '关闭搜索',
-            noResultsText: '找不到相关结果',
-            footer: {
-              selectText: '选择',
-              navigateText: '切换',
-              closeText: '关闭'
-            }
-          }
-        },
-        locales: {
-          zh: {},
-          en: {
-            translations: {
-              button: { buttonText: 'Search docs', buttonAriaLabel: 'Search docs' },
-              modal: {
-                displayDetails: 'Display detailed list',
-                resetButtonTitle: 'Clear the query',
-                backButtonTitle: 'Close search',
-                noResultsText: 'No results for',
-                footer: {
-                  selectText: 'to select',
-                  navigateText: 'to navigate',
-                  closeText: 'to close'
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  themeConfig
 })

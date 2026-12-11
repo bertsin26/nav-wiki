@@ -21,6 +21,20 @@ tags:
 
 <EntryMeta />
 
+<SourceFiles
+  :paths="[
+    'README.md',
+    'docs/architecture/ONS2_ARCHITECTURE.md',
+    'NeuPAN/neupan/neupan.py',
+    'robots/go2/robot.yaml',
+    'ros2_ws/scripts/sru_cmd_vel_relay.py',
+    'scripts/ons2_sw01.sh',
+    'scripts/ons2_go2.sh',
+    'scripts/ons2_sim_ros2.sh',
+    'docker/docker-compose.yml'
+  ]"
+/>
+
 ## 这是什么 / 解决什么问题
 
 一句话：ONS2 是跑在 Odin1 空间感知模块上的自主巡检导航栈，把"感知 → 全局规划 → 局部避障 → 底盘控制 → 任务编排"串成一条完整链路。

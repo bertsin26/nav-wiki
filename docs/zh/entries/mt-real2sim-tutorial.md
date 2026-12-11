@@ -20,6 +20,19 @@ tags:
 
 <EntryMeta />
 
+<SourceFiles
+  :paths="[
+    'README.md',
+    'start.sh',
+    'r2s2r/run_sim.py',
+    'ros1_ws/src/sim_bridge/scripts/bridge_node.py',
+    'ros1_ws/src/sim_bridge/config/bridge_params.yaml',
+    'ros1_ws/src/nav_algo/launch/nav_algo.launch',
+    'ros1_ws/src/nav_algo/config/nav_params.yaml',
+    'docker/docker-compose.yml'
+  ]"
+/>
+
 ## 这是什么 / 解决什么问题
 
 一句话：把真实场景扫描成资产，在 Isaac Sim 5.1 里跑机器人和传感器，再通过一条 TCP 桥把数据喂给 ROS1 Noetic 的导航栈，接口和实机完全一样。

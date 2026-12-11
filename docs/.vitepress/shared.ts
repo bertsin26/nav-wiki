@@ -17,6 +17,13 @@ export interface WikiEntry {
   summary: LocalizedText
 }
 
+/** Build-time facts shown in the chrome, filled in by config.ts. */
+export interface WikiMeta {
+  repo: string
+  updated: string
+  commit: string
+}
+
 /**
  * Single source of truth for navigation.
  * Adding an entry here requires adding docs/zh/entries/<slug>.md and
@@ -52,36 +59,28 @@ export const entries: WikiEntry[] = [
   }
 ]
 
-export function nav(locale: Locale) {
-  return [
-    { text: locale === 'zh' ? '首页' : 'Home', link: `/${locale}/` },
-    {
-      text: locale === 'zh' ? '指南' : 'Guide',
-      link: `/${locale}/guide/`,
-      activeMatch: `^/${locale}/guide/`
-    },
-    {
-      text: locale === 'zh' ? '算法条目' : 'Entries',
-      link: `/${locale}/entries/${entries[0].slug}`,
-      activeMatch: `^/${locale}/entries/`
-    }
-  ]
-}
-
+/**
+ * Entries come first, contributor material is kept in its own group so it
+ * never sits next to the algorithm entries.
+ */
 export function sidebar(locale: Locale) {
   return [
     {
-      text: locale === 'zh' ? '指南' : 'Guide',
-      items: guides.map((guide) => ({
-        text: guide.title[locale],
-        link: `/${locale}/guide/${guide.slug}`
-      }))
+      text: locale === 'zh' ? '概览' : 'Overview',
+      link: `/${locale}/`
     },
     {
-      text: locale === 'zh' ? '算法条目' : 'Entries',
+      text: locale === 'zh' ? '算法条目' : 'Algorithm entries',
       items: entries.map((entry) => ({
         text: entry.title[locale],
         link: `/${locale}/entries/${entry.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '贡献者指南' : 'Contributor guide',
+      items: guides.map((guide) => ({
+        text: guide.title[locale],
+        link: `/${locale}/guide/${guide.slug}`
       }))
     }
   ]

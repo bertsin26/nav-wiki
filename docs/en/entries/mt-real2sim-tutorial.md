@@ -20,6 +20,19 @@ tags:
 
 <EntryMeta />
 
+<SourceFiles
+  :paths="[
+    'README.md',
+    'start.sh',
+    'r2s2r/run_sim.py',
+    'ros1_ws/src/sim_bridge/scripts/bridge_node.py',
+    'ros1_ws/src/sim_bridge/config/bridge_params.yaml',
+    'ros1_ws/src/nav_algo/launch/nav_algo.launch',
+    'ros1_ws/src/nav_algo/config/nav_params.yaml',
+    'docker/docker-compose.yml'
+  ]"
+/>
+
 ## What it is / what problem it solves
 
 In one sentence: scanned real-world scenes go into Isaac Sim 5.1, a robot and its sensors run there, and a TCP bridge feeds the ROS1 Noetic navigation stack with exactly the same interface as the real robot.
