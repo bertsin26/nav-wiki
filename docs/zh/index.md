@@ -1,0 +1,26 @@
+---
+layout: home
+
+hero:
+  name: Manifold Tech
+  text: 算法复现与适配记录
+  tagline: 我们复现过、适配过哪些算法，怎么跑起来，改了什么，还有哪些坑。
+  actions:
+    - theme: brand
+      text: 先看阅读提示
+      link: /zh/guide/
+    - theme: alt
+      text: 直接看条目
+      link: /zh/entries/mt-real2sim-tutorial
+
+features:
+  - title: MT-Real2Sim-Tutorial
+    details: 把真实场景搬进 Isaac Sim，用和实机一样的 ROS 接口跑导航算法。
+    link: /zh/entries/mt-real2sim-tutorial
+  - title: Odin-Nav-Stack2（ONS2）
+    details: 基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。
+    link: /zh/entries/odin-nav-stack2
+  - title: 条目怎么写
+    details: 固定九节、中英一一对应，只写已经公开的内容。
+    link: /zh/guide/style
+---

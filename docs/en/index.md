@@ -1,0 +1,26 @@
+---
+layout: home
+
+hero:
+  name: Manifold Tech
+  text: Algorithm Reproduction & Adaptation Notes
+  tagline: Which algorithms we reproduced and adapted, how to run them, what we changed, and what still bites.
+  actions:
+    - theme: brand
+      text: Start with how to read
+      link: /en/guide/
+    - theme: alt
+      text: Jump to the entries
+      link: /en/entries/mt-real2sim-tutorial
+
+features:
+  - title: MT-Real2Sim-Tutorial
+    details: Run navigation algorithms in Isaac Sim through the same ROS interface as the real robot.
+    link: /en/entries/mt-real2sim-tutorial
+  - title: Odin-Nav-Stack2 (ONS2)
+    details: "Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning."
+    link: /en/entries/odin-nav-stack2
+  - title: How an entry is written
+    details: Nine fixed sections, one-to-one between Chinese and English, public content only.
+    link: /en/guide/style
+---

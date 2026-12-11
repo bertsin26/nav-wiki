@@ -1,0 +1,15 @@
+{
+  "name": "nav-wiki",
+  "private": true,
+  "type": "module",
+  "description": "Manifold Tech · 算法复现与适配记录（双语 Wiki）",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "check": "node scripts/check-i18n.mjs && node scripts/check-secrets.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

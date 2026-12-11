@@ -1,0 +1,118 @@
+import { defineConfig } from 'vitepress'
+import { nav, sidebar } from './shared'
+
+const base = process.env.BASE_PATH ?? '/nav-wiki/'
+
+/**
+ * Default MiniSearch tokenisation splits on whitespace, which makes Chinese
+ * text unsearchable. Split Han runs into single characters plus bigrams so
+ * queries like "导航" or "避障" match.
+ */
+function tokenize(text: string): string[] {
+  const tokens: string[] = []
+  for (const chunk of text.split(/[^\p{L}\p{N}]+/u)) {
+    if (!chunk) continue
+    if (/\p{Script=Han}/u.test(chunk)) {
+      const chars = [...chunk]
+      tokens.push(...chars)
+      for (let i = 0; i < chars.length - 1; i++) tokens.push(chars[i] + chars[i + 1])
+    } else {
+      tokens.push(chunk.toLowerCase())
+    }
+  }
+  return tokens
+}
+
+export default defineConfig({
+  base,
+  lang: 'zh-CN',
+  title: 'Manifold Tech',
+  description: '算法复现与适配记录 / Algorithm reproduction and adaptation notes',
+  cleanUrls: false,
+  ignoreDeadLinks: false,
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}favicon.svg` }],
+    ['meta', { name: 'og:type', content: 'website' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
+  ],
+  locales: {
+    zh: {
+      label: '简体中文',
+      lang: 'zh-CN',
+      link: '/zh/',
+      title: 'Manifold Tech · 算法复现与适配记录',
+      description: '我们复现、适配过哪些算法，怎么跑起来，改了什么，还有哪些坑。',
+      themeConfig: {
+        nav: nav('zh'),
+        sidebar: sidebar('zh'),
+        outline: { label: '本页目录', level: [2, 3] },
+        docFooter: { prev: '上一篇', next: '下一篇' },
+        darkModeSwitchLabel: '外观',
+        lightModeSwitchTitle: '切换到浅色模式',
+        darkModeSwitchTitle: '切换到深色模式',
+        sidebarMenuLabel: '菜单',
+        returnToTopLabel: '回到顶部'
+      }
+    },
+    en: {
+      label: 'English',
+      lang: 'en-US',
+      link: '/en/',
+      title: 'Manifold Tech · Algorithm Notes',
+      description:
+        'Which algorithms we reproduced and adapted, how to run them, what we changed, and what still bites.',
+      themeConfig: {
+        nav: nav('en'),
+        sidebar: sidebar('en'),
+        outline: { label: 'On this page', level: [2, 3] },
+        docFooter: { prev: 'Previous page', next: 'Next page' },
+        darkModeSwitchLabel: 'Appearance',
+        lightModeSwitchTitle: 'Switch to light theme',
+        darkModeSwitchTitle: 'Switch to dark theme',
+        sidebarMenuLabel: 'Menu',
+        returnToTopLabel: 'Return to top'
+      }
+    }
+  },
+  themeConfig: {
+    search: {
+      provider: 'local',
+      options: {
+        miniSearch: { options: { tokenize } },
+        translations: {
+          button: { buttonText: '搜索文档', buttonAriaLabel: '搜索文档' },
+          modal: {
+            displayDetails: '显示详细列表',
+            resetButtonTitle: '清除查询条件',
+            backButtonTitle: '关闭搜索',
+            noResultsText: '找不到相关结果',
+            footer: {
+              selectText: '选择',
+              navigateText: '切换',
+              closeText: '关闭'
+            }
+          }
+        },
+        locales: {
+          zh: {},
+          en: {
+            translations: {
+              button: { buttonText: 'Search docs', buttonAriaLabel: 'Search docs' },
+              modal: {
+                displayDetails: 'Display detailed list',
+                resetButtonTitle: 'Clear the query',
+                backButtonTitle: 'Close search',
+                noResultsText: 'No results for',
+                footer: {
+                  selectText: 'to select',
+                  navigateText: 'to navigate',
+                  closeText: 'to close'
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+})

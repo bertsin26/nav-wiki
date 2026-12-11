@@ -1,0 +1,53 @@
+# Manifold Tech · 算法复现与适配记录
+
+中英双语 Wiki，记录我们复现过、适配过的算法。VitePress 1.6.4，独立站点，不依赖任何外链 CDN。
+
+## 本地预览
+
+```bash
+npm install          # 慢的话：npm install --registry=https://registry.npmmirror.com
+npm run docs:dev     # http://localhost:5173/nav-wiki/zh/ 与 /nav-wiki/en/
+npm run docs:build   # 死链检查默认开启
+npm run docs:preview
+npm run check        # 中英结构一致性 + 脱敏扫描
+```
+
+## 目录
+
+```
+docs/
+├── .vitepress/      # 配置、主题、共享导航数据
+├── public/          # 根路径跳转页、favicon、自绘 SVG 图
+├── zh/              # 中文：首页、指南、条目
+└── en/              # 英文：与 zh/ 完全同构
+scripts/             # check-i18n.mjs、check-secrets.mjs
+```
+
+## 改 base path
+
+`docs/.vitepress/config.ts` 里 `base` 默认取环境变量 `BASE_PATH`，缺省是 `/nav-wiki/`：
+
+```bash
+BASE_PATH=/wiki/ npm run docs:build
+```
+
+发布到 GitHub Pages 时，workflow 会用 `actions/configure-pages` 给出的真实路径覆盖它，不需要手改。
+
+## 加一个条目
+
+1. 在 `docs/.vitepress/shared.ts` 的 `entries` 里加一条（slug + 中英标题和摘要）。
+2. 新建 `docs/zh/entries/<slug>.md` 与 `docs/en/entries/<slug>.md`，按九节模板写。
+3. 跑 `npm run check`。
+
+模板和写作规范见 `docs/zh/guide/style.md`。
+
+## 内容边界
+
+- 只写已经公开的内容：上游公开仓库 + 已推送/合并到公开仓库的改动。
+- 平台代号可以写（Go2、SW01、dobot_lumo 等）；IP、口令、场地名、数据集名、客户名、内网代码托管地址、内部项目代号一律不写。
+- 效果只写相对值，绝对数字留给上游文档。
+- `npm run check` 会扫描这些规则，命中即失败。
+
+## 图片
+
+本轮只用自绘 SVG（`docs/public/images/`），没有搬运任何外部资源。以后如果引入上游图片，先在 README 里登记出处与许可证。

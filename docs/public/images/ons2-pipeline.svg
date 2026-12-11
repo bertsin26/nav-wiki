@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-label="ONS2 navigation pipeline from Odin1 to the chassis bridge" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="720" height="520" rx="12" fill="#ffffff" />
+  <rect x="0.5" y="0.5" width="719" height="519" rx="12" fill="none" stroke="#e4e9ef" />
+
+  <rect x="16" y="20" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="51">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">Odin1</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · SLAM + relocalization (closed source)</tspan>
+  </text>
+
+  <rect x="16" y="88" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="119">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">Point cloud → 2D scan</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · pointcloud_to_laserscan</tspan>
+  </text>
+
+  <rect x="16" y="156" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="187">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">sliding_map</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · blind-spot obstacle memory</tspan>
+  </text>
+
+  <rect x="16" y="224" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="255">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">Global A*</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · map_planner, soft wall-clearance cost</tspan>
+  </text>
+
+  <rect x="16" y="292" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="323">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">NeuPAN or SRU</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · local planner (DUNE + NRMP)</tspan>
+  </text>
+
+  <rect x="16" y="360" width="430" height="52" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="30" y="391">
+    <tspan font-size="12.5" font-weight="600" fill="#1f2933">Chassis bridge</tspan>
+    <tspan font-size="11.5" fill="#52606d"> · /cmd_vel via robot.yaml profile</tspan>
+  </text>
+
+  <line x1="231" y1="72" x2="231" y2="88" stroke="#2563eb" stroke-width="2" />
+  <polygon points="231,88 226,80 236,80" fill="#2563eb" />
+  <line x1="231" y1="140" x2="231" y2="156" stroke="#2563eb" stroke-width="2" />
+  <polygon points="231,156 226,148 236,148" fill="#2563eb" />
+  <line x1="231" y1="208" x2="231" y2="224" stroke="#2563eb" stroke-width="2" />
+  <polygon points="231,224 226,216 236,216" fill="#2563eb" />
+  <line x1="231" y1="276" x2="231" y2="292" stroke="#2563eb" stroke-width="2" />
+  <polygon points="231,292 226,284 236,284" fill="#2563eb" />
+  <line x1="231" y1="344" x2="231" y2="360" stroke="#2563eb" stroke-width="2" />
+  <polygon points="231,360 226,352 236,352" fill="#2563eb" />
+
+  <rect x="470" y="20" width="234" height="130" rx="8" fill="#f7f9fb" stroke="#e4e9ef" />
+  <text x="484" y="44" font-size="12.5" font-weight="600" fill="#1f2933">mission_manager</text>
+  <text x="484" y="66" font-size="11" fill="#52606d">multi-waypoint patrol</text>
+  <text x="484" y="84" font-size="11" fill="#52606d">pause / resume / cancel</text>
+  <text x="484" y="102" font-size="11" fill="#52606d">return home / final alignment</text>
+  <text x="484" y="120" font-size="11" fill="#52606d">per-waypoint dwell</text>
+
+  <rect x="470" y="166" width="234" height="104" rx="8" fill="#f7f9fb" stroke="#e4e9ef" />
+  <text x="484" y="190" font-size="12.5" font-weight="600" fill="#1f2933">Web console :18090</text>
+  <text x="484" y="212" font-size="11" fill="#52606d">start / stop · switch policy</text>
+  <text x="484" y="230" font-size="11" fill="#52606d">pick waypoints · teleop</text>
+  <text x="484" y="248" font-size="11" fill="#52606d">record bags</text>
+
+  <line x1="446" y1="85" x2="470" y2="85" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="4 4" />
+  <line x1="446" y1="218" x2="470" y2="218" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <text x="16" y="452" font-size="12" fill="#1f2933">ROS1 Noetic (ros_ws/) and ROS2 Jazzy (ros2_ws/) share the planner core, topic names and profiles.</text>
+  <text x="16" y="474" font-size="11.5" fill="#69788d">Simulation is additive and off by default: sim_bridge_ros2 publishes /odin1/* and /clock.</text>
+  <text x="16" y="496" font-size="11.5" fill="#69788d">SRU outputs a body-frame Twist, so any chassis with a /cmd_vel bridge can use it.</text>
+</svg>

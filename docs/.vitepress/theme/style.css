@@ -1,0 +1,252 @@
+/* ------------------------------------------------------------------ *
+ * Design tokens
+ * Palette borrowed from the Manifold Tech product pages, exposed as
+ * VitePress variables so the default theme picks them up everywhere.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --w-radius-card: 15px;
+  --w-radius-img: 10px;
+  --w-radius-pill: 999px;
+  --w-radius-icon: 8px;
+  --w-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  --w-index-color: #9aa5b1;
+  --w-caption-color: #69788d;
+  --w-gradient-title: linear-gradient(to bottom left, #03045e, #023e8a, #0096c7);
+
+  --vp-font-family-base: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  --vp-font-family-mono: ui-monospace, 'Noto Sans Mono', SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: var(--w-gradient-title);
+}
+
+:root:not(.dark) {
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #0096c7;
+  --vp-c-brand-3: #023e8a;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.14);
+
+  --vp-c-text-1: #1f2933;
+  --vp-c-text-2: #4a4a4a;
+  --vp-c-text-3: #69788d;
+
+  --vp-c-bg-soft: #f7f9fb;
+  --vp-c-bg-alt: #eef1f4;
+  --vp-c-divider: #e4e9ef;
+}
+
+.dark {
+  --vp-c-brand-1: #5aa9f5;
+  --vp-c-brand-2: #38bdf8;
+  --vp-c-brand-3: #023e8a;
+  --vp-c-brand-soft: rgba(90, 169, 245, 0.16);
+
+  --w-gradient-title: linear-gradient(to bottom left, #7dd3fc, #38bdf8, #5aa9f5);
+}
+
+/* ------------------------------------------------------------------ *
+ * Headings
+ * ------------------------------------------------------------------ */
+
+.vp-doc h1 {
+  background: var(--w-gradient-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h1 .header-anchor {
+  -webkit-text-fill-color: var(--vp-c-text-3);
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc h2 {
+  margin: 44px 0 16px;
+  padding: 0 0 0 14px;
+  border-top: none;
+  border-left: 4px solid var(--vp-c-brand-1);
+}
+
+.vp-doc h3 {
+  margin: 28px 0 12px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tables, images, code
+ * ------------------------------------------------------------------ */
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-alt);
+  font-weight: 600;
+}
+
+.vp-doc tr:nth-child(2n) td {
+  background-color: var(--vp-c-bg-soft);
+}
+
+.vp-doc img {
+  border-radius: var(--w-radius-img);
+}
+
+.vp-doc .steps ol {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: wiki-step;
+}
+
+.vp-doc .steps ol > li {
+  counter-increment: wiki-step;
+  position: relative;
+  margin: 18px 0;
+  padding-left: 52px;
+}
+
+.vp-doc .steps ol > li::before {
+  content: counter(wiki-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  min-width: 34px;
+  padding: 2px 0;
+  text-align: center;
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--w-index-color);
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-icon);
+}
+
+/* ------------------------------------------------------------------ *
+ * Entry metadata card
+ * ------------------------------------------------------------------ */
+
+.entry-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px 24px;
+  margin: 24px 0 36px;
+  padding: 20px 24px;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-card);
+  box-shadow: var(--w-shadow);
+}
+
+.entry-meta__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.entry-meta__label {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-3);
+}
+
+.entry-meta__value {
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+  overflow-wrap: anywhere;
+}
+
+.entry-meta__value code {
+  font-size: 13px;
+}
+
+.entry-meta__hint {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.entry-meta__status {
+  font-weight: 600;
+}
+
+.entry-meta__status[data-status='verified'] {
+  color: #0f766e;
+}
+
+.entry-meta__status[data-status='partial'] {
+  color: #b45309;
+}
+
+.dark .entry-meta__status[data-status='verified'] {
+  color: #34d399;
+}
+
+.dark .entry-meta__status[data-status='partial'] {
+  color: #fbbf24;
+}
+
+.entry-meta__tags {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.entry-meta__tag {
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-pill);
+}
+
+/* ------------------------------------------------------------------ *
+ * Figures
+ * ------------------------------------------------------------------ */
+
+.wiki-figure {
+  margin: 28px 0;
+}
+
+.wiki-figure img {
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-img);
+}
+
+.wiki-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--w-caption-color);
+}
+
+.wiki-figure__n {
+  font-family: var(--vp-font-family-mono);
+  color: var(--w-index-color);
+}
+
+.wiki-figure__open {
+  margin-left: auto;
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+
+.wiki-figure__open:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ *
+ * Home
+ * ------------------------------------------------------------------ */
+
+.VPHome .VPFeature {
+  border-radius: var(--w-radius-card);
+}

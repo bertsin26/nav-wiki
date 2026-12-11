@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Isaac Sim container bridged to a ROS1 container over TCP" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <rect width="720" height="420" rx="12" fill="#ffffff" />
+  <rect x="0.5" y="0.5" width="719" height="419" rx="12" fill="none" stroke="#e4e9ef" />
+
+  <rect x="10" y="10" width="700" height="330" rx="12" fill="none" stroke="#9aa5b1" stroke-dasharray="6 6" />
+  <text x="24" y="32" font-size="12" fill="#69788d">Docker containers</text>
+
+  <rect x="24" y="44" width="300" height="280" rx="10" fill="#f7f9fb" stroke="#e4e9ef" />
+  <text x="40" y="68" font-size="14" font-weight="600" fill="#1f2933">Isaac Sim container</text>
+
+  <rect x="38" y="82" width="272" height="50" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="52" y="104" font-size="12.5" font-weight="600" fill="#1f2933">Robot</text>
+  <text x="52" y="122" font-size="11" fill="#52606d">kinematic_car / Spot / Go2 / RoboMaster</text>
+
+  <rect x="38" y="140" width="272" height="50" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="52" y="162" font-size="12.5" font-weight="600" fill="#1f2933">SensorSuite</text>
+  <text x="52" y="180" font-size="11" fill="#52606d">LiDAR + Camera + IMU</text>
+
+  <rect x="38" y="198" width="272" height="112" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="52" y="220" font-size="12.5" font-weight="600" fill="#1f2933">TcpBridgeServer</text>
+  <text x="52" y="242" font-size="11" fill="#52606d">send: pose + point cloud + image</text>
+  <text x="52" y="262" font-size="11" fill="#52606d">recv: /cmd_vel</text>
+  <text x="52" y="282" font-size="11" fill="#52606d">msgpack frames over TCP</text>
+
+  <line x1="330" y1="160" x2="390" y2="160" stroke="#2563eb" stroke-width="2" />
+  <polygon points="390,160 380,155 380,165" fill="#2563eb" />
+  <polygon points="330,160 340,155 340,165" fill="#2563eb" />
+  <text x="360" y="148" font-size="11.5" fill="#2563eb" text-anchor="middle">TCP :9090</text>
+
+  <rect x="396" y="44" width="300" height="280" rx="10" fill="#f7f9fb" stroke="#e4e9ef" />
+  <text x="412" y="68" font-size="14" font-weight="600" fill="#1f2933">ROS1 Noetic container</text>
+
+  <rect x="410" y="82" width="272" height="118" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="424" y="104" font-size="12.5" font-weight="600" fill="#1f2933">sim_bridge</text>
+  <text x="424" y="126" font-size="11" fill="#52606d">→ /state_estimation</text>
+  <text x="424" y="146" font-size="11" fill="#52606d">→ /registered_scan</text>
+  <text x="424" y="166" font-size="11" fill="#52606d">→ /camera/image</text>
+  <text x="424" y="186" font-size="11" fill="#52606d">→ TF map → base_link → sensor</text>
+
+  <rect x="410" y="208" width="272" height="50" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="424" y="230" font-size="12.5" font-weight="600" fill="#1f2933">nav_algo</text>
+  <text x="424" y="248" font-size="11" fill="#52606d">navigation algorithms (C++) ← /cmd_vel</text>
+
+  <rect x="410" y="266" width="272" height="48" rx="8" fill="#ffffff" stroke="#e4e9ef" />
+  <text x="424" y="288" font-size="12.5" font-weight="600" fill="#1f2933">nav_demo + RViz</text>
+  <text x="424" y="305" font-size="11" fill="#52606d">demos, tests, visualisation</text>
+
+  <text x="24" y="374" font-size="12.5" fill="#1f2933">Real robot: odin_driver replaces sim_bridge — nav_algo is unchanged.</text>
+  <text x="24" y="396" font-size="11.5" fill="#69788d">Simulation and the real robot share one ROS interface, so algorithms deploy unmodified.</text>
+</svg>
