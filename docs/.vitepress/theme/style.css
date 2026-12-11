@@ -150,7 +150,7 @@
     border-right: 1px solid var(--vp-c-divider);
   }
 
-  .VPNavBar.has-sidebar .title {
+  .VPNavBar.has-sidebar .VPNavBarTitle .title {
     padding: 0 24px;
   }
 }
@@ -243,6 +243,12 @@
   line-height: 1.35;
   letter-spacing: -0.01em;
   border: none;
+}
+
+/* The default anchor offset compensates for the default h2 padding-top,
+   which this theme removes. */
+.VPDoc .vp-doc h2 .header-anchor {
+  top: 0;
 }
 
 .vp-doc h3 {
