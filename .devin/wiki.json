@@ -11,6 +11,10 @@
     {
       "content": "Only content that is already public may be described. Do not infer or add internal infrastructure details, site names, dataset names, IP addresses or absolute performance numbers that do not appear in the repository.",
       "author": "Manifold Tech"
+    },
+    {
+      "content": "Keep the page tree exactly as listed in pages. The two algorithm entries belong under 'Algorithm entries'. Contributor workflow material (entry template, writing rules, how to add a new entry, how to read the wiki) belongs under 'Contributor guide'. VitePress configuration, theme, scripts and CI belong under 'Site internals'. Do not create any additional pages, and never place contributor or tooling pages next to the algorithm entries.",
+      "author": "Manifold Tech"
     }
   ],
   "pages": [
@@ -19,34 +23,49 @@
       "purpose": "Explain what this wiki is, who it is for, the directory layout (docs/zh, docs/en, docs/.vitepress, scripts, .github), and how to preview and build it locally."
     },
     {
+      "title": "Algorithm entries",
+      "purpose": "Introduce the two algorithms this wiki records: what each one does, why we reproduced it, and how the entries are organised. This section is the core content of the wiki.",
+      "parent": "Overview"
+    },
+    {
       "title": "MT-Real2Sim-Tutorial",
       "purpose": "Summarise the entry in docs/zh/entries/mt-real2sim-tutorial.md and its English mirror: what it is, the Isaac Sim to ROS1 bridge pipeline, the reproduction environment, how to run it, the adaptations we made, the results and the known limitations.",
-      "parent": "Overview"
+      "parent": "Algorithm entries"
     },
     {
       "title": "Odin-Nav-Stack2 (ONS2)",
       "purpose": "Summarise the entry in docs/zh/entries/odin-nav-stack2.md and its English mirror: what it is, the perception to planning to control pipeline, the environment, how to run it, the adaptations we made, the results and the known limitations.",
+      "parent": "Algorithm entries"
+    },
+    {
+      "title": "Contributor guide",
+      "purpose": "Explain how to contribute to this wiki: the fixed nine-section entry template, the writing rules, how to add a new entry, and the reading conventions. This is maintenance material, kept separate from the algorithm entries.",
       "parent": "Overview"
     },
     {
       "title": "Entry template and writing rules",
       "purpose": "Describe the fixed nine-section entry template, the frontmatter fields, the writing rules and the list of things that must never appear, based on docs/zh/guide/style.md and docs/en/guide/style.md.",
-      "parent": "Overview"
+      "parent": "Contributor guide"
     },
     {
       "title": "How to read this wiki",
       "purpose": "Describe the reading conventions, the nine sections and the meaning of the status badge, based on docs/zh/guide/index.md and docs/en/guide/index.md.",
+      "parent": "Contributor guide"
+    },
+    {
+      "title": "Site internals",
+      "purpose": "Describe how the site itself is built and published: VitePress configuration and theme, the validation scripts, and the GitHub Actions workflows. This is build tooling, kept separate from the algorithm entries.",
       "parent": "Overview"
     },
     {
       "title": "Theme and layout",
       "purpose": "Describe the VitePress configuration in docs/.vitepress: base path handling, the zh and en locales, navigation generated from shared.ts, local search, the EntryMeta and Figure components, and the design tokens in theme/style.css.",
-      "parent": "Overview"
+      "parent": "Site internals"
     },
     {
       "title": "Checks and deployment",
       "purpose": "Describe scripts/check-i18n.mjs and scripts/check-secrets.mjs, what they enforce, and how the GitHub Actions workflows build and publish the site to GitHub Pages.",
-      "parent": "Overview"
+      "parent": "Site internals"
     }
   ]
 }
