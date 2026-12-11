@@ -3,6 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute, inBrowser } from 'vitepress'
 import { computed, onMounted, watch, nextTick } from 'vue'
 import type { WikiMeta } from '../shared'
+import BrandLogo from './components/BrandLogo.vue'
 
 const { lang, theme } = useData()
 const route = useRoute()
@@ -31,6 +32,10 @@ watch([lang, () => route.path], async () => {
 
 <template>
   <DefaultTheme.Layout>
+    <template #nav-bar-title-before>
+      <BrandLogo />
+    </template>
+
     <template #nav-bar-title-after>
       <span v-if="repoShort" class="dw-repo">{{ repoShort }}</span>
     </template>
@@ -52,6 +57,10 @@ watch([lang, () => route.path], async () => {
         {{ isZh ? '最后更新' : 'Updated' }}: {{ meta.updated }}
         <span v-if="meta.commit">({{ meta.commit }})</span>
       </p>
+    </template>
+
+    <template #layout-bottom>
+      <AskAi />
     </template>
   </DefaultTheme.Layout>
 </template>

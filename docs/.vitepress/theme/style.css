@@ -1,28 +1,28 @@
 /* ------------------------------------------------------------------ *
  * Design tokens
- * Light surface, hairline borders, one blue accent — the look of
- * deepwiki.com, exposed as VitePress variables so the default theme
- * picks them up everywhere.
+ * Warm paper surface, hairline borders, one blue accent — the layout
+ * of deepwiki.com on a slightly yellow light theme, exposed as
+ * VitePress variables so the default theme picks them up everywhere.
  * ------------------------------------------------------------------ */
 
 :root {
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #f7f8fa;
-  --vp-c-bg-soft: #f3f4f6;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-divider: #e5e7eb;
-  --vp-c-gutter: #e5e7eb;
-  --vp-c-text-1: #111827;
-  --vp-c-text-2: #374151;
-  --vp-c-text-3: #6b7280;
+  --vp-c-bg: #fdfcf7;
+  --vp-c-bg-alt: #f7f5ec;
+  --vp-c-bg-soft: #f2efe4;
+  --vp-c-bg-elv: #fffefb;
+  --vp-c-divider: #e7e3d6;
+  --vp-c-gutter: #e7e3d6;
+  --vp-c-text-1: #1b1a17;
+  --vp-c-text-2: #3d3b36;
+  --vp-c-text-3: #6e6b63;
   --vp-c-brand-1: #2563eb;
   --vp-c-brand-2: #1d4ed8;
   --vp-c-brand-3: #1f6feb;
   --vp-c-brand-soft: rgba(37, 99, 235, 0.1);
-  --vp-c-default-soft: #f3f4f6;
-  --vp-nav-bg-color: #ffffff;
-  --vp-sidebar-bg-color: #ffffff;
-  --vp-code-block-bg: #f7f8fa;
+  --vp-c-default-soft: #f2efe4;
+  --vp-nav-bg-color: #fdfcf7;
+  --vp-sidebar-bg-color: #fdfcf7;
+  --vp-code-block-bg: #f7f5ec;
 
   --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
     'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
@@ -36,8 +36,8 @@
   --w-radius-img: 8px;
   --w-radius-pill: 999px;
   --w-radius-icon: 6px;
-  --w-index-color: #9aa5b1;
-  --w-caption-color: #6b7280;
+  --w-index-color: #9a9689;
+  --w-caption-color: #6e6b63;
 
   --vp-sidebar-width: 288px;
 }
@@ -72,6 +72,29 @@
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+}
+
+.brand-logo__disc {
+  fill: #225fee;
+}
+
+.brand-logo__glyph {
+  fill: #ffffff;
+}
+
+.dark .brand-logo__disc {
+  fill: #ffffff;
+}
+
+.dark .brand-logo__glyph {
+  fill: #225fee;
 }
 
 .dw-repo {
@@ -623,4 +646,244 @@
 
 .lang-gate li a:hover {
   background-color: var(--vp-c-bg-soft);
+}
+
+/* ------------------------------------------------------------------ *
+ * Ask AI
+ * ------------------------------------------------------------------ */
+
+.ask-ai {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 100;
+}
+
+.ask-ai__fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--vp-c-brand-3);
+  border: none;
+  border-radius: var(--w-radius-pill);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.ask-ai__fab:hover {
+  background-color: var(--vp-c-brand-2);
+}
+
+.ask-ai__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(620px, calc(100vh - 96px));
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-card);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.18);
+}
+
+.ask-ai__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.ask-ai__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.ask-ai__close {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--vp-c-text-3);
+  background: none;
+  border: none;
+  border-radius: var(--w-radius-icon);
+  cursor: pointer;
+}
+
+.ask-ai__close:hover {
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.ask-ai__body {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--vp-c-text-1);
+}
+
+.ask-ai__empty {
+  color: var(--vp-c-text-3);
+}
+
+.ask-ai__msg {
+  margin: 0 0 12px;
+}
+
+.ask-ai__msg--user {
+  padding: 8px 12px;
+  background-color: var(--vp-c-bg-soft);
+  border-radius: var(--w-radius-img);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ask-ai__msg--ai > *:first-child {
+  margin-top: 0;
+}
+
+.ask-ai__msg--ai > *:last-child {
+  margin-bottom: 0;
+}
+
+.ask-ai__msg--ai p {
+  margin: 8px 0;
+}
+
+.ask-ai__msg--ai .ask-ai__h {
+  font-weight: 600;
+}
+
+.ask-ai__msg--ai ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.ask-ai__msg--ai li {
+  margin: 4px 0;
+}
+
+.ask-ai__msg--ai code {
+  padding: 1px 5px;
+  font-size: 12px;
+  background-color: var(--vp-c-bg-soft);
+  border-radius: 4px;
+}
+
+.ask-ai__msg--ai pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  background-color: var(--vp-c-bg-alt);
+  border-radius: var(--w-radius-img);
+}
+
+.ask-ai__msg--ai pre code {
+  padding: 0;
+  background: none;
+}
+
+.ask-ai__msg--ai table {
+  width: 100%;
+  margin: 8px 0;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+
+.ask-ai__msg--ai th,
+.ask-ai__msg--ai td {
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.ask-ai__msg--ai th {
+  font-weight: 600;
+  background-color: var(--vp-c-bg-alt);
+}
+
+.ask-ai__msg--ai a {
+  color: var(--vp-c-brand-1);
+  overflow-wrap: anywhere;
+}
+
+.ask-ai__status {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+
+.ask-ai__status--error {
+  color: #b8272c;
+}
+
+.dark .ask-ai__status--error {
+  color: #f66f81;
+}
+
+.ask-ai__note {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.ask-ai__note a {
+  color: var(--vp-c-brand-1);
+}
+
+.ask-ai__form {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  padding: 12px 16px 16px;
+}
+
+.ask-ai__form textarea {
+  flex: 1;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-img);
+  resize: vertical;
+}
+
+.ask-ai__form textarea:focus {
+  outline: none;
+  border-color: var(--vp-c-brand-1);
+}
+
+.ask-ai__form button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--vp-c-brand-3);
+  border: none;
+  border-radius: var(--w-radius-img);
+  cursor: pointer;
+}
+
+.ask-ai__form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .ask-ai {
+    right: 16px;
+    bottom: 16px;
+  }
 }
