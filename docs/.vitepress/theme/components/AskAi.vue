@@ -25,6 +25,8 @@ const labels = computed(() =>
         failed: '请求失败：',
         note: '答案由 DeepWiki（Devin）根据本仓库索引生成，可能落后于页面。',
         clear: '清空对话',
+        collapse: '收起对话',
+        expand: '展开对话',
         send: '发送'
       }
     : {
@@ -36,6 +38,8 @@ const labels = computed(() =>
         failed: 'Request failed: ',
         note: 'Answers come from DeepWiki (Devin) indexing this repository and may lag behind the pages.',
         clear: 'Clear conversation',
+        collapse: 'Collapse conversation',
+        expand: 'Expand conversation',
         send: 'Send'
       }
 )
@@ -51,6 +55,7 @@ type Scope = 'page' | 'repo'
 const scope = ref<Scope>('page')
 const scopeOpen = ref(false)
 const scopeEl = ref<HTMLElement | null>(null)
+const collapsed = ref(false)
 const question = ref('')
 const loading = ref(false)
 const error = ref('')
@@ -84,6 +89,7 @@ watch(question, () => nextTick(autoGrow))
 function reset() {
   messages.value = []
   error.value = ''
+  collapsed.value = false
 }
 
 async function scrollToBottom() {
@@ -172,6 +178,7 @@ async function ask() {
   messages.value.push({ role: 'user', text: q })
   question.value = ''
   error.value = ''
+  collapsed.value = false
   loading.value = true
   await scrollToBottom()
 
@@ -189,31 +196,45 @@ async function ask() {
 
 <template>
   <div class="ask-ai">
-    <div v-if="messages.length || loading || error" ref="body" class="ask-ai__thread">
+    <div
+      v-if="messages.length || loading || error"
+      ref="body"
+      class="ask-ai__thread"
+      :class="{ collapsed }"
+    >
       <div class="ask-ai__thread-head">
-        <span class="ask-ai__thread-title">
+        <button
+          type="button"
+          class="ask-ai__toggle"
+          :aria-expanded="!collapsed"
+          :aria-label="collapsed ? labels.expand : labels.collapse"
+          @click="collapsed = !collapsed"
+        >
           <span aria-hidden="true">✦</span>
           {{ labels.ask }}
-        </span>
+          <span class="ask-ai__chevron" aria-hidden="true">{{ collapsed ? '⌃' : '⌄' }}</span>
+        </button>
         <button type="button" class="ask-ai__clear" @click="reset">{{ labels.clear }}</button>
       </div>
 
-      <template v-for="(message, index) in messages" :key="index">
-        <p v-if="message.role === 'user'" class="ask-ai__msg ask-ai__msg--user">
-          {{ message.text }}
+      <div v-show="!collapsed" class="ask-ai__thread-body">
+        <template v-for="(message, index) in messages" :key="index">
+          <p v-if="message.role === 'user'" class="ask-ai__msg ask-ai__msg--user">
+            {{ message.text }}
+          </p>
+          <div v-else class="ask-ai__msg ask-ai__msg--ai" v-html="message.html"></div>
+        </template>
+
+        <p v-if="loading" class="ask-ai__status">{{ labels.sending }}</p>
+        <p v-if="error" class="ask-ai__status ask-ai__status--error">{{ labels.failed }}{{ error }}</p>
+
+        <p class="ask-ai__note">
+          {{ labels.note }}
+          <a :href="`https://deepwiki.com/${repo}`" target="_blank" rel="noopener noreferrer">
+            DeepWiki ↗
+          </a>
         </p>
-        <div v-else class="ask-ai__msg ask-ai__msg--ai" v-html="message.html"></div>
-      </template>
-
-      <p v-if="loading" class="ask-ai__status">{{ labels.sending }}</p>
-      <p v-if="error" class="ask-ai__status ask-ai__status--error">{{ labels.failed }}{{ error }}</p>
-
-      <p class="ask-ai__note">
-        {{ labels.note }}
-        <a :href="`https://deepwiki.com/${repo}`" target="_blank" rel="noopener noreferrer">
-          DeepWiki ↗
-        </a>
-      </p>
+      </div>
     </div>
 
     <form class="ask-ai__composer" @submit.prevent="ask">

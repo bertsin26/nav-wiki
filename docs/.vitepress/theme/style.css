@@ -684,10 +684,27 @@
   margin-bottom: 12px;
 }
 
-.ask-ai__thread-title {
+.ask-ai__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
   font-size: 13px;
   font-weight: 600;
   color: var(--vp-c-text-2);
+  background: none;
+  border: none;
+  border-radius: var(--w-radius-icon);
+  cursor: pointer;
+}
+
+.ask-ai__toggle:hover {
+  color: var(--vp-c-text-1);
+  background-color: var(--vp-c-bg-soft);
+}
+
+.ask-ai__thread.collapsed .ask-ai__thread-head {
+  margin-bottom: 0;
 }
 
 .ask-ai__clear {
