@@ -86,8 +86,54 @@ const themeConfig = {
   }
 } as DefaultTheme.Config
 
+/**
+ * CommonMark does not close ** when the closing delimiter sits right after
+ * Chinese punctuation and is immediately followed by a CJK character, e.g.
+ * "**标题。**正文". Convert such leftover ** pairs into strong tokens so the
+ * source keeps plain ** markers and the page still renders bold.
+ */
+function cjkStrong(md: any): void {
+  md.core.ruler.after('inline', 'cjk_strong', (state: any) => {
+    for (const block of state.tokens) {
+      if (block.type !== 'inline' || !block.children) continue
+      const next: any[] = []
+      let changed = false
+      for (const token of block.children) {
+        if (token.type !== 'text' || !token.content.includes('**')) {
+          next.push(token)
+          continue
+        }
+        const parts = token.content.split('**')
+        if (parts.length < 3 || (parts.length - 1) % 2 !== 0) {
+          next.push(token)
+          continue
+        }
+        changed = true
+        for (let i = 0; i < parts.length; i++) {
+          const content = parts[i]
+          if (i % 2 === 1) {
+            const open = new state.Token('strong_open', 'strong', 1)
+            const inner = new state.Token('text', '', 0)
+            inner.content = content
+            const close = new state.Token('strong_close', 'strong', -1)
+            next.push(open, inner, close)
+          } else if (content) {
+            const text = new state.Token('text', '', 0)
+            text.content = content
+            next.push(text)
+          }
+        }
+      }
+      if (changed) block.children = next
+    }
+  })
+}
+
 export default defineConfig({
   base,
+  markdown: {
+    config: cjkStrong
+  },
   lang: 'zh-CN',
   title: 'Manifold Tech',
   description: '算法复现与适配记录 / Algorithm reproduction and adaptation notes',
