@@ -51,8 +51,10 @@ BASE_PATH=/wiki/ npm run docs:build
 - 效果只写相对值，绝对数字留给上游文档。
 - `npm run check` 会扫描这些规则，命中即失败。
 
-## 图片
+## 图片与视频
 
 - 条目示意图：`docs/public/images/` 下的自绘 SVG。
 - 评测报告配图：`docs/public/images/lingbot-navi/` 下的 22 张 PNG，来自内部飞书文档《Lingbot-nav 部分评测含实机》，随该报告一起入库。
-- 以后引入其他外部图片，先在这里登记出处与许可证。
+- 评测报告视频：`docs/public/videos/lightnav-0/` 下的 2 段 MP4，来自内部飞书文档《LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）》。
+- 视频用 `<WikiVideo src="/videos/..." caption="..." />` 插入，支持 `.mp4` 和 `.webm`（`src` 可以是其中任意一种，也可以用 `webm` 再传一个备用源，`poster` 可选封面图）。
+- 以后引入其他外部图片或视频，先在这里登记出处与许可证。

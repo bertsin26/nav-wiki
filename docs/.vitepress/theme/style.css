@@ -626,6 +626,14 @@
   text-decoration: underline;
 }
 
+.wiki-video video {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: var(--w-radius-img);
+  background: #000;
+}
+
 /* ------------------------------------------------------------------ *
  * Home
  * ------------------------------------------------------------------ */

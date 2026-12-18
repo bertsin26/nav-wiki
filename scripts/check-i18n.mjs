@@ -57,13 +57,13 @@ function missingLinkTarget(link, file) {
   const clean = link.split('#')[0]
   if (!clean) return null
 
-  const target = clean.startsWith('/')
-    ? join(docsDir, clean.replace(/^\/+/, '').replace(/^images\//, 'public/images/'))
-    : resolve(dirname(file), clean)
+  const bases = clean.startsWith('/')
+    ? [join(docsDir, 'public', clean.replace(/^\/+/, '')), join(docsDir, clean.replace(/^\/+/, ''))]
+    : [resolve(dirname(file), clean)]
 
-  const candidates = [target, `${target}.md`, join(target, 'index.md')]
+  const candidates = bases.flatMap((base) => [base, `${base}.md`, join(base, 'index.md')])
   const found = candidates.some((candidate) => existsSync(candidate) && statSync(candidate).isFile())
-  return found ? null : `${link} (looked for ${relative(root, target)})`
+  return found ? null : `${link} (looked for ${relative(root, bases[0])})`
 }
 
 const files = Object.fromEntries(locales.map((locale) => [locale, walk(join(docsDir, locale))]))

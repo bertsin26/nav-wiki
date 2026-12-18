@@ -23,6 +23,9 @@ features:
   - title: LingBot-Navi partial evaluation with real robot
     details: "A full reproduction on a 16 GB RTX 5080: mapping, finding, relocalization, route planning, exploration and local planning."
     link: /en/reports/lingbot-navi
+  - title: LightNav-0 reproduction notes (Go2 language navigation + target tracking)
+    details: "Language navigation and target tracking on Go2: reliable in English with a visible target; tracking is a pure follower."
+    link: /en/reports/lightnav-0
   - title: How an entry is written
     details: Nine fixed sections, one-to-one between Chinese and English, public content only.
     link: /en/guide/style

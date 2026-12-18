@@ -23,6 +23,9 @@ features:
   - title: LingBot-Navi 部分评测含实机
     details: 在 16 GB 的 RTX 5080 上完整复现：建图、找物、重定位、航线规划、探索与局部规划。
     link: /zh/reports/lingbot-navi
+  - title: LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）
+    details: 在 Go2 上复现语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。
+    link: /zh/reports/lightnav-0
   - title: 条目怎么写
     details: 固定九节、中英一一对应，只写已经公开的内容。
     link: /zh/guide/style
