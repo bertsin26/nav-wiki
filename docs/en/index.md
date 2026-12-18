@@ -20,6 +20,9 @@ features:
   - title: Odin-Nav-Stack2 (ONS2)
     details: "Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning."
     link: /en/entries/odin-nav-stack2
+  - title: LingBot-Navi partial evaluation with real robot
+    details: "A full reproduction on a 16 GB RTX 5080: mapping, finding, relocalization, route planning, exploration and local planning."
+    link: /en/reports/lingbot-navi
   - title: How an entry is written
     details: Nine fixed sections, one-to-one between Chinese and English, public content only.
     link: /en/guide/style

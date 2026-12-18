@@ -53,4 +53,6 @@ BASE_PATH=/wiki/ npm run docs:build
 
 ## 图片
 
-本轮只用自绘 SVG（`docs/public/images/`），没有搬运任何外部资源。以后如果引入上游图片，先在 README 里登记出处与许可证。
+- 条目示意图：`docs/public/images/` 下的自绘 SVG。
+- 评测报告配图：`docs/public/images/lingbot-navi/` 下的 22 张 PNG，来自内部飞书文档《Lingbot-nav 部分评测含实机》，随该报告一起入库。
+- 以后引入其他外部图片，先在这里登记出处与许可证。

@@ -40,6 +40,20 @@ export const guides: WikiGuide[] = [
   }
 ]
 
+export const reports: WikiEntry[] = [
+  {
+    slug: 'lingbot-navi',
+    title: {
+      zh: 'LingBot-Navi 部分评测含实机',
+      en: 'LingBot-Navi partial evaluation with real robot'
+    },
+    summary: {
+      zh: '在 16 GB 的 RTX 5080 上完整复现 LingBot-Navi：建图、找物、重定位、航线规划、探索与局部规划。',
+      en: 'A full LingBot-Navi reproduction on a 16 GB RTX 5080: mapping, finding, relocalization, route planning, exploration and local planning.'
+    }
+  }
+]
+
 export const entries: WikiEntry[] = [
   {
     slug: 'mt-real2sim-tutorial',
@@ -74,6 +88,13 @@ export function sidebar(locale: Locale) {
       items: entries.map((entry) => ({
         text: entry.title[locale],
         link: `/${locale}/entries/${entry.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
+      items: reports.map((report) => ({
+        text: report.title[locale],
+        link: `/${locale}/reports/${report.slug}`
       }))
     },
     {
