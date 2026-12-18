@@ -99,6 +99,8 @@ Attachment 1: target-following test — following Han to the door, unable to ent
 
 <WikiVideo
   src="/videos/lightnav-0/follow_han_door_114456.mp4"
+  webm="/videos/lightnav-0/follow_han_door_114456.webm"
+  poster="/videos/lightnav-0/follow_han_door_114456-poster.webp"
   caption="Attachment 1: target-following test — following Han to the door, unable to enter; probably missing a local planner."
 />
 
@@ -106,5 +108,7 @@ Attachment 2: language navigation test — finds the white trash can in the firs
 
 <WikiVideo
   src="/videos/lightnav-0/vln_white_trashcan_110845_34s.mp4"
+  webm="/videos/lightnav-0/vln_white_trashcan_110845_34s.webm"
+  poster="/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp"
   caption="Attachment 2: language navigation test — finds the white trash can in the first 34 s and stops; result OK."
 />

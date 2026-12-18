@@ -54,7 +54,7 @@ BASE_PATH=/wiki/ npm run docs:build
 ## 图片与视频
 
 - 条目示意图：`docs/public/images/` 下的自绘 SVG。
-- 评测报告配图：`docs/public/images/lingbot-navi/` 下的 22 张 PNG，来自内部飞书文档《Lingbot-nav 部分评测含实机》，随该报告一起入库。
-- 评测报告视频：`docs/public/videos/lightnav-0/` 下的 2 段 MP4，来自内部飞书文档《LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）》。
-- 视频用 `<WikiVideo src="/videos/..." caption="..." />` 插入，支持 `.mp4` 和 `.webm`（`src` 可以是其中任意一种，也可以用 `webm` 再传一个备用源，`poster` 可选封面图）。
+- 评测报告配图：`docs/public/images/lingbot-navi/` 下的 22 张 WebP（最大宽 1600，质量 85），来自内部飞书文档《Lingbot-nav 部分评测含实机》，随该报告一起入库。
+- 评测报告视频：`docs/public/videos/lightnav-0/` 下的 2 段录像（1280 宽，MP4 + WebM 双格式，带封面图），来自内部飞书文档《LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）》。
+- 视频用 `<WikiVideo src="/videos/..." caption="..." />` 插入，支持 `.mp4` 和 `.webm`；`src` 放 MP4，另传 `webm` 时优先播 WebM、不支持再回退 MP4；`poster` 可选封面图。组件默认 `preload="none"`，不点播放不下载视频。
 - 以后引入其他外部图片或视频，先在这里登记出处与许可证。

@@ -16,7 +16,7 @@ const resolvedSrc = computed(() => withBase(props.src))
 
 <template>
   <figure class="wiki-figure">
-    <img :src="resolvedSrc" :alt="alt" loading="lazy" />
+    <img :src="resolvedSrc" :alt="alt" loading="lazy" decoding="async" />
     <figcaption>
       <span v-if="n" class="wiki-figure__n">Figure {{ n }}</span>
       <span class="wiki-figure__caption">{{ caption }}</span>

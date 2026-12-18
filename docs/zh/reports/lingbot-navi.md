@@ -31,7 +31,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 系统分两层：慢思考的全局导航大模型，和快执行的局部规划器。全局模型以 Qwen3.5-4B 为底座，用路由隔离的 LoRA 适配器和流匹配轨迹头，在同一套参数里整合空间记忆编码、视觉语言理解和三维路径生成；局部规划器复用冻结的视觉编码器，加一个轻量自注意力规划头，按当前相机画面和里程计姿态跟踪全局航线。
 
 <Figure
-  src="/images/lingbot-navi/arch.png"
+  src="/images/lingbot-navi/arch.webp"
   alt="LingBot-Navi 场景感知导航 Transformer 架构图"
   caption="场景感知导航 Transformer 架构：空间记忆编码器、视觉-语言解码器、轨迹解码器三个模块。"
 />
@@ -58,7 +58,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 36 个评测场地累计采集并配准 210,456 张高清彩照（单场中位数 5,785 张，范围 970 到 9,910 张），其中 199,917 张用于拟合 3DGS，10,539 张留作新视角渲染保真度检验。评测场地中位面积 196 平方米，超 250 平方米的有 13 处，最大商场单层 853 平方米。
 
 <Figure
-  src="/images/lingbot-navi/fig02-dataset.png"
+  src="/images/lingbot-navi/fig02-dataset.webp"
   alt="LingBot-Navi 数据集概览"
   caption="图 2：LingBot-Navi 数据集概览——511 个真实室内场景分布、可通行面积直方图与激光轨迹及 3DGS 实景对照。"
 />
@@ -72,7 +72,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **信息披露边界**：论文全文、附录、官网和 Hugging Face 说明都没披露手持采集设备的品牌和型号，也没开源云端联合光束法平差、去动态分割和 3DGS 训练管线；开源仓库只提供离线渲染器和导航推理代码。
 
 <Figure
-  src="/images/lingbot-navi/3dgs-pipeline.png"
+  src="/images/lingbot-navi/3dgs-pipeline.webp"
   alt="官方在 Hugging Face 数据仓披露的 3DGS 重建数据流图"
   caption="官方在 Hugging Face 数据仓披露的 3DGS 重建数据流图：LiDAR、IMU 和高清鱼眼图像经 SLAM、分割推理、视觉-激光雷达联合 BA，进入几何引导的 3DGS 训练，最终输出 Mesh、2D OCC 与 3DGS。"
 />
@@ -95,7 +95,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 4. **动态搬运任务（Relocation）**：150 条动态任务链、1,105 条指令（225 条再次请求先前出现过的目标）；从 Sketchfab 选 45 个开源 glb 模型，人工设定移动前后两套摆放位姿（193 组摆放对、386 份状态标注），任务中途按事件切换，考核发现旧记忆失效并重新寻找的能力。
 
 <Figure
-  src="/images/lingbot-navi/fig03-benchmark-pipeline.png"
+  src="/images/lingbot-navi/fig03-benchmark-pipeline.webp"
   alt="从 3DGS 重建场景到评测任务构建的完整流程"
   caption="图 3：从 3DGS 重建场景到物体标注、训练监督与静态及动态搬运评测任务的完整构建流程（论文 Figure 6）。"
 />
@@ -111,7 +111,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 - **演示任务**：在办公大楼一楼大厅连续做多任务——跨区去休息区找宇航员雕塑、巡检卫生间旁电梯（界面显示分块空间记忆 Part A/B/C）、多轮口语澄清找绿色手提包、遇到保洁推车实时局部重规划绕行、最后抓起手提包送回前台。
 
 <Figure
-  src="/images/lingbot-navi/fig04-r2-real-robot.png"
+  src="/images/lingbot-navi/fig04-r2-real-robot.webp"
   alt="Robbyant R2 真机 1 倍速实拍截图"
   caption="图 4：官网 Robbyant R2 真机 1 倍速实拍截图——左图为电梯巡检与分块空间记忆界面，右图为底盘激光雷达、深度相机与保洁车实时绕障特写。"
 />
@@ -137,7 +137,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 | 无损分阶段卸载 PyTorch | RTX 5080（16 GB） | 约 10.7 GiB（净占） | 数秒级（含 CPU 切换） | 零精度损失，搭配 32 GB 以上内存稳跑 |
 
 <Figure
-  src="/images/lingbot-navi/fig05-tensorrt-benchmark.png"
+  src="/images/lingbot-navi/fig05-tensorrt-benchmark.webp"
   alt="官方 TensorRT 推理延迟与进程峰值显存基准"
   caption="图 5：官方 TensorRT 推理延迟与进程峰值显存基准（论文 Table 8 与 Table 9，基于 18,846 点三块空间记忆）。"
 />
@@ -153,7 +153,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 ### 5.1 主实验发现（Table 3）
 
 <Figure
-  src="/images/lingbot-navi/fig06-main-experiments.png"
+  src="/images/lingbot-navi/fig06-main-experiments.webp"
   alt="GOAT-Bench 与 LingBot-Navi 主实验对比表"
   caption="图 6：GOAT-Bench 与 LingBot-Navi 连续导航任务主实验对比表（论文 Table 3）。"
 />
@@ -166,7 +166,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 ### 5.2 动态物体搬运与典型失败模式
 
 <Figure
-  src="/images/lingbot-navi/fig07-relocation-table.png"
+  src="/images/lingbot-navi/fig07-relocation-table.webp"
   alt="动态物体搬运任务到达复检策略对比结果"
   caption="图 7：1,105 条动态物体搬运任务中到达复检策略的对比结果（论文 Table 4）。"
 />
@@ -195,7 +195,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **为什么需要这一步**：3DGS 场景动辄 5 GB 以上、数千万高斯点，大模型读不进去；几百张原图缺三维坐标，上下文开销也太大。压成约 1.1 万个“坐标加语义特征”点后，导航大模型一次能装入整个房间的记忆，直接支撑后面的找物、重定位、航线规划和前沿探索。
 
 <Figure
-  src="/images/lingbot-navi/fig08-rtx5080-results.png"
+  src="/images/lingbot-navi/fig08-rtx5080-results.webp"
   alt="本机 RTX 5080 实测复现效果"
   caption="图 8：本机 RTX 5080 实测复现效果——左图为细粒度语言找物（粉色花瓶旁青色吧台椅），右图为 80 点全局三维航线俯视图。"
 />
@@ -220,7 +220,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **地图里的语义怎么来的**：语义存在每个记忆点的 2560 维视觉特征里。建图时 LingBot-Map 从 827 帧 RGB 估计深度和位姿，把像素反投影成 3D 点；冻结的 Qwen3.5-4B 视觉编码器 ViT 从同一批帧提每个图像 patch 的 2560 维特征，贴到点上做体素融合，得到 30,856 个记忆点，存成 memory.npz。地图里只存坐标和数值特征，文字标签、检测框、分割类别都来自后续查询。查询时把中文问题和整份记忆一起输入 LingBot-Navi（Qwen3.5-4B 加空间记忆适配器），它在记忆里检索并输出 3D 目标中心和观察视点。
 
 <Figure
-  src="/images/lingbot-navi/memory-semantics.png"
+  src="/images/lingbot-navi/memory-semantics.webp"
   alt="空间记忆的语义来源"
   caption="空间记忆的语义来源：建图阶段由 LingBot-Map 提供深度和位姿，Qwen3.5-4B 视觉编码器 ViT 提供 2560 维视觉特征，两者融合成 3D 记忆点；查询阶段由 LingBot-Navi 读取文字问题并输出 3D 目标位置。"
 />
@@ -248,7 +248,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **分块方式**：827 帧轨迹按 0.5 米采样、质量过滤后保留 832 帧，按路径连续性切段、每段最长 80 帧，最终 827 帧切成 19 块。Block 07 的位置 RMSE 3.38 米、旋转中位 25.9°，超过 1.0 米和 10° 的质量门槛被剔除，其余 18 块共 30,856 点。按建图时已知的块间位姿换算到第 1 块坐标系，得到单块全局记忆，换算前后几何误差约 1.4e-14 米。
 
 <Figure
-  src="/images/lingbot-navi/memory-blocks.png"
+  src="/images/lingbot-navi/memory-blocks.webp"
   alt="修复后的空间记忆分块总览"
   caption="修复后的空间记忆分块总览：827 帧采集轨迹按颜色分块，Block 07 因重建对齐误差超标被剔除，保留 18 个有效局部记忆块，合并后共 30,856 个记忆点。"
 />
@@ -256,7 +256,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **为什么默认用单块**：单块的坐标已提前统一，模型只需回答图像在地图中的位置和朝向；多块还要预测块间相对位置，块间误差会叠加。同一批 20 帧上多块 1.23 米 / 9.84°，单块 0.90 米 / 3.31°。
 
 <Figure
-  src="/images/lingbot-navi/fig01-memory-layout.png"
+  src="/images/lingbot-navi/fig01-memory-layout.webp"
   alt="两种空间记忆组织方式"
   caption="图 1：两种空间记忆组织方式。左边是原始 19 个局部记忆块，剔除重建失败的 Block 07 后保留 18 个有效块；右上是用已知块间变换合并成的 1 个公共坐标记忆块 office_new_global；右下是保留 18 块局部坐标的多块对照。"
 />
@@ -264,13 +264,13 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 **和论文对比**：论文 Table 6 的 one block in a common frame 在 136 个场景均值为 GPos 0.538 米、LPos 0.538 米、LRot 5.666°（HM3D 为 0.259 米 / 4.805°）；本地单个办公室 40 帧均值 0.832 米 / 4.26°，同一量级，但场景数量、帧采样和实现不同，不能直接当榜单对比。
 
 <Figure
-  src="/images/lingbot-navi/fig02-localization-results.png"
+  src="/images/lingbot-navi/fig02-localization-results.webp"
   alt="image localization 评测结果"
   caption="图 2：image localization 评测结果。左上为单块公共坐标 40 帧的位置误差与完整旋转误差 LRot 散点；右上和左下为同一批 20 帧在单块与 18 块局部坐标下的位置误差和 LRot 对比；右下为中位与 p90 汇总，纵轴为对数刻度。"
 />
 
 <Figure
-  src="/images/lingbot-navi/fig03-localization-frames.png"
+  src="/images/lingbot-navi/fig03-localization-frames.webp"
   alt="图像定位典型帧效果"
   caption="图 3：典型帧效果。每行从左到右依次为查询图像、按预测位姿用 3DGS 渲染的视角、俯视对比图。绿色表示真值位姿，红色表示预测位姿；渲染越接近查询图，通常说明定位越准。"
 />
@@ -292,19 +292,19 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 3 个 frontier 都朝向目标，但距真实目标还有 16.13 米、7.44 米、10.83 米，只是下一步观察点，到达后还要补观测再 grounding。
 
 <Figure
-  src="/images/lingbot-navi/fig04-block10-frontier.png"
+  src="/images/lingbot-navi/fig04-block10-frontier.webp"
   alt="Block 10 寻找前台的 frontier 预测"
   caption="图 4：Block 10 寻找前台的 frontier 预测。模型在当前块中未找到前台，白色十字为 frontier，到最近开放边界 0.22 m。"
 />
 
 <Figure
-  src="/images/lingbot-navi/fig05-block14-frontier.png"
+  src="/images/lingbot-navi/fig05-block14-frontier.webp"
   alt="Block 14 寻找绿植的 frontier 预测"
   caption="图 5：Block 14 寻找绿植的 frontier 预测。模型在当前块中未找到绿植，白色十字为 frontier，到最近开放边界 0.97 m。"
 />
 
 <Figure
-  src="/images/lingbot-navi/fig06-block08-frontier.png"
+  src="/images/lingbot-navi/fig06-block08-frontier.webp"
   alt="Block 08 寻找前台的 frontier 预测"
   caption="图 6：Block 08 寻找前台的 frontier 预测。模型在当前块中未找到前台，白色十字为 frontier，到最近开放边界 0.39 m。"
 />
@@ -320,7 +320,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 5 轮结果：活动块数从 1 逐轮加到 5，点数 908、3,645、4,385、6,708、8,762，定位误差 0.24、0.88、1.02、0.66、1.49 米；前 4 轮未找到并预测 frontier，第 5 轮找到前台（中心距参考 0.156 米）。累计移动 21.84 米，耗时 113.3 秒，各轮旋转误差 7.67°、5.95°、3.30°、3.75°、0.84°。
 
 <Figure
-  src="/images/lingbot-navi/fig08-exploration-loop.png"
+  src="/images/lingbot-navi/fig08-exploration-loop.webp"
   alt="Block 10 起始找前台的 5 轮探索完整闭环"
   caption="图 8：Block 10 起始找前台的 5 轮探索完整闭环。彩色轨迹为依次激活的 5 个记忆块，黄色五角星为每轮预测的 frontier，蓝色箭头为移动补块，红色十字为前台参考中心，红色圆圈为第 5 轮命中中心。"
 />
@@ -343,7 +343,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 修复 Block 07 后路线明显更合理。起点帧 1 定位误差约 0.62 米、帧 413 约 0.89 米，会让路线起点偏离真实位姿；打印机的目标人工复核是错误目标（实际是柜子），对应两条路线语义本身有误。route prediction 只输出场景级路线，实际执行还要局部规划器逐步看图决定动作。
 
 <Figure
-  src="/images/lingbot-navi/fig07-routes-fixed.png"
+  src="/images/lingbot-navi/fig07-routes-fixed.webp"
   alt="修复后 6 条 coordinate route prediction 路线检查"
   caption="图 7：修复后 6 条 coordinate route prediction 路线检查。绿色为自由区航点，红色为障碍航点，橙色为未知区航点；白圈为起点，菱形为目标。"
 />
@@ -357,7 +357,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 - **路线模型本身**：真值起点加自由目标的 6 条里，除起点 1 到前台外，其余 5 条自由区 57.50% 到 86.25%，非自由点主要在中段；起点 413 到冰箱出现连续 31 个未知格航点，说明模型没利用占用图避开未知区域；起点 1 到前台的 1 个占用航点距最近自由格中心仅 0.03 米，属于栅格边缘。
 
 <Figure
-  src="/images/lingbot-navi/fig09-control-routes.png"
+  src="/images/lingbot-navi/fig09-control-routes.webp"
   alt="真值起点加自由目标的 6 条控制路线检查"
   caption="图 9：真值起点加自由目标的 6 条控制路线检查。绿色为自由区航点，红色为占用格航点，橙色为未知格航点，白圈为起点，菱形为目标。"
 />
@@ -378,13 +378,13 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 局部规划器是一个 checkpoint.pt：输入当前 RGB 图像、当前位姿、局部路线窗口和历史关键帧；输出未来 10 个本体系轨迹位置、三分类动作概率和到达概率，控制器从中选 stop、forward、turn_left 或 turn_right，并给出前进距离和目标朝向。另有一条远程调用规划“冰箱”任务的终端日志，任务规划耗时 49.7 秒。
 
 <Figure
-  src="/images/lingbot-navi/terminal-log.png"
+  src="/images/lingbot-navi/terminal-log.webp"
   alt="指令执行终端日志截图"
   caption="Lingbot-nav 评测中的指令执行终端日志截图：通过 ssh 远程调用机器人，请求规划“冰箱”的移动任务，任务规划耗时 49.7 秒，并显示锚定记忆位姿与里程计位姿。"
 />
 
 <Figure
-  src="/images/lingbot-navi/fig10-planner-closed-loop.png"
+  src="/images/lingbot-navi/fig10-planner-closed-loop.webp"
   alt="局部规划器在办公室 3DGS 场景中的闭环执行"
   caption="图 10：局部规划器在办公室 3DGS 场景中的闭环执行。上排为两条路线的俯视轨迹，白线为预测路线，蓝线为执行路径，红叉为落在占用格的执行步骤；下排为停止时的第一人称渲染视角。"
 />

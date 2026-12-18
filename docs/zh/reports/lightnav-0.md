@@ -99,6 +99,8 @@ title: LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）
 
 <WikiVideo
   src="/videos/lightnav-0/follow_han_door_114456.mp4"
+  webm="/videos/lightnav-0/follow_han_door_114456.webm"
+  poster="/videos/lightnav-0/follow_han_door_114456-poster.webp"
   caption="附件 1：目标跟踪测试——跟着韩队走到门口无法进门，疑似缺少局部规划器。"
 />
 
@@ -106,5 +108,7 @@ title: LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）
 
 <WikiVideo
   src="/videos/lightnav-0/vln_white_trashcan_110845_34s.mp4"
+  webm="/videos/lightnav-0/vln_white_trashcan_110845_34s.webm"
+  poster="/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp"
   caption="附件 2：语言导航测试——前 34 秒成功找到白垃圾桶并停下，结果 OK。"
 />

@@ -26,9 +26,9 @@ const mimeType = computed(() => {
 
 <template>
   <figure class="wiki-figure wiki-video">
-    <video controls playsinline preload="metadata" :poster="resolvedPoster || undefined">
-      <source :src="resolvedSrc" :type="mimeType" />
+    <video controls playsinline preload="none" :poster="resolvedPoster || undefined">
       <source v-if="resolvedWebm" :src="resolvedWebm" type="video/webm" />
+      <source :src="resolvedSrc" :type="mimeType" />
       {{ isZh ? '你的浏览器不支持视频播放。' : 'Your browser does not support video playback.' }}
     </video>
     <figcaption>

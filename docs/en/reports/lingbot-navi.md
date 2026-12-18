@@ -31,7 +31,7 @@ LingBot-Navi is a scene-aware navigation system open-sourced by Ant Lingbo Techn
 The system has two layers: a slow-thinking global navigation large model and a fast-executing local planner. The global model is built on Qwen3.5-4B, using routing-isolated LoRA adapters and a flow-matching trajectory head to combine spatial memory encoding, vision-language understanding and 3D path generation in one parameter framework; the local planner reuses the frozen vision encoder plus a lightweight self-attention planning head, and follows the global route from the current camera image and odometry pose.
 
 <Figure
-  src="/images/lingbot-navi/arch.png"
+  src="/images/lingbot-navi/arch.webp"
   alt="LingBot-Navi scene-aware navigation Transformer architecture"
   caption="Scene-aware navigation Transformer architecture: spatial memory encoder, vision-language decoder and trajectory decoder."
 />
@@ -58,7 +58,7 @@ The team scanned 1,550 real indoor places on site and publicly released 511 (475
 The 36 evaluation sites yielded 210,456 registered high-resolution color photos (median 5,785 per site, range 970 to 9,910), of which 199,917 fit 3DGS and 10,539 are held out to check novel-view rendering fidelity. The median evaluation site area is 196 m²; 13 exceed 250 m², and the largest mall floor is 853 m².
 
 <Figure
-  src="/images/lingbot-navi/fig02-dataset.png"
+  src="/images/lingbot-navi/fig02-dataset.webp"
   alt="LingBot-Navi dataset overview"
   caption="Figure 2: LingBot-Navi dataset overview — 511 real indoor scenes, traversable-area histogram, LiDAR trajectories and 3DGS renders."
 />
@@ -72,7 +72,7 @@ The 36 evaluation sites yielded 210,456 registered high-resolution color photos 
 **Disclosure boundary**: the paper, appendix, website and Hugging Face docs do not disclose the brand or model of the handheld capture device, and the cloud joint bundle adjustment, dynamic-object segmentation and 3DGS training pipeline are not open-sourced. The open repository only provides the offline renderer and navigation inference code.
 
 <Figure
-  src="/images/lingbot-navi/3dgs-pipeline.png"
+  src="/images/lingbot-navi/3dgs-pipeline.webp"
   alt="3DGS reconstruction data flow published on Hugging Face"
   caption="3DGS reconstruction data flow published in the Hugging Face data repo: LiDAR, IMU and high-res fisheye images go through SLAM, segmentation and visual-LiDAR joint BA into geometry-guided 3DGS training, producing Mesh, 2D OCC and 3DGS."
 />
@@ -95,7 +95,7 @@ Following paper appendix A.2 and Figure 6, the pipeline is "automatic proposals 
 4. **Relocation (dynamic carrying) tasks**: 150 dynamic task chains and 1,105 instructions (225 request a previously seen target again); 45 open glb models from Sketchfab, with two sets of plausible placements before and after the move set by hand (193 placement pairs, 386 state annotations), switching mid-chain to test realizing old memory is stale and searching again.
 
 <Figure
-  src="/images/lingbot-navi/fig03-benchmark-pipeline.png"
+  src="/images/lingbot-navi/fig03-benchmark-pipeline.webp"
   alt="From 3DGS scenes to benchmark tasks"
   caption="Figure 3: full pipeline from 3DGS reconstructed scenes to object annotation, training supervision and static and dynamic relocation evaluation tasks (paper Figure 6)."
 />
@@ -111,7 +111,7 @@ The Ant Lingbo website has a 2 min 40 s, 1× speed fully autonomous real-robot d
 - **Demo tasks**: a continuous multi-task run on the ground-floor lobby of the office building — crossing zones to find an astronaut statue in the lounge, inspecting the elevator next to the restroom (the UI shows spatial memory blocks Part A/B/C), multi-turn spoken clarification to find a green handbag, live local replanning around a cleaning cart, and finally grabbing the handbag and bringing it to reception.
 
 <Figure
-  src="/images/lingbot-navi/fig04-r2-real-robot.png"
+  src="/images/lingbot-navi/fig04-r2-real-robot.webp"
   alt="Robbyant R2 1x real-robot screenshots"
   caption="Figure 4: official Robbyant R2 real-robot screenshots — left is elevator inspection with the block memory UI, right is a close-up of the chassis LiDAR, depth camera and detour around a cleaning cart."
 />
@@ -137,7 +137,7 @@ Real-robot inference does not load the tens-of-millions-of-Gaussians 3DGS render
 | Lossless staged-offload PyTorch | RTX 5080 (16 GB) | about 10.7 GiB net | seconds (with CPU switching) | zero accuracy loss; runs solidly with 32 GB+ RAM |
 
 <Figure
-  src="/images/lingbot-navi/fig05-tensorrt-benchmark.png"
+  src="/images/lingbot-navi/fig05-tensorrt-benchmark.webp"
   alt="Official TensorRT latency and process peak memory benchmark"
   caption="Figure 5: official TensorRT inference latency and process peak memory benchmark (paper Table 8 and Table 9, on 18,846-point three-block spatial memory)."
 />
@@ -153,7 +153,7 @@ The paper evaluates on the public residential benchmark GOAT-Bench (HM3D) and th
 ### 5.1 Main experiment findings (Table 3)
 
 <Figure
-  src="/images/lingbot-navi/fig06-main-experiments.png"
+  src="/images/lingbot-navi/fig06-main-experiments.webp"
   alt="GOAT-Bench and LingBot-Navi main experiment comparison"
   caption="Figure 6: main experiment comparison on GOAT-Bench and LingBot-Navi continuous navigation tasks (paper Table 3)."
 />
@@ -166,7 +166,7 @@ The paper evaluates on the public residential benchmark GOAT-Bench (HM3D) and th
 ### 5.2 Dynamic relocation and typical failure modes
 
 <Figure
-  src="/images/lingbot-navi/fig07-relocation-table.png"
+  src="/images/lingbot-navi/fig07-relocation-table.webp"
   alt="Arrival re-check strategy comparison on relocation tasks"
   caption="Figure 7: comparison of arrival re-check strategies on 1,105 dynamic object relocation tasks (paper Table 4)."
 />
@@ -195,7 +195,7 @@ The original code hits three memory bottlenecks on a 16 GB GPU: the 1.72B-parame
 **Why this step is needed**: 3DGS scenes are often 5 GB+ with tens of millions of Gaussians, too big for the model to read; hundreds of raw images lack 3D coordinates and cost too much context. Compressed into ~11,000 "coordinate plus semantic feature" points, the navigation model can load a whole room's memory at once, directly enabling finding, relocalization, route planning and frontier exploration.
 
 <Figure
-  src="/images/lingbot-navi/fig08-rtx5080-results.png"
+  src="/images/lingbot-navi/fig08-rtx5080-results.webp"
   alt="Local RTX 5080 reproduction results"
   caption="Figure 8: local RTX 5080 reproduction — left is fine-grained language finding (cyan bar stool by the pink vase), right is a top view of the 80-point global 3D route."
 />
@@ -220,7 +220,7 @@ Final verdicts: 6 correct (fridge, reception desk, desk, door, computer monitor,
 **Where the map semantics come from**: semantics live in the 2560-dim visual feature of each memory point. At mapping time LingBot-Map estimates depth and camera pose from 827 RGB frames and back-projects pixels into 3D points; the frozen Qwen3.5-4B vision encoder ViT extracts 2560-dim features for every image patch from the same frames, which are attached to the points and fused by voxel to give 30,856 memory points stored in memory.npz. The map itself only stores coordinates and numeric features; text labels, boxes and segmentation classes all come from later queries. At query time the Chinese question and the whole memory go into LingBot-Navi (Qwen3.5-4B plus the spatial memory adapter), which retrieves in memory and outputs the 3D target center and viewing pose.
 
 <Figure
-  src="/images/lingbot-navi/memory-semantics.png"
+  src="/images/lingbot-navi/memory-semantics.webp"
   alt="Where the spatial memory semantics come from"
   caption="Where spatial memory semantics come from: at mapping time LingBot-Map supplies depth and pose and the Qwen3.5-4B vision encoder ViT supplies 2560-dim visual features, fused into 3D memory points; at query time LingBot-Navi reads the text question and outputs a 3D target position."
 />
@@ -248,7 +248,7 @@ Summary finding: computer monitors, trash cans and doors are fairly accurate eve
 **Blocking**: the 827-frame trajectory is sampled at 0.5 m intervals; after quality filtering 832 frames remain; segments are cut by path continuity with max 80 frames each, giving 827 frames in 19 blocks. Block 07 has position RMSE 3.38 m and rotation median 25.9°, exceeding the 1.0 m and 10° quality gate, so it is dropped; the other 18 blocks hold 30,856 points. Transforming by the known inter-block poses into block 1's frame gives the single-block global memory, with about 1.4e-14 m geometric error before and after.
 
 <Figure
-  src="/images/lingbot-navi/memory-blocks.png"
+  src="/images/lingbot-navi/memory-blocks.webp"
   alt="Overview of the fixed spatial memory blocks"
   caption="Overview of the fixed spatial memory blocks: the 827-frame capture trajectory colored by block, Block 07 dropped for exceeding reconstruction alignment error, 18 valid local memory blocks keeping 30,856 points in total."
 />
@@ -256,7 +256,7 @@ Summary finding: computer monitors, trash cans and doors are fairly accurate eve
 **Why single block is the default**: in the single-block setup coordinates are pre-unified, so the model only answers where and how the image sits in the map; multi-block also requires predicting relative block poses, whose error adds to localization error. On the same 20 frames multi-block gives 1.23 m / 9.84° vs single-block 0.90 m / 3.31°.
 
 <Figure
-  src="/images/lingbot-navi/fig01-memory-layout.png"
+  src="/images/lingbot-navi/fig01-memory-layout.webp"
   alt="Two ways to organise spatial memory"
   caption="Figure 1: two ways to organise spatial memory. Left: the original 19 local blocks, with the failed Block 07 dropped to keep 18 valid blocks; top right: 1 common-frame memory block office_new_global merged by known inter-block transforms; bottom right: the 18-block local-frame comparison."
 />
@@ -264,13 +264,13 @@ Summary finding: computer monitors, trash cans and doors are fairly accurate eve
 **Versus the paper**: paper Table 6 one block in a common frame has means GPos 0.538 m, LPos 0.538 m, LRot 5.666° over 136 scenes (HM3D 0.259 m / 4.805°); our single office 40-frame mean is 0.832 m / 4.26°, the same order of magnitude, but scene count, frame sampling and implementation differ, so it is not a direct leaderboard comparison.
 
 <Figure
-  src="/images/lingbot-navi/fig02-localization-results.png"
+  src="/images/lingbot-navi/fig02-localization-results.webp"
   alt="Image localization evaluation results"
   caption="Figure 2: image localization results. Top left: 40-frame position error and full rotation error LRot scatter for single-block common frame; top right and bottom left: the same 20 frames under single-block and 18-block local frames; bottom right: median and p90 summary, log scale on the Y axis."
 />
 
 <Figure
-  src="/images/lingbot-navi/fig03-localization-frames.png"
+  src="/images/lingbot-navi/fig03-localization-frames.webp"
   alt="Typical localization frames"
   caption="Figure 3: typical frames. Each row shows the query image, the view rendered from the predicted pose with 3DGS, and a top-view comparison. Green is the ground-truth pose and red the predicted pose; the closer the render is to the query image, the better the localization usually is."
 />
@@ -292,19 +292,19 @@ Summary finding: computer monitors, trash cans and doors are fairly accurate eve
 All 3 frontiers point toward the target, but are still 16.13 m, 7.44 m and 10.83 m from the true target; they are only the next observation point, and more observations and grounding are needed after arriving.
 
 <Figure
-  src="/images/lingbot-navi/fig04-block10-frontier.png"
+  src="/images/lingbot-navi/fig04-block10-frontier.webp"
   alt="Frontier prediction for finding the reception desk from Block 10"
   caption="Figure 4: frontier prediction for finding the reception desk from Block 10. The model finds no reception desk in the current block; the white cross is the frontier, 0.22 m from the nearest open boundary."
 />
 
 <Figure
-  src="/images/lingbot-navi/fig05-block14-frontier.png"
+  src="/images/lingbot-navi/fig05-block14-frontier.webp"
   alt="Frontier prediction for finding the green plant from Block 14"
   caption="Figure 5: frontier prediction for finding the green plant from Block 14. The model finds no green plant in the current block; the white cross is the frontier, 0.97 m from the nearest open boundary."
 />
 
 <Figure
-  src="/images/lingbot-navi/fig06-block08-frontier.png"
+  src="/images/lingbot-navi/fig06-block08-frontier.webp"
   alt="Frontier prediction for finding the reception desk from Block 08"
   caption="Figure 6: frontier prediction for finding the reception desk from Block 08. The model finds no reception desk in the current block; the white cross is the frontier, 0.39 m from the nearest open boundary."
 />
@@ -320,7 +320,7 @@ All 3 frontiers point toward the target, but are still 16.13 m, 7.44 m and 10.83
 5-round result: active blocks grow from 1 to 5; points are 908, 3,645, 4,385, 6,708, 8,762; localization error is 0.24, 0.88, 1.02, 0.66, 1.49 m; the first 4 rounds say not found and predict a frontier, round 5 finds the reception desk (center 0.156 m from reference). Total movement 21.84 m, time 113.3 s, rotation errors 7.67°, 5.95°, 3.30°, 3.75°, 0.84°.
 
 <Figure
-  src="/images/lingbot-navi/fig08-exploration-loop.png"
+  src="/images/lingbot-navi/fig08-exploration-loop.webp"
   alt="Full 5-round exploration loop from Block 10 to find the reception desk"
   caption="Figure 8: full 5-round exploration loop from Block 10 to find the reception desk. Colored trails are the 5 memory blocks activated in order, yellow stars the predicted frontier per round, blue arrows the movement to add a block, the red cross the full-memory reception reference center and the red circle the round-5 hit center."
 />
@@ -343,7 +343,7 @@ All 3 frontiers point toward the target, but are still 16.13 m, 7.44 m and 10.83
 After fixing Block 07 the routes are clearly more reasonable. Start frame 1 localization error is about 0.62 m and frame 413 about 0.89 m, which offsets the route start from the true pose; the printer target was judged wrong target in human review (it is actually a cabinet), so its two routes have wrong goal semantics. Per the README flow, route prediction only outputs a scene-level route; actual execution still needs the local planner to decide actions frame by frame from new images.
 
 <Figure
-  src="/images/lingbot-navi/fig07-routes-fixed.png"
+  src="/images/lingbot-navi/fig07-routes-fixed.webp"
   alt="Six coordinate route prediction routes after the fix"
   caption="Figure 7: six coordinate route prediction routes after the fix. Green is a free-space waypoint, red an obstacle waypoint, orange an unknown-area waypoint; the white circle is the start and the diamond the goal."
 />
@@ -357,7 +357,7 @@ After fixing Block 07 the routes are clearly more reasonable. Start frame 1 loca
 - **Route model itself**: among the 6 ground-truth-start plus free-goal routes, apart from start 1 to reception, the other 5 have 57.50% to 86.25% free space, with non-free points mostly mid-route; start 413 to fridge has 31 consecutive unknown-cell waypoints, showing the model does not use the occupancy grid to avoid unknown areas; the 1 occupied waypoint on start 1 to reception is only 0.03 m from the nearest free-cell center, at a grid edge.
 
 <Figure
-  src="/images/lingbot-navi/fig09-control-routes.png"
+  src="/images/lingbot-navi/fig09-control-routes.webp"
   alt="Six control routes with ground-truth start and free goal"
   caption="Figure 9: six control routes with ground-truth start and free goal. Green is a free-space waypoint, red an occupied-cell waypoint, orange an unknown-cell waypoint; the white circle is the start and the diamond the goal."
 />
@@ -378,13 +378,13 @@ Both routes execute reliably to near the endpoint; executed paths have 97.3% and
 The local planner is a checkpoint.pt: it takes the current RGB image, current pose, local route window and historical keyframes; it outputs the next 10 body-frame trajectory positions, 3-class action probabilities and arrival probability; the controller picks stop, forward, turn_left or turn_right and gives forward distance and target heading. Another terminal log of a remote call planning a "fridge" task shows task planning taking 49.7 s.
 
 <Figure
-  src="/images/lingbot-navi/terminal-log.png"
+  src="/images/lingbot-navi/terminal-log.webp"
   alt="Instruction execution terminal log screenshot"
   caption="Instruction execution terminal log from the Lingbot-nav evaluation: a remote ssh call to the robot asks to plan a move to the 'fridge'; task planning takes 49.7 s and shows the anchored memory pose and odometry pose."
 />
 
 <Figure
-  src="/images/lingbot-navi/fig10-planner-closed-loop.png"
+  src="/images/lingbot-navi/fig10-planner-closed-loop.webp"
   alt="Local planner closed-loop execution in the office 3DGS scene"
   caption="Figure 10: local planner closed-loop execution in the office 3DGS scene. Top row: top-view trajectories of the two routes, white is the predicted route, blue the executed path, red crosses steps landing in occupied cells; bottom row: first-person renders at stop time."
 />
