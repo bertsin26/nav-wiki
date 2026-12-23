@@ -1,8 +1,8 @@
 ---
-title: LingBot-Navi partial evaluation with real robot
+title: LingBot-Navi
 ---
 
-# LingBot-Navi partial evaluation with real robot
+# LingBot-Navi
 
 ## TL;DR
 

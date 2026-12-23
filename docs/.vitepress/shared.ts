@@ -44,8 +44,8 @@ export const reports: WikiEntry[] = [
   {
     slug: 'lingbot-navi',
     title: {
-      zh: 'LingBot-Navi 部分评测含实机',
-      en: 'LingBot-Navi partial evaluation with real robot'
+      zh: 'Lingbot-nav',
+      en: 'LingBot-Navi'
     },
     summary: {
       zh: '在 16 GB 的 RTX 5080 上完整复现 LingBot-Navi：建图、找物、重定位、航线规划、探索与局部规划。',
@@ -55,8 +55,8 @@ export const reports: WikiEntry[] = [
   {
     slug: 'lightnav-0',
     title: {
-      zh: 'LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）',
-      en: 'LightNav-0 reproduction notes (Go2 language navigation + target tracking)'
+      zh: 'LightNav-0',
+      en: 'LightNav-0'
     },
     summary: {
       zh: '在 Go2 上复现 LightNav-0 语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。',

@@ -1,8 +1,8 @@
 ---
-title: Lingbot-nav 部分评测含实机
+title: Lingbot-nav
 ---
 
-# Lingbot-nav 部分评测含实机
+# Lingbot-nav
 
 ## TL;DR
 

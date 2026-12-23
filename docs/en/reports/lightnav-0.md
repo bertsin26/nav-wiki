@@ -1,8 +1,8 @@
 ---
-title: LightNav-0 reproduction notes (Go2 language navigation + target tracking)
+title: LightNav-0
 ---
 
-# LightNav-0 reproduction notes (Go2 language navigation + target tracking)
+# LightNav-0
 
 **Conclusion**: LightNav-0 is built on Qwen3-VL-4B. It takes camera images and natural language instructions and outputs the next 10 planar waypoints, which the robot-side controller converts into velocities. We ran both language navigation and target tracking on Go2: navigation is reliable in English when the target is visible; Chinese instructions, pure rotation and exact-distance instructions are unreliable; target tracking only follows the target and has no obstacle avoidance or local planning, so following a person through a door fails. The model uses about 10.7 GB of VRAM and must run on an external GPU host; Go2's onboard 8 GB cannot run it locally. The same model switches task mode for navigation and tracking.
 

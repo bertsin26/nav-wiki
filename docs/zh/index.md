@@ -23,10 +23,10 @@ features:
   - title: Manifold4D（ICLR 2027）
     details: "单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。"
     link: /zh/entries/manifold4d
-  - title: LingBot-Navi 部分评测含实机
+  - title: Lingbot-nav
     details: 在 16 GB 的 RTX 5080 上完整复现：建图、找物、重定位、航线规划、探索与局部规划。
     link: /zh/reports/lingbot-navi
-  - title: LightNav-0 复现记录（Go2 语言导航 + 目标跟踪）
+  - title: LightNav-0
     details: 在 Go2 上复现语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。
     link: /zh/reports/lightnav-0
   - title: 条目怎么写
