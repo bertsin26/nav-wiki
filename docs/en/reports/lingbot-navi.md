@@ -4,9 +4,8 @@ title: LingBot-Navi
 
 # LingBot-Navi
 
-## TL;DR
+## Overall reproduction assessment (TL;DR)
 
-**Overall reproduction assessment**
 1. **This work demands high-quality scanning and mapping.** We asked a professional to scan the office with a Q9000. The resulting map (yu machine office fresh map.pcd, 4.1 GB, generated 2026-12-07 15:58:58, Q9000 project yhwoffice-20261207-144129, device q9000, device ID 0778) is still not good enough. The geometric accuracy of walls, furniture and object surfaces is insufficient, which directly affects the semantics and position accuracy of later language grounding.
 2. **Object semantic recognition is not always right; human review is necessary.** After the second round of human review, the 15 language grounding queries came out as 6 correct, 4 wrong target, 3 missed, 1 off-position, 1 truly absent. The model returned 51 candidate instances in total, 29 of which passed the geometric self-check, but geometric plausibility does not mean semantic correctness. The paper itself also keeps a multi-view human review step.
 3. **Image relocalization has half-meter-level error.** On the fixed memory, 40-frame single-block localization has position error median 0.766 m, p90 1.296 m, rotation error median 3.37°, p90 7.21°; 18-block multi-block memory has position error median 1.23 m, p90 5.03 m, rotation error median 9.84°, p90 78.19°. Two consecutive real-camera shots with the robot stationary also differ by about 0.40 m and 3.69°. Relocalization error directly drags routes and map markers off.
