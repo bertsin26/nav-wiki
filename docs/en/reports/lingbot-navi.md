@@ -44,9 +44,9 @@ The system has two layers: a slow-thinking global navigation large model and a f
 
 ### 2.1 Real scene scale
 
-The team scanned 1,550 real indoor places on site and publicly released 511 (475 for training, 36 independent sites for evaluation), covering 103,522.67 m² of traversable indoor floor; median area per site is 167.02 m² and the largest is 1,242.99 m². The scenes come from commercial venues, public facilities, research exhibition halls, offices, industrial workshops and fitness/entertainment venues.
+The team scanned 1,550 real indoor places on site and publicly released 511 (475 for training, 36 independent evaluation sites), covering 103,522.67 m² of traversable indoor floor; median area per site is 167.02 m² and the largest is 1,242.99 m².
 
-The 36 evaluation sites yielded 210,456 registered high-resolution color photos (median 5,785 per site, range 970 to 9,910), of which 199,917 fit 3DGS and 10,539 are held out to check novel-view rendering fidelity. The median evaluation site area is 196 m²; 13 exceed 250 m², and the largest mall floor is 853 m².
+The 36 evaluation sites yielded 210,456 registered high-resolution color photos, of which 199,917 fit 3DGS and 10,539 check novel-view rendering fidelity; the median evaluation site area is 196 m², 13 exceed 250 m², and the largest mall floor is 853 m².
 
 <Figure
   src="/images/lingbot-navi/fig02-dataset.webp"
@@ -56,10 +56,10 @@ The 36 evaluation sites yielded 210,456 registered high-resolution color photos 
 
 ### 2.2 Field scanning and cloud reconstruction (disclosure check)
 
-- **Capture and cloud reconstruction**: a handheld multi-sensor rig records LiDAR, IMU and high-resolution fisheye panoramas, then uploads them for cloud batch processing: LiDAR + IMU SLAM gives a metric trajectory and point cloud, a segmentation model masks out the operator and passers-by, visual-LiDAR joint bundle adjustment optimizes globally consistent poses and point cloud, a surface triangle mesh and a 0.15 m resolution 2D occupancy grid are extracted, and a third-order spherical-harmonic 3DGS is trained with the point cloud as prior.
-- **3DGS details**: at training time points are sorted by radial distance from Gaussian center to camera optical center (different from gsplat's default camera-space Z sort), and the projection Jacobian at wide-angle pinhole edges is constrained to reduce edge streaking and haze; the example demo.ply contains 24.629 million Gaussians in a single file (5.41 GiB).
+- **Capture and cloud reconstruction**: a handheld multi-sensor rig records LiDAR, IMU and high-resolution fisheye panoramas; cloud batch processing runs SLAM, dynamic-object segmentation and visual-LiDAR joint adjustment to output a triangle mesh and a 0.15 m resolution 2D occupancy grid, then trains a third-order spherical-harmonic 3DGS with the point cloud as prior.
+- **3DGS details**: at training time points are sorted by radial distance from Gaussian center to camera optical center (different from gsplat's default camera-space Z sort), and the projection Jacobian at wide-angle edges is constrained; the example demo.ply contains 24.629 million Gaussians (5.41 GiB).
 
-**Disclosure boundary**: the paper, appendix, website and Hugging Face docs do not disclose the brand or model of the handheld capture device, and the cloud joint bundle adjustment, dynamic-object segmentation and 3DGS training pipeline are not open-sourced. The open repository only provides the offline renderer and navigation inference code.
+**Disclosure boundary**: the paper, appendix, website and Hugging Face docs do not disclose the handheld capture device model, and the cloud joint adjustment, dynamic segmentation and 3DGS training pipeline are not open-sourced; the open repository only provides the offline renderer and navigation inference code.
 
 <Figure
   src="/images/lingbot-navi/3dgs-pipeline.webp"
@@ -79,10 +79,8 @@ Each reconstructed scene ships three assets, so pure 3DGS geometry does not stay
 
 Following paper appendix A.2 and Figure 6, the pipeline is "automatic proposals plus multi-view human review":
 
-1. **Automatic instance segmentation and 3D back-projection**: render multi-view color images and mesh depth maps, use a VLM to recognize visible object categories, run SAM 3 to predict 2D instance masks, back-project masks into a 3D surface point cloud with poses and calibrated depth, merge the same object across views by geometric overlap and filter background noise.
-2. **Multi-view human review and attribute disambiguation**: annotators check 3D positions and descriptions across views, remove view-dependent wording, and craft reference descriptions that uniquely distinguish similar objects (for example "the cyan bar stool next to the pink vase"); signage text is fitted onto its plane, rendered close-up and transcribed by hand.
-3. **Static tasks and visibility masks**: the test set has 360 static continuous task sequences, 1,497 navigation instructions and 385 in-scene targets (Chinese and English); valid stop regions are precomputed on the 2D occupancy grid (visibility.npz); stopping inside the region counts as success.
-4. **Relocation (dynamic carrying) tasks**: 150 dynamic task chains and 1,105 instructions (225 request a previously seen target again); 45 open glb models from Sketchfab, with two sets of plausible placements before and after the move set by hand (193 placement pairs, 386 state annotations), switching mid-chain to test realizing old memory is stale and searching again.
+1. **Annotation construction**: a VLM recognizes object categories, SAM 3 predicts 2D masks that are back-projected into a 3D point cloud, and geometric overlap merges the same object across views; annotators review 3D positions and descriptions across views, remove view-dependent wording, and transcribe signage text separately.
+2. **Task composition**: the static test set has 360 continuous task sequences, 1,497 navigation instructions and 385 in-scene targets (Chinese and English), with valid stop regions precomputed on the 0.15 m grid (visibility.npz) to judge success; relocation tasks have 150 task chains and 1,105 instructions (225 repeat an earlier target), using 45 open Sketchfab glb models with 193 manually set placement pairs (386 state annotations), switching mid-chain to test re-searching after stale memory.
 
 <Figure
   src="/images/lingbot-navi/fig03-benchmark-pipeline.webp"
@@ -94,10 +92,7 @@ Following paper appendix A.2 and Figure 6, the pipeline is "automatic proposals 
 
 ### 3.1 Official real-robot demo and hardware
 
-The Ant Lingbo website has a 2 min 40 s, 1× speed fully autonomous real-robot demo on the self-developed wheeled dual-arm humanoid Robbyant R2:
-
-- **Platform and sensors**: compact omnidirectional wheeled chassis, under 120 kg, with a lifting torso, dual dexterous arms (6 kg rated load per arm, working height from floor to 2 m), hot-swappable dual batteries (about 4 h runtime, self-docking), a spherical 3D LiDAR above the front of the chassis, several forward depth vision obstacle-avoidance sensors above and below the front, and stereo plus color cameras in the head.
-- **Demo tasks**: a continuous multi-task run on the ground-floor lobby of the office building — crossing zones to find an astronaut statue in the lounge, inspecting the elevator next to the restroom (the UI shows spatial memory blocks Part A/B/C), multi-turn spoken clarification to find a green handbag, live local replanning around a cleaning cart, and finally grabbing the handbag and bringing it to reception.
+The Ant Lingbo website has a 2 min 40 s, 1× speed fully autonomous real-robot demo on the self-developed wheeled dual-arm humanoid Robbyant R2: a spherical 3D LiDAR above the front of the chassis, several forward depth vision obstacle-avoidance sensors, and stereo plus color cameras in the head. On the ground-floor lobby it runs a continuous multi-task demo — finding an astronaut statue across zones, inspecting the elevator (the UI shows spatial memory blocks Part A/B/C), multi-turn spoken clarification to find a green handbag, and live replanning around a cleaning cart before bringing the handbag to reception.
 
 <Figure
   src="/images/lingbot-navi/fig04-r2-real-robot.webp"
@@ -109,11 +104,11 @@ The Ant Lingbo website has a 2 min 40 s, 1× speed fully autonomous real-robot d
 
 The on-device baseline is NVIDIA Jetson Thor (T5000, 128 GB unified LPDDR5X, about 258.5 TFLOPs dense FP16 in MAXN mode), compared with a desktop RTX A6000 (48 GB).
 
-**Verification note**: the website has a complete R2 real-robot demo video, but every quantitative metric in the paper body and appendix comes from simulation (GOAT-Bench and the in-house 3DGS benchmark). The paper does not report real-robot long-run statistical success rate, mapping/localization accuracy or end-to-end loop time. Also, the open local planner only outputs discrete actions from color images and has no low-level collision safety shell; a community reproduction (GitHub Issue 3, Unitree G1-D real-robot test) reports repeated identical actions when blocked by obstacles, so real deployment still needs a traditional depth or LiDAR safety layer.
+**Verification note**: the website has a complete R2 real-robot demo, but every quantitative metric in the paper comes from simulation (GOAT-Bench and the in-house 3DGS benchmark); it does not report real-robot statistical success rate, mapping/localization accuracy or end-to-end time. The open local planner only outputs discrete actions from color images and has no low-level collision safety shell; a community reproduction (GitHub Issue 3, Unitree G1-D) reports repeated identical actions when blocked, so real deployment still needs a depth or LiDAR safety layer.
 
 ## 4. Inference memory needs, on-device latency and large-scene scaling
 
-Real-robot inference does not load the tens-of-millions-of-Gaussians 3DGS renderer; memory use depends on the spatial memory size and how the navigation large model and local planner are deployed. The table below collects the official TensorRT measurements from paper Table 8 and Table 9, plus our local PyTorch measurements on a 16 GB GPU:
+Real-robot inference does not load the 3DGS renderer; memory use depends on spatial memory size and deployment. The table below collects official TensorRT measurements from paper Tables 8 and 9 plus our local PyTorch measurements on a 16 GB GPU:
 
 | Setup and module | Hardware | Peak memory | Single inference | Notes |
 | --- | --- | --- | --- | --- |
@@ -131,13 +126,11 @@ Real-robot inference does not load the tens-of-millions-of-Gaussians 3DGS render
   caption="Figure 5: official TensorRT inference latency and process peak memory benchmark (paper Table 8 and Table 9, on 18,846-point three-block spatial memory)."
 />
 
-**Large-scene scaling bottleneck**: paper Table 10 notes that when three-block memory grows 3× from 18,846 to 56,538 points, first memory encoding on Jetson Thor jumps 5.2× from 3.002 s to 15.708 s; even with cached encodings, a single language-finding request rises 47% from 593 ms to 874 ms. The authors acknowledge that long-term deployment in large malls or across floors needs a scene-graph-like index to load local memory blocks on demand.
-
-**Three hardware tiers**: running the full stack with unmodified weights needs at least a 24 GB GPU or a high-compute edge module with 32 to 64 GB+ unified memory (e.g. Jetson AGX Orin 64GB or Thor); a 16 GB platform needs FP8 quantization or staged memory offload; an 8 GB-class embedded board can only run the local planner or handle capture and low-level tracking.
+**Scaling and hardware tiers**: paper Table 10 shows that when three-block memory grows 3× from 18,846 to 56,538 points, first memory encoding on Jetson Thor jumps from 3.002 s to 15.708 s (5.2×), and a single language-finding request still rises 47% from 593 ms to 874 ms with cached encodings; long-term large-scene deployment needs scene-graph-like on-demand loading. Running the full stack with unmodified weights needs at least a 24 GB GPU or a 32–64 GB unified-memory edge module (e.g. Jetson AGX Orin 64GB / Thor); a 16 GB platform needs FP8 quantization or staged offload; an 8 GB-class board can only run the local planner or handle capture and low-level tracking.
 
 ## 5. Core experiment data and limitations
 
-The paper evaluates on the public residential benchmark GOAT-Bench (HM3D) and the in-house real-venue benchmark LingBot-Navi, in two groups: target-prediction mode (the model only picks the destination; the simulator finds the path) and end-to-end action-generation mode (the model controls every step itself).
+The paper evaluates on GOAT-Bench (HM3D) and the in-house LingBot-Navi benchmark in two modes: target prediction (the model only picks the destination; the simulator finds the path) and end-to-end action generation (the model controls every step itself).
 
 ### 5.1 Main experiment findings (Table 3)
 
@@ -148,8 +141,7 @@ The paper evaluates on the public residential benchmark GOAT-Bench (HM3D) and th
 />
 
 - **Leading in target finding and autonomous walking**: when only picking the destination, success rate is 68.6% in residential scenes (10 percentage points above second place) and 47.8% in large commercial scenes, far above zero-shot methods (9% to 17%); with full self-control, residential success is 56.1%, above cloud GPT-6 Astra (52.0%), and runs fully on-device (GPT-6 Astra costs about $0.8 per task and waits 16.7 s per arrival confirmation).
-- **Camera-only mapping is enough; local avoidance is the main weak spot**: removing ground-truth depth and mapping from monocular camera (LingBot-Map 2.0) drops target-finding success by only about 2 percentage points; switching to a purely visual local planner drops success clearly (residential 40.8%, large scenes 26.3%), mostly from local walking and avoidance.
-- **Large commercial scenes are much harder**: every method's success rate in malls and offices is 16 to 41 percentage points lower than in residential scenes.
+- **Camera-only mapping is enough; local avoidance and large scenes are weak spots**: removing ground-truth depth and mapping from a monocular camera (LingBot-Map 2.0) drops target-finding success by only about 2 percentage points; switching to a purely visual local planner drops success clearly (residential 40.8%, large scenes 26.3%), mostly from local walking and avoidance; every method's success rate in malls and offices is 16 to 41 percentage points lower than in residential scenes.
 
 ### 5.2 Dynamic relocation and typical failure modes
 
@@ -159,7 +151,7 @@ The paper evaluates on the public residential benchmark GOAT-Bench (HM3D) and th
   caption="Figure 7: comparison of arrival re-check strategies on 1,105 dynamic object relocation tasks (paper Table 4)."
 />
 
-Among the 150 dynamic task chains where object positions change, adding post-arrival re-check and local memory pruning raises success on moved targets from 3.33% to 15.33% (33.87% if told in advance whether the target is movable). Practically, ~15% absolute success is still early-stage. The paper lists 5 typical failure modes: block seam distortion in huge malls, heading flip in visual relocalization under dim light or repeated columns, missed/mismatched shelf and sign text, global routes hugging furniture without chassis-width checks, and wrong frontier direction.
+Among the 150 dynamic task chains, adding post-arrival re-check and local memory pruning raises success on moved targets from 3.33% to 15.33% (33.87% if told in advance whether the target is movable), still early-stage. Five typical failure modes: block seam distortion in huge malls, heading flip in visual relocalization under dim light or repeated columns, missed/mismatched shelf and sign text, global routes hugging furniture without chassis-width checks, and wrong frontier direction.
 
 ## 6. Local RTX 5080 reproduction and overall assessment
 
@@ -193,8 +185,6 @@ The original code hits three memory bottlenecks on a 16 GB GPU: the 1.72B-parame
 
 ### 6.3 Office spatial memory: 15 language grounding queries and second-round human review
 
-**Core result**: on the fixed 30,856-point office spatial memory, among 15 Chinese queries the model automatically returned 11 found and 4 not found, with 51 candidate instances in total; 29 passed the geometric self-check and 8 queries hit at least 1 instance. The second-round human review is complete: 6 correct, 4 wrong target, 3 missed, 1 off-position, 1 truly absent (compared with the old 33,502-point review, 10 verdicts unchanged and 5 changed).
-
 Final verdicts: 6 correct (fridge, reception desk, desk, door, computer monitor, trash can); 4 wrong target (printer, meeting table, chair, whiteboard); 3 missed (water dispenser, 12-person meeting room, meeting room); 1 off-position (green plant); 1 truly absent (sofa). The 5 changed: 12-person meeting room truly absent → missed; meeting table off-position → wrong target; desk blank → correct; chair blank → wrong target; trash can blank → correct. Water dispenser and printer verdicts unchanged, old notes cleared.
 
 **Automatic metric definitions and human judgment**: automatic metrics only check whether coordinates are geometrically plausible (finish_reason=eos, center and viewpoint inside the PGM map, viewpoint in free space, viewpoint within 2.0 m of the center, support points within 0.5 m XY radius of the predicted center), not whether the semantics are right. The reception-desk target was judged correct by the human but its viewpoint fell in an occupied cell, so automatic structural hit is no; desk and computer monitor each had 10 candidates and trash can had 4, all judged correct as a whole; some chair candidates passed the geometric check but were judged wrong target. Semantic correctness follows the human review.
@@ -210,8 +200,6 @@ Final verdicts: 6 correct (fridge, reception desk, desk, door, computer monitor,
 Summary finding: computer monitors, trash cans and doors are fairly accurate even when the 3D map quality is mediocre and blurry.
 
 ### 6.4 Office spatial memory: image localization evaluation
-
-**Core result**: on the 30,856-point memory the image localization evaluation is expanded from 8 to 40 frames. All 40 frames return a valid pose, 0 failures. With single-block global memory, position error median is 0.766 m, p90 1.296 m; full rotation error LRot median 3.37°, p90 7.21°. On the same batch of 20 frames with 18-block local memory, errors are clearly larger: position error median 1.23 m, LRot median 9.84°.
 
 **Method**: 40 frames are sampled uniformly from the 827-frame sequence. Single-block evaluation uses office_new_global (30,856 points, unified into block 1's frame). The multi-block comparison uses the 18-block office_new after dropping Block 07, each block keeping its own local frame. Memory is encoded once and reused across frames; about 2.0 s per frame. Position error is the distance between predicted and true camera positions; LRot is the full rotation error (rotation-matrix angle); yaw looks only at horizontal turn and is for reference.
 
@@ -256,8 +244,6 @@ Summary finding: computer monitors, trash cans and doors are fairly accurate eve
 />
 
 ### 6.5 Goal-driven exploration
-
-**Core result**: exploration answers "where to look next when the target is not in the current memory". The three scenes in 6.5 keep only one memory block: after a text target arrives, the model first grounds, says not found 3 times and gives one frontier point each (where to observe next, not the target position). This only validates the next observation point after failing to find the target; no movement is executed and no target is reached. 6.5.1 completes the full 5-round loop from Block 10 to find the reception desk.
 
 **Task definition**: this is the search phase of ObjectNav. With partial memory the model first grounds: if found, return target center and viewing pose for coordinate route planning; if not, predict a frontier. The robot moves near the frontier, takes new images to extend memory, relocalizes and grounds again, looping until found or a step limit is hit. The text target is fed directly; the current camera image is only used to localize the robot in memory.
 
@@ -305,8 +291,6 @@ All 3 frontiers point toward the target, but are still 16.13 m, 7.44 m and 10.83
 
 ### 6.6 Office spatial memory: coordinate route prediction
 
-**Core result**: 6 coordinate route prediction routes are tested on the memory after dropping Block 07. All 6 pass the protocol check, each outputs 80 waypoints, and endpoint error is 0 for all. Free-space ratio is 71% to 89%, detour factor 1.05 to 2.20. Before the fix, start 413 to reception was only 4% free space, now 88%; start 413 to fridge goes from 41% to 71%. The minimum obstacle distance is still 0 and 0 routes pass a strict all-free check; a local planner and safety control are still needed before real deployment.
-
 **Evaluation procedure**: README Demo 4. The start uses image localization on the same memory; the goal uses the viewing pose predicted by grounding; both are in the first_block frame. 2 start frames (1, 413) times 3 targets (fridge, printer, reception desk) give 6 routes.
 
 | Start | Target | Route length (m) | Detour factor | Free-space ratio | Before fix | Endpoint error (m) |
@@ -318,7 +302,7 @@ All 3 frontiers point toward the target, but are still 16.13 m, 7.44 m and 10.83
 | 413 | printer | 19.61 | 1.50 | 86% | 82% | 0.00 |
 | 413 | reception desk | 19.88 | 2.20 | 88% | 4% | 0.00 |
 
-After fixing Block 07 the routes are clearly more reasonable. Start frame 1 localization error is about 0.62 m and frame 413 about 0.89 m, which offsets the route start from the true pose; the printer target was judged wrong target in human review (it is actually a cabinet), so its two routes have wrong goal semantics. Per the README flow, route prediction only outputs a scene-level route; actual execution still needs the local planner to decide actions frame by frame from new images.
+All 6 routes output 80 waypoints with endpoint error 0; however the minimum obstacle distance is still 0 and 0 routes pass a strict all-free check, so real deployment still needs a local planner and safety control. After fixing Block 07 the routes are clearly more reasonable. Start frame 1 localization error is about 0.62 m and frame 413 about 0.89 m, which offsets the route start from the true pose; the printer target was judged wrong target in human review (it is actually a cabinet), so its two routes have wrong goal semantics. Per the README flow, route prediction only outputs a scene-level route; actual execution still needs the local planner to decide actions frame by frame from new images.
 
 <Figure
   src="/images/lingbot-navi/fig07-routes-fixed.webp"
