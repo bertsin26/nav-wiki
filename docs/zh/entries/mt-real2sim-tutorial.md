@@ -1,6 +1,6 @@
 ---
 entry: mt-real2sim-tutorial
-title: MT-Real2Sim-Tutorial（v0.2.1）
+title: MT-Real2Sim-Tutorial
 summary: 基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。
 upstream_repo: https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial
 upstream_branch: master
@@ -18,7 +18,7 @@ tags:
   - Fast-RUA
 ---
 
-# MT-Real2Sim-Tutorial（v0.2.1）
+# MT-Real2Sim-Tutorial
 
 <EntryMeta />
 

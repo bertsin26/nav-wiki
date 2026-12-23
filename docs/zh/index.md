@@ -11,16 +11,16 @@ hero:
       link: /zh/guide/
     - theme: alt
       text: 直接看条目
-      link: /zh/entries/mt-real2sim-tutorial
+      link: /zh/entries/odin-nav-stack2
 
 features:
-  - title: MT-Real2Sim-Tutorial（v0.2.1）
-    details: "基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。"
-    link: /zh/entries/mt-real2sim-tutorial
   - title: Odin-Nav-Stack2（ONS2）
     details: 基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。
     link: /zh/entries/odin-nav-stack2
-  - title: Manifold4D（ICLR 2027）
+  - title: MT-Real2Sim-Tutorial
+    details: "基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。"
+    link: /zh/entries/mt-real2sim-tutorial
+  - title: Manifold4D
     details: "单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。"
     link: /zh/entries/manifold4d
   - title: Lingbot-nav

@@ -67,14 +67,6 @@ export const reports: WikiEntry[] = [
 
 export const entries: WikiEntry[] = [
   {
-    slug: 'mt-real2sim-tutorial',
-    title: { zh: 'MT-Real2Sim-Tutorial（v0.2.1）', en: 'MT-Real2Sim-Tutorial (v0.2.1)' },
-    summary: {
-      zh: '基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。',
-      en: 'Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation.'
-    }
-  },
-  {
     slug: 'odin-nav-stack2',
     title: { zh: 'Odin-Nav-Stack2（ONS2）', en: 'Odin-Nav-Stack2 (ONS2)' },
     summary: {
@@ -83,8 +75,16 @@ export const entries: WikiEntry[] = [
     }
   },
   {
+    slug: 'mt-real2sim-tutorial',
+    title: { zh: 'MT-Real2Sim-Tutorial', en: 'MT-Real2Sim-Tutorial' },
+    summary: {
+      zh: '基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。',
+      en: 'Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation.'
+    }
+  },
+  {
     slug: 'manifold4d',
-    title: { zh: 'Manifold4D（ICLR 2027）', en: 'Manifold4D (ICLR 2027)' },
+    title: { zh: 'Manifold4D', en: 'Manifold4D' },
     summary: {
       zh: '单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。',
       en: 'Monocular video re-shooting (ICLR 2027): denoise from a point-cloud-rendered manifold along arbitrary camera trajectories.'

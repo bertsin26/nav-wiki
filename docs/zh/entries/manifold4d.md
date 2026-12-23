@@ -1,6 +1,6 @@
 ---
 entry: manifold4d
-title: Manifold4D（ICLR 2027）
+title: Manifold4D
 summary: 单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。
 upstream_repo: https://github.com/ManifoldTechLtd/Manifold4D
 upstream_branch: main
@@ -16,7 +16,7 @@ tags:
   - ICLR 2027
 ---
 
-# Manifold4D（ICLR 2027）
+# Manifold4D
 
 <EntryMeta />
 
@@ -147,5 +147,5 @@ Manifold4D 围绕 Wan2.1-T2V-14B 基座构建了点云流形起噪架构与完�
 
 ## 相关条目
 
-- [MT-Real2Sim-Tutorial（v0.2.1）](./mt-real2sim-tutorial.md)
+- [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - 上游项目主页与论文：[Manifold4D Project Page](https://yongxuqixiang.github.io/Manifold4D-Project-Page/)、[arXiv:2608.28174](https://arxiv.org/abs/2608.28174)、[HuggingFace 权重](https://huggingface.co/manifoldtech/Manifold4D)、[HuggingFace 评测集](https://huggingface.co/datasets/manifoldtech/Manifold4D-Eval)

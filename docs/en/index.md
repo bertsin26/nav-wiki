@@ -11,16 +11,16 @@ hero:
       link: /en/guide/
     - theme: alt
       text: Jump to the entries
-      link: /en/entries/mt-real2sim-tutorial
+      link: /en/entries/odin-nav-stack2
 
 features:
-  - title: MT-Real2Sim-Tutorial (v0.2.1)
-    details: "Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation."
-    link: /en/entries/mt-real2sim-tutorial
   - title: Odin-Nav-Stack2 (ONS2)
     details: "Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning."
     link: /en/entries/odin-nav-stack2
-  - title: Manifold4D (ICLR 2027)
+  - title: MT-Real2Sim-Tutorial
+    details: "Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation."
+    link: /en/entries/mt-real2sim-tutorial
+  - title: Manifold4D
     details: "Monocular video re-shooting (ICLR 2027): denoise from a point-cloud-rendered manifold along arbitrary camera trajectories."
     link: /en/entries/manifold4d
   - title: LingBot-Navi

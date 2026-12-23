@@ -1,6 +1,6 @@
 ---
 entry: mt-real2sim-tutorial
-title: MT-Real2Sim-Tutorial (v0.2.1)
+title: MT-Real2Sim-Tutorial
 summary: "Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation."
 upstream_repo: https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial
 upstream_branch: master
@@ -18,7 +18,7 @@ tags:
   - Fast-RUA
 ---
 
-# MT-Real2Sim-Tutorial (v0.2.1)
+# MT-Real2Sim-Tutorial
 
 <EntryMeta />
 

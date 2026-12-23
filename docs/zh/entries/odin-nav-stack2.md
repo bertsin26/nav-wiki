@@ -11,6 +11,8 @@ status: verified
 last_synced: "2026-12-11"
 tags:
   - 导航
+  - v0.1.0
+  - VLM
   - ROS1
   - ROS2
   - NeuPAN

@@ -1,6 +1,6 @@
 ---
 entry: manifold4d
-title: Manifold4D (ICLR 2027)
+title: Manifold4D
 summary: "Monocular video re-shooting (ICLR 2027): denoise from a point-cloud-rendered manifold along arbitrary camera trajectories."
 upstream_repo: https://github.com/ManifoldTechLtd/Manifold4D
 upstream_branch: main
@@ -16,7 +16,7 @@ tags:
   - ICLR 2027
 ---
 
-# Manifold4D (ICLR 2027)
+# Manifold4D
 
 <EntryMeta />
 
@@ -147,5 +147,5 @@ The public repository is an inference-only research release with several practic
 
 ## Related entries
 
-- [MT-Real2Sim-Tutorial (v0.2.1)](./mt-real2sim-tutorial.md)
+- [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - Upstream project page & links: [Manifold4D Project Page](https://yongxuqixiang.github.io/Manifold4D-Project-Page/), [arXiv:2608.28174](https://arxiv.org/abs/2608.28174), [HuggingFace weights](https://huggingface.co/manifoldtech/Manifold4D), [HuggingFace eval scenes](https://huggingface.co/datasets/manifoldtech/Manifold4D-Eval)
