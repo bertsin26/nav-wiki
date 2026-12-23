@@ -20,6 +20,9 @@ features:
   - title: Odin-Nav-Stack2（ONS2）
     details: 基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。
     link: /zh/entries/odin-nav-stack2
+  - title: Manifold4D（ICLR 2027）
+    details: "单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。"
+    link: /zh/entries/manifold4d
   - title: LingBot-Navi 部分评测含实机
     details: 在 16 GB 的 RTX 5080 上完整复现：建图、找物、重定位、航线规划、探索与局部规划。
     link: /zh/reports/lingbot-navi

@@ -81,6 +81,14 @@ export const entries: WikiEntry[] = [
       zh: '基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。',
       en: 'Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning.'
     }
+  },
+  {
+    slug: 'manifold4d',
+    title: { zh: 'Manifold4D（ICLR 2027）', en: 'Manifold4D (ICLR 2027)' },
+    summary: {
+      zh: '单目视频重拍框架（ICLR 2027）：在点云渲染流形上起噪，沿任意新相机轨迹重绘动态场景。',
+      en: 'Monocular video re-shooting (ICLR 2027): denoise from a point-cloud-rendered manifold along arbitrary camera trajectories.'
+    }
   }
 ]
 
