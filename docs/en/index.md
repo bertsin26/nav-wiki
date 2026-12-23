@@ -14,8 +14,8 @@ hero:
       link: /en/entries/mt-real2sim-tutorial
 
 features:
-  - title: MT-Real2Sim-Tutorial
-    details: Run navigation algorithms in Isaac Sim through the same ROS interface as the real robot.
+  - title: MT-Real2Sim-Tutorial (v0.2.1)
+    details: "Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation."
     link: /en/entries/mt-real2sim-tutorial
   - title: Odin-Nav-Stack2 (ONS2)
     details: "Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning."

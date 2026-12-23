@@ -68,10 +68,10 @@ export const reports: WikiEntry[] = [
 export const entries: WikiEntry[] = [
   {
     slug: 'mt-real2sim-tutorial',
-    title: { zh: 'MT-Real2Sim-Tutorial', en: 'MT-Real2Sim-Tutorial' },
+    title: { zh: 'MT-Real2Sim-Tutorial（v0.2.1）', en: 'MT-Real2Sim-Tutorial (v0.2.1)' },
     summary: {
-      zh: '把真实场景搬进 Isaac Sim，用和实机一样的 ROS 接口跑导航算法。',
-      en: 'Run navigation algorithms in Isaac Sim through the same ROS interface as the real robot.'
+      zh: '基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。',
+      en: 'Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation.'
     }
   },
   {

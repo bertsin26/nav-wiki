@@ -1,145 +1,170 @@
 ---
 entry: mt-real2sim-tutorial
-title: MT-Real2Sim-Tutorial
-summary: 把真实场景搬进 Isaac Sim，用和实机一样的 ROS 接口跑导航算法。
+title: MT-Real2Sim-Tutorial（v0.2.1）
+summary: 基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。
 upstream_repo: https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial
-upstream_branch: v2
-upstream_commit: 99b68df
-upstream_commit_date: "2026-11-17"
-license: Apache-2.0
+upstream_branch: master
+upstream_commit: d9aec8e
+upstream_commit_date: "2026-12-23"
+license: Apache-2.0 + CC BY-NC-SA 4.0
 status: verified
-last_synced: "2026-12-11"
+last_synced: "2026-12-23"
 tags:
   - 仿真
-  - Isaac Sim
-  - ROS1
-  - Real2Sim
+  - v0.2.1
+  - Isaac Sim 6.2
+  - 3DGS
+  - ROS2
+  - Fast-RUA
 ---
 
-# MT-Real2Sim-Tutorial
+# MT-Real2Sim-Tutorial（v0.2.1）
 
 <EntryMeta />
 
 <SourceFiles
   :paths="[
     'README.md',
-    'start.sh',
+    'install.sh',
+    'scripts/setup.sh',
+    'webui/server.py',
     'r2s2r/run_sim.py',
-    'ros1_ws/src/sim_bridge/scripts/bridge_node.py',
-    'ros1_ws/src/sim_bridge/config/bridge_params.yaml',
-    'ros1_ws/src/nav_algo/launch/nav_algo.launch',
-    'ros1_ws/src/nav_algo/config/nav_params.yaml',
-    'docker/docker-compose.yml'
+    'ros2_ws/src/sim_bridge_ros2/sim_bridge_ros2/bridge_node.py',
+    'tools/convert_q9000_scene.py',
+    'r2s2r/rua/arm_sim.py',
+    'r2s2r/rua/runner.py',
+    'docker/compose.isaac62.yml',
+    'docker/compose.arm62.yml'
   ]"
 />
 
 ## 这是什么 / 解决什么问题
 
-一句话：把真实场景扫描成资产，在 Isaac Sim 5.1 里跑机器人和传感器，再通过一条 TCP 桥把数据喂给 ROS1 Noetic 的导航栈，接口和实机完全一样。
+一句话：MT-Real2Sim `v0.2.1` 是基于 Isaac Sim 6.2（RT2 实时光追 + NuRec 3DGS 三维高斯泼溅）与 ROS 2 Jazzy（Robot Operating System 2，机器人操作系统 2）的 Real2Sim 具身智能仿真器——**一行命令一键安装，网页端一键启停**，在同一套 1:1 实景扫描核心上同时跑通 **ONS2（Odin-Nav-Stack2）移动导航** 与 **Fast-RUA（视觉语言工具调用桌面操作框架）机械臂操作**。
 
-它解决三个问题：
+它解决四个核心痛点：
 
-- 导航算法要在真机上反复试错，成本高、也容易撞坏设备。
-- 仿真和实机接口不一致时，仿真里跑通的代码上真机还要再改一遍。
-- 不同机器人的仿真配置散落各处，换一个平台又要重搭环境。
-
-这个框架让仿真里验证过的导航算法可以零修改搬到实机：实机只需要把 `sim_bridge` 换成 `odin_driver`，`nav_algo` 不动。
+- **真机试错贵、门槛高**：不用先买实体机器人，单机即可高频回归测试导航、感知与操作算法。
+- **传统仿真画面假、物理偏**：用 NuRec 3DGS 负责照片级渲染，叠加不可见真实 `mesh.usd` 负责物理碰撞与激光命中，视觉与物理双保真。
+- **仿真与实机接口不一致**：导航侧 `sim_bridge_ros2` 暴露和真机 Odin1 完全一致的 `/odin1/*` 话题与 TF（Transform，坐标变换树），上真机只需换成物理驱动，算法零修改。
+- **环境配置和日常操作太碎**：提供浏览器图形化一键安装向导与中英文双语一体化 Web 控制台，免去手动拼 Docker 与多终端命令。
 
 ## 上游来源
 
 | 项 | 内容 |
 | --- | --- |
 | 仓库 | [ManifoldTechLtd/MT-Real2Sim-Tutorial](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial) |
-| 分支 | `v2` |
-| 参考 commit | `99b68df`（2026-11-17，公开可见） |
-| 许可证 | Apache-2.0 |
+| 版本 | `v0.2.1` |
+| 分支 | `master` |
+| 参考 commit | `d9aec8e`（2026-12-23，公开可见） |
+| 许可证 | 代码 `Apache-2.0`；扫描场景与 RM 相关资产 `CC BY-NC-SA 4.0`（双轨隔离） |
+| 项目主页 | [MT-Real2Sim Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/?lang=zh) |
 
-上游 `v2` 在参考 commit 之后还在更新，本条目按 2026-12-11 的公开状态整理；"我们改了什么"一节以 `99b68df` 为准。
+本条目按 2026-12-23 公开 `master` 分支 `d9aec8e`（`v0.2.1`）整理；历史 `v2` 分支（Isaac Sim 5.1 + ROS 1 Noetic）仍保留在上游供参考。
 
 ## 算法与流程分解
 
+整套仿真器以“一键实景建场 → 双路线仿真运行 → 网页端统一操控”串成闭环。
+
 <div class="steps">
 
-1. **场景与机器人**：加载 USDZ 场景，按参数选择机器人（kinematic_car、Spot、Go2、RoboMaster 哨兵车）。
-2. **传感器**：SensorSuite 提供 LiDAR、Camera、IMU。
-3. **桥接**：TcpBridgeServer 用 msgpack 帧通过 TCP 把位姿、点云、图像发出去，把 `/cmd_vel` 收进来。
-4. **ROS 侧**：`sim_bridge` 把数据转成 ROS 话题，并维护 TF。
-5. **导航算法**：`nav_algo`（C++）订阅这些话题，发布 `/cmd_vel`。
-6. **上真机**：`odin_driver` 替换 `sim_bridge`，`nav_algo` 不改。
+1. **实景扫描一键建场**：用留形科技 Q9000 采集真实空间并经 MindCloudX AI 导出 `3dgs.ply`、`mesh.ply`、`cloud.pcd`，在网页端批量转换（或运行 `tools/convert_q9000_scene.py`），自动生成带 3DGS 视觉与不可见碰撞层的 `<name>_gaussroot.usdz`、2D PGM（Portable Gray Map，灰度占据栅格地图）和场景配置。
+2. **路线一 · 移动导航（ONS2）**：Isaac Sim 6.2 加载场景与机器人（Unitree Go2、RoboMaster 哨兵车、`kinematic_car`、`Spot`），通过 `SensorSuite` 输出 RTX LiDAR、RGB-D（彩色与深度图像）和 IMU（Inertial Measurement Unit，惯性测量单元），经 `TCP :9090`（msgpack）接入 ROS 2 Jazzy 容器。
+3. **与真机一致的 ROS 2 桥接**：`sim_bridge_ros2` 按 `frame_layout: odin` 发布 `/odin1/cloud_slam`（彩色点云）、`/odin1/depth`、`/odin1/image/compressed`、`/odin1/odometry`、`/odin1/imu`、`/clock` 与 TF，并接收 `/cmd_vel`。可直接驱动 ONS2 多航点巡检，也能在 `teleop` 模式零 ONS2 依赖接入自研 SLAM、规划或强化学习（Reinforcement Learning，RL）算法。
+4. **路线二 · 桌面操作（Fast-RUA）**：同一 Isaac Sim 6.2 底座上运行 Franka 机械臂与扫描实景桌面 `real_table`，`r2s2r/rua/arm_sim.py`（`:18400`）提供单/双 Odin1 视角（`single_odin` / `odin_plus_wrist`）和可选深度模式（`mesh_depth` / `lidar_depth`）。
+5. **自然语言闭环与录制**：组合 SAM3（Segment Anything Model 3，`:18300`）分割、本地视觉语言模型（Vision-Language Model，VLM，`:18080`，`Fast-RUA-4B-SFT`）与持久 Python Harness（`find`/`measure`/`goto`/`arc`/`gripper`/`look`），逐轮完成抓放、分拣与多步任务，并由 `OdinRecorder` 落盘帧级观测、回放与基准汇总。
+6. **网页端一键操控与零修改上真机**：`webui/server.py`（`:8766`）把建场、启停、出生点 `(X, Y, Yaw)`、地图点选航点、三路实时视频、`.mcap`/`.mp4` 录制与冻结恢复收进同一个浏览器界面；导航栈验证完上真机只需把 `sim_bridge_ros2` 换成 Odin1 驱动。
 
 </div>
 
 <Figure
   src="/images/real2sim-bridge.svg"
-  alt="Isaac Sim 容器通过 TCP 与 ROS1 容器通信的架构图"
-  caption="Isaac Sim 与 ROS1 之间的桥接：换掉 sim_bridge 就能上真机。"
+  alt="MT-Real2Sim v0.2.1 架构图：实景资产流水线、Isaac Sim 6.2 移动导航与桌面操作双路线以及统一 Web 控制台"
+  caption="MT-Real2Sim v0.2.1 全栈架构：一套 Isaac Sim 6.2 Real2Sim 核心同时驱动 ONS2 移动导航与 Fast-RUA 桌面操作。"
   :n="1"
 />
 
 ## 复现环境
 
+移动导航需要支持 Isaac Sim 6.2 的 NVIDIA RTX 显卡和 Docker；同时运行 Fast-RUA 桌面操作还需为 SAM3 与本地 VLM 预留足够显存和宿主机 Python 环境。
+
 | 项 | 要求 |
 | --- | --- |
-| 系统 | Ubuntu 22.04 / 24.04 |
-| GPU | NVIDIA RTX 3070 及以上（显存 ≥ 8 GB） |
-| 驱动 | NVIDIA ≥ 560 |
-| 容器 | docker + docker-compose-v2 + nvidia-container-toolkit |
-| 仿真镜像 | `r2s2r-isaac:5.1.0` |
-| ROS | Noetic（跑在容器里） |
+| 系统 | Ubuntu 22.04 / 24.04（可选 GUI 视口需要 X11 桌面） |
+| GPU 与驱动 | 支持 Isaac Sim 6.2 的 NVIDIA RTX 显卡（全栈已在 RTX 5080 验证），驱动 ≥ 570.169 |
+| 容器环境 | Docker Engine + Docker Compose v2 + `nvidia-container-toolkit`（首次拉取基础镜像需先 `docker login nvcr.io`） |
+| 仿真与 ROS 镜像 | `r2s2r-isaac:6.2.0` + `isaac_nav_ros2:jazzy`（优先从 GHCR（GitHub Container Registry）拉取预构建镜像） |
+| 宿主机 Python | 网页控制台仅需系统 `python3` + `pyyaml`；Fast-RUA 另需 `RUA_PYTHON` 与上游 `Fast-RUA` harness（`RUA_HARNESS_SRC`） |
 
 ## 怎么跑起来
 
-```bash
-# 默认启动（上游 v2 当前默认是 Go2 + 园区场景，带键盘遥操作）
-./start.sh
+普通用户直接用 **1 行命令一键安装** + **网页端一键使用**，全程图形化点选即可完成部署与仿真；开发者也可以克隆源码使用命令行调试。
 
-# 换机器人
-./start.sh --robot kinematic_car
-./start.sh --robot spot
-./start.sh --robot robomaster
-
-# 指定场景目录
-./start.sh --scene /path/to/dataset
-
-# 停止
-./start.sh --stop
-```
-
-首次启动要拉 ROS 镜像（约 2 GB）、编译 ROS 工作空间、让 Isaac Sim 编译 shader（首次 5–10 分钟）。第一次建议放大超时：
+**第一步：一行命令一键安装（自动打开浏览器向导 `:8768`）**
 
 ```bash
-MAX_WAIT=1800 ./start.sh
+curl -fsSL https://raw.githubusercontent.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/master/install.sh | bash
 ```
 
-键盘遥操作：`W/S` 前进后退，`Q/E` 转向，`空格` 急停；松开按键约 0.35 秒后自动停。
+运行后会自动克隆仓库并在浏览器打开 `http://127.0.0.1:8768`，图形化引导完成硬件体检、国内/国际加速源切换、镜像与资产安装进度跟踪，并生成桌面快捷图标。
+
+**第二步：打开网页端一键使用（`:8766` 双工作区）**
+
+```bash
+python3 webui/server.py --port 8766
+# 浏览器打开 http://127.0.0.1:8766（导航）或 http://127.0.0.1:8766/#rua（机械臂），也可直接双击桌面图标
+```
+
+- **移动导航 Tab**：下拉选场景、机器人（`go2` / `robomaster` / `kinematic_car` / `spot`）、模式（`teleop` 或 `ons2`）和出生点 `(X, Y, Yaw)`，点击 **一键启动**；支持地图直接点选多航点、批量转换自有 Q9000 扫描场景、一键录 `.mcap`/`.mp4`、冻结告警一键重启，以及 Foxglove（`ws://localhost:8765`）实时看点云与深度。
+- **机械臂 RUA Tab**：点击 **一键启动 RUA** 自动拉起 Arm Sim `:18400` + SAM3 `:18300` + VLM `:18080`；点选单/双 Odin1、深度模式与 `real_table` 场景，输入自然语言指令（如 `Put the blue cube into the red box`）一键执行，页面内实时查看三路视频、逐轮代码推理轨迹与 episode 回放。
+
+**（可选）开发者源码构建与命令行入口**
+
+```bash
+git clone https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial.git && cd MT-Real2Sim-Tutorial
+./scripts/setup.sh --check && ./scripts/setup.sh --all
+./scripts/setup.sh --init-assets --assets-dir /path/to/downloaded_assets
+
+# 命令行批量转换 Q9000 场景 / 无界面启动导航（传 ROBOT_TYPE=robomaster 等可零代码换车）
+python3 tools/convert_q9000_scene.py --input-dir ./map-pack --batch
+SIM_CONFIG62=/workspace/r2s2r/configs/go2_inspection_rm_62.yaml \
+  docker compose -p isaac62 -f docker/compose.isaac62.yml up -d
+```
 
 ## 我们改了什么（适配点）
 
+相比早期 `v2`（Isaac Sim 5.1 + ROS 1 Noetic），`v0.2.1` 把底层仿真、桥接、建场、双路线任务和一键装用体验全面升级。
+
 | 改了什么 | 为什么 | 在哪 |
 | --- | --- | --- |
-| Go2 控制器换成 MoE-CTS 策略 + 机体系速度 PI 外环 | 上游的 Go2 控制器是实验性的，步态不稳 | `r2s2r/core/assets/go2/`（策略来源 wertyuilife2/go2_rl_robotlab，Apache-2.0，带 provenance.json） |
-| 新增 `calibration/odin1_go2` 标定 | 让仿真里的雷达外参与实机 Odin1 + Go2 对齐 | `r2s2r/configs/calibration/odin1_go2` |
-| 新增 `CLOCK (0x06)` 消息并开启 `/use_sim_time` | 位姿、点云、时间戳统一用仿真时间，避免 TF 和定时器错位 | `r2s2r/bridge/protocol.py`、`bridge.launch` |
-| TCP 写缓冲排空 | 防止消息堆积，同时保留半帧 | `r2s2r/bridge/` |
-| 键盘遥操作让位 | 已有节点在发 `/cmd_vel` 时，键盘不再抢占 | `nav_demo` 遥操作节点 |
-| 渲染与 PhysX 诊断、雷达 profile 工具 | 排查卡死和点云异常 | `tools/capture_hang.sh`、`tools/gen_raster_lidar_json.py` |
-
-没有动的部分：上游的车辆几何、导航包、规划器依赖。
+| 一键浏览器安装向导（`:8768`）与 GHCR 预构建镜像优先拉取 | 把硬件预检、镜像构建、资产下载、加速源切换和桌面图标收成一行命令，大幅降低新机器上手门槛 | `install.sh`、`scripts/setup.sh`、`scripts/setup_wizard.py` |
+| 中英文双语一体化 Web 控制台（`:8766`）与冻结自动取证 | 在一个网页里一键完成导航与机械臂启停、选点、批量建场、录制和 RT2 冻结重启，不用切多终端 | `webui/`、`tools/capture_freeze_monitor.sh` |
+| 底座升级至 Isaac Sim 6.2（RT2 + NuRec 3DGS + 不可见碰撞 `mesh.usd`） | 纯网格不逼真、纯 3DGS 无碰撞，配对后同时满足视觉与物理激光交互 | `docker/Dockerfile.isaac62`、`r2s2r/core/scene_builder.py`、`r2s2r/core/isaac_compat.py` |
+| Q9000 + MindCloudX AI 一键批量场景转换流水线 | 把 `.nurec`、碰撞网格、2D 占据栅格与 YAML 组装压成一步批处理 | `tools/convert_q9000_scene.py`、`tools/build_scan_scene.py`、`docs/mt-r2s/mindx2isaacsim/` |
+| ROS 2 Jazzy `sim_bridge_ros2`、`frame_layout: odin`、彩色点云着色、深度补全与多车型控制增强 | 对齐真机 `/odin1/*` 话题与 `/clock`，叠加 Go2 MoE-CTS + 比例-积分（PI）外环、RoboMaster 加减速平滑、稳定 `view_cam` 与楼梯缓坡代理 | `ros2_ws/src/sim_bridge_ros2/`、`r2s2r/bridge/`、`r2s2r/core/`、`tools/urdf_to_usdz.py` |
+| 新增 Fast-RUA 桌面操作 Real2Sim 路线（Arm Sim + SAM3 + VLM + 持久 Harness + `OdinRecorder`） | 让自然语言机械臂操作在扫描桌面 `real_table` 上支持单/双 Odin1 与深度模式对比及帧级评测录制 | `r2s2r/rua/`、`r2s2r/configs/franka_rua_62.yaml`、`docker/compose.arm62.yml` |
 
 ## 效果（只写相对值）
 
-- 28 项回归检查全部通过，覆盖运行时、观测、时钟、位姿、标定和遥操作。
-- Isaac Sim 5.1 下，站立、前进、正负偏航四类动作各完成一段指令，没有摔倒。
-- 雷达扫描与仿真时间对齐；重复帧、过期帧、无效帧会被丢弃。
+在 Isaac Sim 6.2 上，`v0.2.1` 的 ONS2 移动导航与 Fast-RUA 桌面操作双路线均已稳定跑通，视觉保真度、控制稳定性与上手效率相比旧版均有明显提升。
+
+- **视觉与物理双保真**：相比早期纯网格渲染，NuRec 3DGS 叠加不可见碰撞层让相机画面接近实拍，同时保留完整物理碰撞与激光返回；点云着色、深度补全与仿真时钟对齐后可直接喂给下游感知和避障算法。
+- **多车型导航闭环与真机一致**：Go2 切换 MoE-CTS 策略加外环 PI 控制并补齐防绊脚碰撞罩与台阶缓坡代理后，在多地形场景中比旧控制器明显更稳；各车型共用 `/odin1/*` 接口，仿真调好的 ONS2 栈上真机无需改算法（详细指标见上游项目主页）。
+- **桌面操作与双视角收益**：在扫描桌面 `real_table` 与合成任务上，零样本 `Fast-RUA-4B-SFT` 通过持久 Python Harness 可稳定完成抓放、按色分拣及多步复合任务；双 Odin1（外部加腕部）配合 `mesh_depth` 相比单外部视角在遮挡消解与抓放确认上更可靠（完整自主评测见上游项目主页）。
+- **一键装用效率**：浏览器向导加预构建镜像拉取显著缩短了新机冷启动耗时，一体化网页控制台让日常调试、建场、录制和排障比手动多终端高效得多。
 
 ## 已知限制
 
-- 10×19 cm 的台阶没通过，这是 Go2 策略本身的限制，详见上游 `r2s2r/core/assets/go2/README.md`。
-- 同时触发 profile 的时间跨度必须不超过 1 ms；这不是通用的逐束去畸变实现。
-- 改车辆几何不在这次改动的范围内。
-- 上游 `v2` 在参考 commit 之后仍有更新，条目可能与最新上游有出入，以仓库为准。
+当前 `v0.2.1` 在运行时稳定性、显存门槛、地形策略与资产授权上仍有明确边界。
+
+- **RT2 偶发冻结**：Isaac Sim 6.2 的 RT2 后端长时间运行偶发主循环停摆，需依赖网页控制台冻结告警取证并一键重启容器恢复。
+- **ROS 2 大点云传输配置**：ROS 2 容器内必须加载 `fastdds_large_msg.xml`（`FASTRTPS_DEFAULT_PROFILES_FILE`），否则稠密点云易丢帧。
+- **盲四足陡台阶限制**：Go2 盲步态在较陡真实扫描台阶上仍有通过限制，需在场景 YAML 里补充不可见斜坡碰撞代理（`collision_proxies`）。
+- **Fast-RUA 显存与外部资产**：同跑 Isaac Sim 6.2、SAM3 与本地 VLM 对显存和宿主机 Python 环境要求较高；模型权重、Franka USD 与 `.usdz` 场景需独立下载初始化。
+- **双轨授权与分支边界**：源码采用 `Apache-2.0`，扫描场景与 RM 资产采用 `CC BY-NC-SA 4.0`（非商业）；与 `GPL-3.0` 的 ONS2 仅跨 ROS 2/容器边界通信；旧 `v2`（ROS 1）仅作兼容保留。
 
 ## 相关条目
 
 - [Odin-Nav-Stack2（ONS2）](./odin-nav-stack2.md)
-- 上游说明文档：[docs/simulation_updates.md](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/v2/docs/simulation_updates.md)
+- 上游项目主页：[MT-Real2Sim v0.2.1 Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/?lang=zh)
+- 上游公开文档：[文档导航中心](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/README.zh-CN.md)、[Web 控制台指南](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/webui-guide.zh-CN.md)、[Q9000 扫图与场景转换](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.zh-CN.md)、[仿真器 ↔ ONS2 接口契约](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/ons2/simulation-interface.zh-CN.md)、[Fast-RUA 架构与部署](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/rua/architecture.zh-CN.md)
