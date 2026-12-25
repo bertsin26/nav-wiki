@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 296" width="920" height="296" role="img" aria-label="ONS2 从零部署到日常运维全流程" font-family="Inter, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect width="920" height="296" rx="14" fill="#ffffff" />
+  <rect x="0.5" y="0.5" width="919" height="295" rx="14" fill="none" stroke="#e4e9ef" />
+
+  <text x="28" y="38" font-size="15" font-weight="700" fill="#1b1a17">ONS2 交付与运维四步闭环</text>
+  <text x="230" y="38" font-size="12.5" fill="#6e6b63">主机零依赖安装 · 浏览器全流程管控 · 无需克隆源码</text>
+
+  <!-- Step 1 -->
+  <rect x="28" y="58" width="194" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="42" y="72" width="32" height="22" rx="6" fill="#2563eb" />
+  <text x="58" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">01</text>
+  <text x="82" y="88" font-size="14" font-weight="700" fill="#1b1a17">一键装机</text>
+  <text x="42" y="114" font-size="11.5" font-weight="600" fill="#2563eb">ONS2一键安装程序</text>
+  <text x="42" y="136" font-size="11.5" fill="#3d3b36">• 局域网发现 + 装前体检</text>
+  <text x="42" y="156" font-size="11.5" fill="#3d3b36">• 自动装 Docker / udev</text>
+  <text x="42" y="176" font-size="11.5" fill="#3d3b36">• 离线包 / 在线拉取镜像</text>
+  <text x="42" y="194" font-size="11" fill="#6e6b63">含 USB 3.0 与端口验收</text>
+
+  <line x1="226" y1="132" x2="246" y2="132" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 2 -->
+  <rect x="252" y="58" width="194" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="266" y="72" width="32" height="22" rx="6" fill="#2563eb" />
+  <text x="282" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">02</text>
+  <text x="306" y="88" font-size="14" font-weight="700" fill="#1b1a17">可视化调参</text>
+  <text x="266" y="114" font-size="11.5" font-weight="600" fill="#2563eb">/robot-tuner 工作台</text>
+  <text x="266" y="136" font-size="11.5" fill="#3d3b36">• 底盘类型与横移能力</text>
+  <text x="266" y="156" font-size="11.5" fill="#3d3b36">• 车体长宽高与碰撞包络</text>
+  <text x="266" y="176" font-size="11.5" fill="#3d3b36">• 拖拽标定 Odin1 与倾角</text>
+  <text x="266" y="194" font-size="11" fill="#6e6b63">支持 YAML 导入导出复用</text>
+
+  <line x1="450" y1="132" x2="470" y2="132" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 3 -->
+  <rect x="476" y="58" width="194" height="148" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="490" y="72" width="32" height="22" rx="6" fill="#2563eb" />
+  <text x="506" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">03</text>
+  <text x="530" y="88" font-size="14" font-weight="700" fill="#1b1a17">建图与 3D 导航</text>
+  <text x="490" y="114" font-size="11.5" font-weight="600" fill="#2563eb">Web 控制台 (:18090)</text>
+  <text x="490" y="136" font-size="11.5" fill="#3d3b36">• 上传 .pcd 自动生成拓扑图</text>
+  <text x="490" y="156" font-size="11.5" fill="#3d3b36">• 上传 .bin 启用重定位</text>
+  <text x="490" y="176" font-size="11.5" fill="#3d3b36">• 或切 3D 无图 SLAM 模式</text>
+  <text x="490" y="194" font-size="11" fill="#6e6b63">打点巡检 / 语音指令 / 遥控</text>
+
+  <line x1="674" y1="132" x2="694" y2="132" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Step 4 -->
+  <rect x="700" y="58" width="192" height="148" rx="10" fill="#f0fdf9" stroke="#99f6e4" />
+  <rect x="714" y="72" width="32" height="22" rx="6" fill="#0f766e" />
+  <text x="730" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">04</text>
+  <text x="754" y="88" font-size="14" font-weight="700" fill="#1b1a17">签名 OTA 升级</text>
+  <text x="714" y="114" font-size="11.5" font-weight="600" fill="#0f766e">运维代理 (:18099)</text>
+  <text x="714" y="136" font-size="11.5" fill="#3d3b36">• 在线签名清单一键升级</text>
+  <text x="714" y="156" font-size="11.5" fill="#3d3b36">• 离线 .tar.zst + SHA256</text>
+  <text x="714" y="176" font-size="11.5" fill="#3d3b36">• 健康检查失败自动回滚</text>
+  <text x="714" y="194" font-size="11" fill="#6e6b63">全程保留地图与调参配置</text>
+
+  <!-- Persistence layer -->
+  <rect x="28" y="224" width="864" height="50" rx="10" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="46" y="246" font-size="12.5" font-weight="700" fill="#1d4ed8">宿主机持久化数据卷 /opt/odin/data/</text>
+  <text x="46" y="264" font-size="11.5" fill="#3d3b36">统一保存地图与拓扑图、巡检点位与路线、机器人参数 robot_profile.yaml — 容器重建与 OTA 升级不丢失，异常自动恢复配置备份</text>
+</svg>

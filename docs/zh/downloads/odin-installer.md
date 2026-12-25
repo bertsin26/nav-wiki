@@ -58,6 +58,24 @@ ARM64 Linux 主机将文件名替换为 `odin-installer-linux-arm64`。如需指
 
 </div>
 
+::: warning 安装期间请勿断电
+向导执行依赖安装、镜像写入与容器拉起期间，**请勿给机载电脑断电或重启，勿断开网络或关闭浏览器页面**，等待第 4 步硬件与链路验收全部通过后再操作。
+:::
+
+<Figure
+  :n="1"
+  src="/images/ons2/installer-connect.webp"
+  alt="ONS2 一键安装程序装前体检界面"
+  caption="装前环境体检界面：自动识别目标设备架构并给出对应镜像包指引，逐项列出硬件、USB 3.0 与端口检查结果。"
+/>
+
+<Figure
+  :n="2"
+  src="/images/ons2/installer-progress.webp"
+  alt="ONS2 一键安装程序安装进度与请勿断电提示"
+  caption="一键安装过程界面：顶部常驻「请勿断电」醒目提示，实时展示流式镜像推送进度、6 步执行状态与安装日志。"
+/>
+
 ## 校验下载完整性
 
 下载 [SHA256SUMS.txt](https://github.com/bertsin26/nav-wiki/releases/download/odin-installer-v1.0.0/SHA256SUMS.txt) 后，可在本地核对校验和：

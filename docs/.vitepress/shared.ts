@@ -73,8 +73,8 @@ export const tutorials: WikiEntry[] = [
       en: 'ONS2 Deployment & Setup Guide'
     },
     summary: {
-      zh: '从装机、可视化调参、上传地图到后续 OTA 升级与回滚的完整上手指南。',
-      en: 'End-to-end guide from one-click Docker setup and visual tuning to map upload and OTA updates.'
+      zh: '图文详解一键装机、可视化调参、上传地图启动 3D 导航与后续签名 OTA 升级回滚。',
+      en: 'Illustrated end-to-end guide covering one-click Docker setup, visual tuning, map upload, and signed OTA updates.'
     }
   },
   {
@@ -84,8 +84,8 @@ export const tutorials: WikiEntry[] = [
       en: 'ONS2 Web Console Guide'
     },
     summary: {
-      zh: '详解巡检打点、自然语言指令、遥控画面、机器人调参、工具与诊断全功能。',
-      en: 'Complete walkthrough of Inspection, Command, Teleop, Robot Tuner, Tools, Recording, and Diagnostics.'
+      zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
+      en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
     }
   }
 ]
@@ -132,28 +132,14 @@ export const entries: WikiEntry[] = [
 ]
 
 /**
- * Entries come first, contributor material is kept in its own group so it
- * never sits next to the algorithm entries.
+ * Onboarding tutorials and downloads come right after Overview so operators
+ * find deployment guides immediately, followed by technical entries and reports.
  */
 export function sidebar(locale: Locale) {
   return [
     {
       text: locale === 'zh' ? '概览' : 'Overview',
       link: `/${locale}/`
-    },
-    {
-      text: locale === 'zh' ? '算法条目' : 'Algorithm entries',
-      items: entries.map((entry) => ({
-        text: entry.title[locale],
-        link: `/${locale}/entries/${entry.slug}`
-      }))
-    },
-    {
-      text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
-      items: reports.map((report) => ({
-        text: report.title[locale],
-        link: `/${locale}/reports/${report.slug}`
-      }))
     },
     {
       text: locale === 'zh' ? '使用教程' : 'Tutorials',
@@ -170,7 +156,21 @@ export function sidebar(locale: Locale) {
       }))
     },
     {
-      text: locale === 'zh' ? '贡献者指南' : 'Contributor guide',
+      text: locale === 'zh' ? '算法条目' : 'Algorithm entries',
+      items: entries.map((entry) => ({
+        text: entry.title[locale],
+        link: `/${locale}/entries/${entry.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
+      items: reports.map((report) => ({
+        text: report.title[locale],
+        link: `/${locale}/reports/${report.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '阅读与写作指南' : 'Reading & writing guide',
       items: guides.map((guide) => ({
         text: guide.title[locale],
         link: `/${locale}/guide/${guide.slug}`

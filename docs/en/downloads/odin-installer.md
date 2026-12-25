@@ -58,6 +58,24 @@ On ARM64 Linux hosts, replace the filename with `odin-installer-linux-arm64`. To
 
 </div>
 
+::: warning Do not power off during installation
+While the wizard is installing dependencies, streaming images, and starting containers, **do not power off or reboot the onboard computer, disconnect the network cable, or close the browser tab**. Wait until Step 4 confirms all checks have passed.
+:::
+
+<Figure
+  :n="1"
+  src="/images/ons2/installer-connect.webp"
+  alt="ONS2 One-Click Installer preflight diagnostics"
+  caption="Preflight diagnostics view (UI shown in Chinese): detects target CPU architecture, recommends the matching archive, and validates hardware, USB 3.0 speed, and ports."
+/>
+
+<Figure
+  :n="2"
+  src="/images/ons2/installer-progress.webp"
+  alt="ONS2 One-Click Installer live progress and power-off warning"
+  caption="Installation progress view: keeps a prominent yellow 'Do not power off' banner on screen while tracking streaming transfer progress, 6 deployment steps, and live logs."
+/>
+
 ## Verify Download Integrity
 
 Download [SHA256SUMS.txt](https://github.com/bertsin26/nav-wiki/releases/download/odin-installer-v1.0.0/SHA256SUMS.txt) and verify the checksum locally:
