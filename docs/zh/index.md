@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: 算法复现与适配记录
-  tagline: 我们复现过、适配过哪些算法，怎么跑起来，改了什么，还有哪些坑。
+  text: 导航算法WIKI
+  tagline: ONS2 导航栈部署与使用教程、导航算法复现记录与工程适配笔记。
   actions:
     - theme: brand
       text: 先看阅读提示

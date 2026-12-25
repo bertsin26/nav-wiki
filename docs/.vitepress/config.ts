@@ -43,7 +43,7 @@ function tokenize(text: string): string[] {
 }
 
 const themeConfig = {
-  siteTitle: 'Manifold Tech',
+  siteTitle: 'Manifold Tech 导航算法WIKI',
   dw: buildMeta(),
   search: {
     provider: 'local',
@@ -135,8 +135,8 @@ export default defineConfig({
     config: cjkStrong
   },
   lang: 'zh-CN',
-  title: 'Manifold Tech',
-  description: '算法复现与适配记录 / Algorithm reproduction and adaptation notes',
+  title: 'Manifold Tech 导航算法WIKI',
+  description: 'Manifold Tech 导航算法WIKI / Manifold Tech Navigation Algorithm Wiki',
   cleanUrls: false,
   ignoreDeadLinks: false,
   head: [
@@ -151,9 +151,10 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
-      title: 'Manifold Tech · 算法复现与适配记录',
-      description: '我们复现、适配过哪些算法，怎么跑起来，改了什么，还有哪些坑。',
+      title: 'Manifold Tech 导航算法WIKI',
+      description: 'ONS2 导航栈部署与使用教程、导航算法复现记录与工程适配笔记。',
       themeConfig: {
+        siteTitle: 'Manifold Tech 导航算法WIKI',
         sidebar: sidebar('zh'),
         outline: { label: '本页目录', level: [2, 3] },
         docFooter: { prev: '上一篇', next: '下一篇' },
@@ -168,10 +169,11 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      title: 'Manifold Tech · Algorithm Notes',
+      title: 'Manifold Tech Navigation Algorithm Wiki',
       description:
-        'Which algorithms we reproduced and adapted, how to run them, what we changed, and what still bites.',
+        'ONS2 deployment and console guides, navigation algorithm reproductions, and engineering adaptation notes.',
       themeConfig: {
+        siteTitle: 'Manifold Tech Nav Wiki',
         sidebar: sidebar('en'),
         outline: { label: 'On this page', level: [2, 3] },
         docFooter: { prev: 'Previous page', next: 'Next page' },

@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: Algorithm Reproduction & Adaptation Notes
-  tagline: Which algorithms we reproduced and adapted, how to run them, what we changed, and what still bites.
+  text: Navigation Algorithm Wiki
+  tagline: ONS2 deployment and console guides, navigation algorithm reproductions, and engineering adaptation notes.
   actions:
     - theme: brand
       text: Start with how to read
