@@ -1,4 +1,4 @@
-# Manifold Tech 导航算法WIKI
+# Manifold Tech 导航WIKI
 
 中英双语 Wiki，记录我们复现过、适配过的算法。VitePress 1.6.4，独立站点，不依赖任何外链 CDN。
 

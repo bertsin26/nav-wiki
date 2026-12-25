@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: Navigation Algorithm Wiki
+  text: Navigation Wiki
   tagline: ONS2 deployment and console guides, navigation algorithm reproductions, and engineering adaptation notes.
   actions:
     - theme: brand

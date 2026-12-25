@@ -43,7 +43,7 @@ function tokenize(text: string): string[] {
 }
 
 const themeConfig = {
-  siteTitle: 'Manifold Tech 导航算法WIKI',
+  siteTitle: 'Manifold Tech 导航WIKI',
   dw: buildMeta(),
   search: {
     provider: 'local',
@@ -135,8 +135,8 @@ export default defineConfig({
     config: cjkStrong
   },
   lang: 'zh-CN',
-  title: 'Manifold Tech 导航算法WIKI',
-  description: 'Manifold Tech 导航算法WIKI / Manifold Tech Navigation Algorithm Wiki',
+  title: 'Manifold Tech 导航WIKI',
+  description: 'Manifold Tech 导航WIKI / Manifold Tech Navigation Wiki',
   cleanUrls: false,
   ignoreDeadLinks: false,
   head: [
@@ -151,10 +151,10 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
-      title: 'Manifold Tech 导航算法WIKI',
+      title: 'Manifold Tech 导航WIKI',
       description: 'ONS2 导航栈部署与使用教程、导航算法复现记录与工程适配笔记。',
       themeConfig: {
-        siteTitle: 'Manifold Tech 导航算法WIKI',
+        siteTitle: 'Manifold Tech 导航WIKI',
         sidebar: sidebar('zh'),
         outline: { label: '本页目录', level: [2, 3] },
         docFooter: { prev: '上一篇', next: '下一篇' },
@@ -169,7 +169,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       link: '/en/',
-      title: 'Manifold Tech Navigation Algorithm Wiki',
+      title: 'Manifold Tech Navigation Wiki',
       description:
         'ONS2 deployment and console guides, navigation algorithm reproductions, and engineering adaptation notes.',
       themeConfig: {

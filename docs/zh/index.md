@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: 导航算法WIKI
+  text: 导航WIKI
   tagline: ONS2 导航栈部署与使用教程、导航算法复现记录与工程适配笔记。
   actions:
     - theme: brand
