@@ -116,4 +116,4 @@ ONS2 部署完成后，机载电脑会自动在 `:18090` 端口提供车载 Web 
 
 - [ONS2 从 0 部署使用教程](./ons2-deploy-guide.md)
 - [ONS2一键安装程序](../downloads/odin-installer.md)
-- [Odin-Nav-Stack2（ONS2）算法条目](../entries/odin-nav-stack2.md)
+- [Odin-Nav-Stack2（ONS2）技术条目](../entries/odin-nav-stack2.md)

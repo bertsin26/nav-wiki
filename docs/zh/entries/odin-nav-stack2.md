@@ -149,6 +149,8 @@ scripts/ons2_sim_ros2.sh --map <sim-map>.yaml
 
 ## 相关条目
 
+- [ONS2 从 0 部署使用教程](../tutorials/ons2-deploy-guide.md)
+- [ONS2 Web 端控制台使用教程](../tutorials/ons2-web-console.md)
 - [ONS2一键安装程序](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - 上游公开文档：[快速开始](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/01_quick_start.md)、[参数调优](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.md)、[接入自己的机器人](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)、[仿真](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/simulation/04_simulation.md)、[Web 控制台](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/web_console.md)、[NeuPAN 优化说明](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/neuPAN_optimisation.md)

@@ -116,4 +116,4 @@ Clicking **Robot tuner** opens the visual tuning workbench in a wide modal that 
 
 - [ONS2 Deployment & Setup Guide](./ons2-deploy-guide.md)
 - [ONS2 One-Click Installer](../downloads/odin-installer.md)
-- [Odin-Nav-Stack2 (ONS2) algorithm entry](../entries/odin-nav-stack2.md)
+- [Odin-Nav-Stack2 (ONS2) technical entry](../entries/odin-nav-stack2.md)

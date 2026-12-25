@@ -149,6 +149,8 @@ The key point on the simulation side: `sim_bridge_ros2` publishes `/odin1/*` and
 
 ## Related entries
 
+- [ONS2 Deployment & Setup Guide](../tutorials/ons2-deploy-guide.md)
+- [ONS2 Web Console Guide](../tutorials/ons2-web-console.md)
 - [ONS2 One-Click Installer](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - Upstream public docs: [quick start](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/01_quick_start.md), [parameter tuning](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.md), [integrate your own robot](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md), [simulation](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/simulation/04_simulation.md), [web console](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/web_console.md), [NeuPAN optimisation notes](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/neuPAN_optimisation.md)

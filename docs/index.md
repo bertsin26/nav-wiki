@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Manifold Tech 导航WIKI
+title: Manifold Tech NAV WIKI
 ---
 
 <script setup>
@@ -17,7 +17,7 @@ onMounted(() => {
 
 # Manifold Tech
 
-导航WIKI / Navigation Wiki
+NAV WIKI
 
 - [简体中文](/zh/)
 - [English](/en/)

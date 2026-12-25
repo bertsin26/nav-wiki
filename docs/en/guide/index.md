@@ -4,7 +4,7 @@ title: How to read this wiki
 
 # How to read this wiki
 
-**Manifold Tech Navigation Wiki** brings together two categories of public engineering documentation: practical deployment, tuning, Web Console, and OTA guides for the **ONS2 3D navigation stack**, alongside **technical reproductions and field evaluation reports** in embodied navigation and simulation.
+**Manifold Tech NAV WIKI** brings together two categories of public engineering documentation: the dedicated **ONS2** section covering one-click deployment, visual tuning, Web Console usage, installer downloads, and technical architecture, alongside **algorithm reproduction entries and field evaluation reports** in embodied navigation and simulation.
 
 ## Quick start: where to begin
 
@@ -19,7 +19,7 @@ Jump straight to the section that matches your current task:
 
 ## Algorithm entry structure and status badges
 
-Every page under **Algorithm entries** follows a fixed nine-section layout so you can compare systems side by side:
+Pages under **Algorithm entries** and the ONS2 technical entry follow a fixed nine-section layout so you can compare systems side by side:
 
 1. **Problem statement** and **upstream source** (scope and public baseline commit)
 2. **Pipeline breakdown**, **reproduction environment**, and **how to run**

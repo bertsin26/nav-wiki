@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: 导航WIKI
+  text: NAV WIKI
   tagline: ONS2 3D 导航栈一键部署与 Web 控制台图文指南，以及具身导航与仿真技术的复现记录和实测笔记。
   actions:
     - theme: brand

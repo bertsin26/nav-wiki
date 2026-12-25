@@ -105,5 +105,5 @@ Get-FileHash .\odin-installer-windows-amd64.exe -Algorithm SHA256
 
 - [ONS2 从 0 部署使用教程](../tutorials/ons2-deploy-guide.md)
 - [ONS2 Web 端控制台使用教程](../tutorials/ons2-web-console.md)
-- [Odin-Nav-Stack2（ONS2）算法条目](../entries/odin-nav-stack2.md)
+- [Odin-Nav-Stack2（ONS2）技术条目](../entries/odin-nav-stack2.md)
 - [GitHub Release：odin-installer-v1.0.0](https://github.com/bertsin26/nav-wiki/releases/tag/odin-installer-v1.0.0)

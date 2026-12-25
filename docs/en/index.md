@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: Manifold Tech
-  text: Navigation Wiki
+  text: NAV WIKI
   tagline: Illustrated deployment and Web Console guides for ONS2 3D navigation, alongside technical reproductions and field evaluations.
   actions:
     - theme: brand

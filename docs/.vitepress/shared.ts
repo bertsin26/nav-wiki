@@ -17,6 +17,13 @@ export interface WikiEntry {
   summary: LocalizedText
 }
 
+export interface WikiColumnItem {
+  /** Locale-relative route path, e.g. 'tutorials/ons2-deploy-guide'. */
+  path: string
+  title: LocalizedText
+  summary: LocalizedText
+}
+
 /** Build-time facts shown in the chrome, filled in by config.ts. */
 export interface WikiMeta {
   repo: string
@@ -65,9 +72,14 @@ export const reports: WikiEntry[] = [
   }
 ]
 
-export const tutorials: WikiEntry[] = [
+/**
+ * Dedicated ONS2 column grouping all ONS2 deployment guides, console guides,
+ * installer downloads, and technical architecture docs while keeping existing
+ * page URLs stable.
+ */
+export const ons2Column: WikiColumnItem[] = [
   {
-    slug: 'ons2-deploy-guide',
+    path: 'tutorials/ons2-deploy-guide',
     title: {
       zh: 'ONS2 从 0 部署使用教程',
       en: 'ONS2 Deployment & Setup Guide'
@@ -78,7 +90,7 @@ export const tutorials: WikiEntry[] = [
     }
   },
   {
-    slug: 'ons2-web-console',
+    path: 'tutorials/ons2-web-console',
     title: {
       zh: 'ONS2 Web 端控制台使用教程',
       en: 'ONS2 Web Console Guide'
@@ -87,12 +99,9 @@ export const tutorials: WikiEntry[] = [
       zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
       en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
     }
-  }
-]
-
-export const downloads: WikiEntry[] = [
+  },
   {
-    slug: 'odin-installer',
+    path: 'downloads/odin-installer',
     title: {
       zh: 'ONS2一键安装程序',
       en: 'ONS2 One-Click Installer'
@@ -101,8 +110,21 @@ export const downloads: WikiEntry[] = [
       zh: 'Windows / macOS / Linux 五端单文件图形安装向导，一键完成机载电脑 Docker 部署与验收。',
       en: 'Single-file graphical deployment wizard for Windows, macOS, and Linux to install and verify ONS2 on onboard computers.'
     }
+  },
+  {
+    path: 'entries/odin-nav-stack2',
+    title: {
+      zh: 'Odin-Nav-Stack2（ONS2）',
+      en: 'Odin-Nav-Stack2 (ONS2)'
+    },
+    summary: {
+      zh: '基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。',
+      en: 'Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning.'
+    }
   }
 ]
+
+const ons2EntrySlugs = new Set(['odin-nav-stack2'])
 
 export const entries: WikiEntry[] = [
   {
@@ -132,8 +154,9 @@ export const entries: WikiEntry[] = [
 ]
 
 /**
- * Onboarding tutorials and downloads come right after Overview so operators
- * find deployment guides immediately, followed by technical entries and reports.
+ * The dedicated ONS2 column comes right after Overview so operators find all
+ * ONS2 guides, downloads, and technical docs in one place, followed by other
+ * algorithm entries and evaluation reports.
  */
 export function sidebar(locale: Locale) {
   return [
@@ -142,25 +165,20 @@ export function sidebar(locale: Locale) {
       link: `/${locale}/`
     },
     {
-      text: locale === 'zh' ? '使用教程' : 'Tutorials',
-      items: tutorials.map((item) => ({
+      text: locale === 'zh' ? 'ONS2 专栏' : 'ONS2',
+      items: ons2Column.map((item) => ({
         text: item.title[locale],
-        link: `/${locale}/tutorials/${item.slug}`
-      }))
-    },
-    {
-      text: locale === 'zh' ? '工具下载' : 'Downloads',
-      items: downloads.map((item) => ({
-        text: item.title[locale],
-        link: `/${locale}/downloads/${item.slug}`
+        link: `/${locale}/${item.path}`
       }))
     },
     {
       text: locale === 'zh' ? '算法条目' : 'Algorithm entries',
-      items: entries.map((entry) => ({
-        text: entry.title[locale],
-        link: `/${locale}/entries/${entry.slug}`
-      }))
+      items: entries
+        .filter((entry) => !ons2EntrySlugs.has(entry.slug))
+        .map((entry) => ({
+          text: entry.title[locale],
+          link: `/${locale}/entries/${entry.slug}`
+        }))
     },
     {
       text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
