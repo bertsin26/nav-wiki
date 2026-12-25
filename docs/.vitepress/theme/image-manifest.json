@@ -306,5 +306,187 @@
         "width": 960
       }
     ]
+  },
+  "/images/ons2/console-command-en.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-command-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-command-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-command-zh.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-command-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-command-zh-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-inspection-en.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-inspection-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-inspection-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-inspection-zh.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-inspection-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-inspection-zh-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-more-light-en.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-more-light-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-more-light-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-more-light-zh.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-more-light-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-more-light-zh-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-teleop-en.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-teleop-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-teleop-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/console-teleop-zh.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/console-teleop-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/console-teleop-zh-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/installer-connect.webp": {
+    "width": 1440,
+    "height": 990,
+    "variants": [
+      {
+        "src": "/images/ons2/installer-connect-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/installer-connect-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/installer-progress.webp": {
+    "width": 1440,
+    "height": 968,
+    "variants": [
+      {
+        "src": "/images/ons2/installer-progress-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/installer-progress-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/ota-console.webp": {
+    "width": 1440,
+    "height": 990,
+    "variants": [
+      {
+        "src": "/images/ons2/ota-console-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/ota-console-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/robot-tuner-en.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/robot-tuner-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/robot-tuner-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/robot-tuner-zh.webp": {
+    "width": 1440,
+    "height": 855,
+    "variants": [
+      {
+        "src": "/images/ons2/robot-tuner-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/robot-tuner-zh-960w.webp",
+        "width": 960
+      }
+    ]
   }
 }
