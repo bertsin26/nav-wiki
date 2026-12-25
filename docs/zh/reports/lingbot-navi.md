@@ -22,6 +22,7 @@ LingBot-Navi 是蚂蚁灵波科技 2026 年 11 月开源的场景感知导航系
 
 <Figure
   src="/images/lingbot-navi/arch.webp"
+  priority
   alt="LingBot-Navi 场景感知导航 Transformer 架构图"
   caption="场景感知导航 Transformer 架构：空间记忆编码器、视觉-语言解码器、轨迹解码器三个模块。"
 />

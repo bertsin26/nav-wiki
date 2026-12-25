@@ -1,7 +1,0 @@
-[build]
-  command = "npm run check && npm run docs:build"
-  publish = "docs/.vitepress/dist"
-
-[build.environment]
-  BASE_PATH = "/"
-  NODE_VERSION = "22"

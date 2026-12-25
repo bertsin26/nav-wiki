@@ -600,6 +600,7 @@
 .wiki-figure img {
   display: block;
   width: 100%;
+  height: auto;
   background-color: var(--vp-c-bg-elv);
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;

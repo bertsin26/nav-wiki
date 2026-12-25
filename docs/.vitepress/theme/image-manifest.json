@@ -1,0 +1,310 @@
+{
+  "/images/lingbot-navi/3dgs-pipeline.webp": {
+    "width": 1600,
+    "height": 830,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/3dgs-pipeline-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/3dgs-pipeline-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/arch.webp": {
+    "width": 1280,
+    "height": 862,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/arch-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/arch-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig01-memory-layout.webp": {
+    "width": 1600,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig01-memory-layout-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig01-memory-layout-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig02-dataset.webp": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig02-dataset-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig02-dataset-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig02-localization-results.webp": {
+    "width": 1600,
+    "height": 1090,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig02-localization-results-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig02-localization-results-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig03-benchmark-pipeline.webp": {
+    "width": 1488,
+    "height": 1282,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig03-benchmark-pipeline-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig03-benchmark-pipeline-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig03-localization-frames.webp": {
+    "width": 1600,
+    "height": 1382,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig03-localization-frames-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig03-localization-frames-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig04-block10-frontier.webp": {
+    "width": 1600,
+    "height": 908,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig04-block10-frontier-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig04-block10-frontier-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig04-r2-real-robot.webp": {
+    "width": 1600,
+    "height": 446,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig04-r2-real-robot-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig04-r2-real-robot-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig05-block14-frontier.webp": {
+    "width": 1600,
+    "height": 908,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig05-block14-frontier-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig05-block14-frontier-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig05-tensorrt-benchmark.webp": {
+    "width": 1493,
+    "height": 1414,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig05-tensorrt-benchmark-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig05-tensorrt-benchmark-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig06-block08-frontier.webp": {
+    "width": 1600,
+    "height": 908,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig06-block08-frontier-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig06-block08-frontier-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig06-main-experiments.webp": {
+    "width": 1487,
+    "height": 1378,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig06-main-experiments-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig06-main-experiments-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig07-relocation-table.webp": {
+    "width": 1490,
+    "height": 460,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig07-relocation-table-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig07-relocation-table-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig07-routes-fixed.webp": {
+    "width": 1600,
+    "height": 990,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig07-routes-fixed-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig07-routes-fixed-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig08-exploration-loop.webp": {
+    "width": 1575,
+    "height": 1800,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig08-exploration-loop-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig08-exploration-loop-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig08-rtx5080-results.webp": {
+    "width": 1539,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig08-rtx5080-results-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig08-rtx5080-results-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig09-control-routes.webp": {
+    "width": 1600,
+    "height": 990,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig09-control-routes-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig09-control-routes-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/fig10-planner-closed-loop.webp": {
+    "width": 1600,
+    "height": 1322,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/fig10-planner-closed-loop-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/fig10-planner-closed-loop-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/memory-blocks.webp": {
+    "width": 1600,
+    "height": 830,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/memory-blocks-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/memory-blocks-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/memory-semantics.webp": {
+    "width": 1600,
+    "height": 922,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/memory-semantics-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/memory-semantics-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/lingbot-navi/terminal-log.webp": {
+    "width": 1600,
+    "height": 164,
+    "variants": [
+      {
+        "src": "/images/lingbot-navi/terminal-log-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/lingbot-navi/terminal-log-960w.webp",
+        "width": 960
+      }
+    ]
+  }
+}

@@ -22,6 +22,7 @@ The system has two layers: a slow-thinking global navigation large model and a f
 
 <Figure
   src="/images/lingbot-navi/arch.webp"
+  priority
   alt="LingBot-Navi scene-aware navigation Transformer architecture"
   caption="Scene-aware navigation Transformer architecture: spatial memory encoder, vision-language decoder and trajectory decoder."
 />
