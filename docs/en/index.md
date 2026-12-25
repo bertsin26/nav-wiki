@@ -29,6 +29,12 @@ features:
   - title: LightNav-0
     details: "Language navigation and target tracking on Go2: reliable in English with a visible target; tracking is a pure follower."
     link: /en/reports/lightnav-0
+  - title: ONS2 Deployment & Setup Guide
+    details: "Step-by-step walkthrough covering the ONS2 One-Click Installer, visual robot tuning, map upload, and OTA updates."
+    link: /en/tutorials/ons2-deploy-guide
+  - title: ONS2 Web Console Guide
+    details: "Complete walkthrough of Inspection, natural-language commands, Teleop, Robot Tuner, bag recording, and diagnostics."
+    link: /en/tutorials/ons2-web-console
   - title: ONS2 One-Click Installer
     details: "Single-file graphical deployment wizard for Windows, macOS (Apple Silicon & Intel), and Linux (x64 & arm64): 1-click Docker setup and hardware verification."
     link: /en/downloads/odin-installer

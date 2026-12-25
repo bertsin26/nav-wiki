@@ -29,6 +29,12 @@ features:
   - title: LightNav-0
     details: 在 Go2 上复现语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。
     link: /zh/reports/lightnav-0
+  - title: ONS2 从 0 部署使用教程
+    details: "涵盖 ONS2一键安装程序、机器人可视化调参、地图上传与后续 OTA 升级回滚的完整入门流程。"
+    link: /zh/tutorials/ons2-deploy-guide
+  - title: ONS2 Web 端控制台使用教程
+    details: "图文流程讲解巡检打点、自然语言指令、实时遥控、调参工作台、录包与故障诊断。"
+    link: /zh/tutorials/ons2-web-console
   - title: ONS2一键安装程序
     details: "Windows / macOS（Apple Silicon & Intel）/ Linux（x64 & arm64）五端单文件图形部署工具，一键完成机载电脑 Docker 安装与硬件验收。"
     link: /zh/downloads/odin-installer

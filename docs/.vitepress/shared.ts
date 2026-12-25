@@ -65,6 +65,31 @@ export const reports: WikiEntry[] = [
   }
 ]
 
+export const tutorials: WikiEntry[] = [
+  {
+    slug: 'ons2-deploy-guide',
+    title: {
+      zh: 'ONS2 从 0 部署使用教程',
+      en: 'ONS2 Deployment & Setup Guide'
+    },
+    summary: {
+      zh: '从装机、可视化调参、上传地图到后续 OTA 升级与回滚的完整上手指南。',
+      en: 'End-to-end guide from one-click Docker setup and visual tuning to map upload and OTA updates.'
+    }
+  },
+  {
+    slug: 'ons2-web-console',
+    title: {
+      zh: 'ONS2 Web 端控制台使用教程',
+      en: 'ONS2 Web Console Guide'
+    },
+    summary: {
+      zh: '详解巡检打点、自然语言指令、遥控画面、机器人调参、工具与诊断全功能。',
+      en: 'Complete walkthrough of Inspection, Command, Teleop, Robot Tuner, Tools, Recording, and Diagnostics.'
+    }
+  }
+]
+
 export const downloads: WikiEntry[] = [
   {
     slug: 'odin-installer',
@@ -128,6 +153,13 @@ export function sidebar(locale: Locale) {
       items: reports.map((report) => ({
         text: report.title[locale],
         link: `/${locale}/reports/${report.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '使用教程' : 'Tutorials',
+      items: tutorials.map((item) => ({
+        text: item.title[locale],
+        link: `/${locale}/tutorials/${item.slug}`
       }))
     },
     {
