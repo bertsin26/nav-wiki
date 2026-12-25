@@ -1,8 +1,8 @@
 ---
-title: Odin One-Click Installer (Downloads)
+title: ONS2 One-Click Installer
 ---
 
-# Odin One-Click Installer (Downloads)
+# ONS2 One-Click Installer
 
 Single-file cross-platform graphical deployment wizard for the Odin-Nav-Stack2 (ONS2) 3D navigation stack. Runs on the host computer with zero external dependencies, discovers the onboard computer, runs preflight diagnostics, deploys Docker with offline image or OTA support, and verifies hardware and services.
 

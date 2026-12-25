@@ -110,7 +110,7 @@ scripts/ons2_dobot_lumo.sh
 scripts/ons2_sim_ros2.sh --map <sim-map>.yaml
 ```
 
-如需通过图形化向导一键将 ONS2 以 Docker 方式部署到机载电脑，请前往 [Odin 一键安装器（五端下载）](../downloads/odin-installer.md)。
+如需通过图形化向导一键将 ONS2 以 Docker 方式部署到机载电脑，请前往 [ONS2一键安装程序](../downloads/odin-installer.md)。
 
 安装、编译和首次启动的完整步骤在上游 `docs/usage/01_quick_start.md`；速度、车身尺寸、安全间距、卡死脱困等参数在 `docs/usage/02_parameter_tuning.md`；Web 控制台用法在 `docs/web_console.md`。
 
@@ -149,6 +149,6 @@ scripts/ons2_sim_ros2.sh --map <sim-map>.yaml
 
 ## 相关条目
 
-- [Odin 一键安装器（五端下载）](../downloads/odin-installer.md)
+- [ONS2一键安装程序](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - 上游公开文档：[快速开始](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/01_quick_start.md)、[参数调优](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.md)、[接入自己的机器人](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)、[仿真](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/simulation/04_simulation.md)、[Web 控制台](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/web_console.md)、[NeuPAN 优化说明](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/neuPAN_optimisation.md)

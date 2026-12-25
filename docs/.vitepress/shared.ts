@@ -69,8 +69,8 @@ export const downloads: WikiEntry[] = [
   {
     slug: 'odin-installer',
     title: {
-      zh: 'Odin 一键安装器',
-      en: 'Odin One-Click Installer'
+      zh: 'ONS2一键安装程序',
+      en: 'ONS2 One-Click Installer'
     },
     summary: {
       zh: 'Windows / macOS / Linux 五端单文件图形安装向导，一键完成机载电脑 Docker 部署与验收。',

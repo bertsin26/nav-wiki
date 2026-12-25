@@ -29,7 +29,7 @@ features:
   - title: LightNav-0
     details: "Language navigation and target tracking on Go2: reliable in English with a visible target; tracking is a pure follower."
     link: /en/reports/lightnav-0
-  - title: Odin One-Click Installer (Downloads)
+  - title: ONS2 One-Click Installer
     details: "Single-file graphical deployment wizard for Windows, macOS (Apple Silicon & Intel), and Linux (x64 & arm64): 1-click Docker setup and hardware verification."
     link: /en/downloads/odin-installer
   - title: How an entry is written

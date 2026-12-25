@@ -110,7 +110,7 @@ scripts/ons2_dobot_lumo.sh
 scripts/ons2_sim_ros2.sh --map <sim-map>.yaml
 ```
 
-To deploy ONS2 onto an onboard computer via Docker using our graphical wizard, see [Odin One-Click Installer (Downloads)](../downloads/odin-installer.md).
+To deploy ONS2 onto an onboard computer via Docker using our graphical wizard, see [ONS2 One-Click Installer](../downloads/odin-installer.md).
 
 Install, build and first launch are covered in upstream `docs/usage/01_quick_start.md`; speed, footprint, safety clearance and stuck escape in `docs/usage/02_parameter_tuning.md`; the web console in `docs/web_console.md`.
 
@@ -149,6 +149,6 @@ The key point on the simulation side: `sim_bridge_ros2` publishes `/odin1/*` and
 
 ## Related entries
 
-- [Odin One-Click Installer (Downloads)](../downloads/odin-installer.md)
+- [ONS2 One-Click Installer](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)
 - Upstream public docs: [quick start](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/01_quick_start.md), [parameter tuning](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.md), [integrate your own robot](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md), [simulation](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/simulation/04_simulation.md), [web console](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/web_console.md), [NeuPAN optimisation notes](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/neuPAN_optimisation.md)
