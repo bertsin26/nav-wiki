@@ -29,6 +29,9 @@ features:
   - title: LightNav-0
     details: 在 Go2 上复现语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。
     link: /zh/reports/lightnav-0
+  - title: Odin 一键安装器（五端下载）
+    details: "Windows / macOS（Apple Silicon & Intel）/ Linux（x64 & arm64）五端单文件图形部署工具，一键完成机载电脑 Docker 安装与硬件验收。"
+    link: /zh/downloads/odin-installer
   - title: 条目怎么写
     details: 固定九节、中英一一对应，只写已经公开的内容。
     link: /zh/guide/style

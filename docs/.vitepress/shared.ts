@@ -65,6 +65,20 @@ export const reports: WikiEntry[] = [
   }
 ]
 
+export const downloads: WikiEntry[] = [
+  {
+    slug: 'odin-installer',
+    title: {
+      zh: 'Odin 一键安装器',
+      en: 'Odin One-Click Installer'
+    },
+    summary: {
+      zh: 'Windows / macOS / Linux 五端单文件图形安装向导，一键完成机载电脑 Docker 部署与验收。',
+      en: 'Single-file graphical deployment wizard for Windows, macOS, and Linux to install and verify ONS2 on onboard computers.'
+    }
+  }
+]
+
 export const entries: WikiEntry[] = [
   {
     slug: 'odin-nav-stack2',
@@ -114,6 +128,13 @@ export function sidebar(locale: Locale) {
       items: reports.map((report) => ({
         text: report.title[locale],
         link: `/${locale}/reports/${report.slug}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '工具下载' : 'Downloads',
+      items: downloads.map((item) => ({
+        text: item.title[locale],
+        link: `/${locale}/downloads/${item.slug}`
       }))
     },
     {
