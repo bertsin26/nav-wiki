@@ -1,11 +1,22 @@
 ---
 title: ONS2 Web 端控制台使用教程
-description: ONS2 :18090 浏览器控制台图文指南，覆盖巡检、指令、遥控、深浅色与内嵌调参。
+description: ONS2 :18090 浏览器控制台图文指南，配实操录屏，覆盖 3D 点云查看、巡检、自然语言指令、遥控接管、深浅色与内嵌调参。
 ---
 
 # ONS2 Web 端控制台使用教程
 
 > 浏览器打开 `http://<机载电脑IP>:18090` 即可操控整车，支持中英双语与全局深浅色切换。
+
+## 实操视频导览
+
+<WikiVideo
+  src="/videos/ons2/ons2-web-console-walkthrough.mp4"
+  webm="/videos/ons2/ons2-web-console-walkthrough.webm"
+  poster="/videos/ons2/ons2-web-console-walkthrough-poster.webp"
+  title="Web 控制台实操录屏"
+  caption="录屏为真实控制台界面：3D 点云旋转、启动巡检、语音指令、遥控接管、浅色主题与内嵌调参，按真人操作节奏展示。"
+  duration="1:24"
+/>
 
 ## 主界面速览（:18090）
 

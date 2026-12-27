@@ -1,11 +1,22 @@
 ---
 title: ONS2 Web Console Guide
-description: Visual guide to the :18090 browser console covering patrol, voice commands, teleop, and embedded tuning.
+description: Visual guide to the :18090 browser console with a walkthrough video, covering 3D point-cloud viewing, patrol, voice commands, teleop takeover, theme switching, and embedded tuning.
 ---
 
 # ONS2 Web Console Guide
 
 > Open `http://<robot-ip>:18090` from any LAN browser — supports zh/en switching and global Light/Dark themes.
+
+## Walkthrough Video
+
+<WikiVideo
+  src="/videos/ons2/ons2-web-console-walkthrough.mp4"
+  webm="/videos/ons2/ons2-web-console-walkthrough.webm"
+  poster="/videos/ons2/ons2-web-console-walkthrough-poster.webp"
+  title="Web console walkthrough recording"
+  caption="Recorded from the real ONS2 Web Console: orbiting the 3D point cloud, starting patrol, voice commands, teleop takeover, light theme, and embedded tuning, at human speed."
+  duration="1:24"
+/>
 
 ## Main Viewport (:18090)
 

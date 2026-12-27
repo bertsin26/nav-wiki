@@ -24,6 +24,15 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 下载对应系统的单文件工具，双击后浏览器自动引导：
 
+<WikiVideo
+  src="/videos/ons2/ons2-installer-walkthrough.mp4"
+  webm="/videos/ons2/ons2-installer-walkthrough.webm"
+  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
+  title="第 2 步实操录屏：一键图形安装"
+  caption="录屏为真实安装向导界面，从扫描设备到硬件验收全程按真人操作节奏展示。"
+  duration="1:15"
+/>
+
 <StepCarousel
   :steps="[
     {
@@ -50,6 +59,15 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 ## 第 3 步：可视化调参
 
 打开 `http://<机载电脑IP>:18090/robot-tuner`（或主控制台 **更多 → 机器人调参**）。所有机型直接自定义，**Odin1 安装位姿为唯一事实源**。
+
+<WikiVideo
+  src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
+  webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
+  poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
+  title="第 3 步实操录屏：可视化调参"
+  caption="录屏为真实调参页面：切换底盘、拖动车身与 Odin1 位姿滑块，最后点击保存并重启导航。"
+  duration="1:28"
+/>
 
 <HotspotImage
   src="/images/ons2/robot-tuner-zh.webp"
@@ -80,6 +98,15 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 ## 第 5 步：后续更新与一键回滚
 
 访问 `http://<机载电脑IP>:18099` 运维台即可完成在线签名 OTA、离线包升级与一键回滚，`/opt/odin/data` 下的地图与配置自动保留：
+
+<WikiVideo
+  src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
+  webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
+  poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
+  title="第 5 步实操录屏：在线 OTA 升级"
+  caption="录屏为真实运维台界面：运行时诊断、检查更新、升级任务日志直到版本切换为 0.3.1。"
+  duration="0:53"
+/>
 
 <Figure src="/images/ons2/ota-console.webp" alt="ONS2 车载 OTA 运维台 (:18099)" caption="支持一键运行时诊断、Ed25519 验签升级、离线 .tar.zst 上传与异常自动回滚。" />
 

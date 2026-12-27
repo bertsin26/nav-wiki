@@ -11,7 +11,16 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 
 <InstallerDownloads />
 
-## 界面预览
+## 实操视频与界面预览
+
+<WikiVideo
+  src="/videos/ons2/ons2-installer-walkthrough.mp4"
+  webm="/videos/ons2/ons2-installer-walkthrough.webm"
+  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
+  title="ONS2 一键安装程序实操录屏"
+  caption="录屏为真实安装向导界面：扫描、连接体检、一键安装与硬件验收，节奏按真人操作放慢。"
+  duration="1:15"
+/>
 
 <StepCarousel
   :steps="[

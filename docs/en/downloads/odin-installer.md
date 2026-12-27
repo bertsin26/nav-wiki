@@ -11,7 +11,16 @@ description: Single-file graphical installer for Windows, macOS, and Linux with 
 
 <InstallerDownloads />
 
-## Interface Preview
+## Walkthrough Video & Interface Preview
+
+<WikiVideo
+  src="/videos/ons2/ons2-installer-walkthrough.mp4"
+  webm="/videos/ons2/ons2-installer-walkthrough.webm"
+  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
+  title="ONS2 One-Click Installer walkthrough"
+  caption="Recorded from the real installer UI: scan, connect and preflight, one-click install, and hardware acceptance, paced at human speed."
+  duration="1:15"
+/>
 
 <StepCarousel
   :steps="[
