@@ -1,28 +1,28 @@
 /* ------------------------------------------------------------------ *
  * Design tokens
- * Flat pure-white surface, quiet hairline dividers, Manifold blue
- * accent — matching the calm DeepWiki layout in a crisp blue-white
- * palette.
+ * Warm paper surface, hairline borders, one blue accent — the layout
+ * of deepwiki.com on a slightly yellow light theme, exposed as
+ * VitePress variables so the default theme picks them up everywhere.
  * ------------------------------------------------------------------ */
 
 :root {
-  --vp-c-bg: #ffffff;
-  --vp-c-bg-alt: #f6f8fc;
-  --vp-c-bg-soft: #f0f4fa;
-  --vp-c-bg-elv: #ffffff;
-  --vp-c-divider: #e3e8f2;
-  --vp-c-gutter: #e3e8f2;
-  --vp-c-text-1: #162033;
-  --vp-c-text-2: #42516b;
-  --vp-c-text-3: #6c7a93;
+  --vp-c-bg: #fdfcf7;
+  --vp-c-bg-alt: #f7f5ec;
+  --vp-c-bg-soft: #f2efe4;
+  --vp-c-bg-elv: #fffefb;
+  --vp-c-divider: #e7e3d6;
+  --vp-c-gutter: #e7e3d6;
+  --vp-c-text-1: #1b1a17;
+  --vp-c-text-2: #3d3b36;
+  --vp-c-text-3: #6e6b63;
   --vp-c-brand-1: #225fee;
   --vp-c-brand-2: #1b4fd1;
   --vp-c-brand-3: #1b4fd1;
   --vp-c-brand-soft: rgba(34, 95, 238, 0.08);
-  --vp-c-default-soft: #f0f4fa;
-  --vp-nav-bg-color: #ffffff;
-  --vp-sidebar-bg-color: #ffffff;
-  --vp-code-block-bg: #f6f8fc;
+  --vp-c-default-soft: #f2efe4;
+  --vp-nav-bg-color: #fdfcf7;
+  --vp-sidebar-bg-color: #fdfcf7;
+  --vp-code-block-bg: #f7f5ec;
 
   --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
     'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
@@ -36,13 +36,13 @@
   --w-radius-img: 8px;
   --w-radius-pill: 999px;
   --w-radius-icon: 6px;
-  --w-index-color: #8492a9;
-  --w-caption-color: #6c7a93;
+  --w-index-color: #9a9689;
+  --w-caption-color: #6e6b63;
 
-  --nw-surface: #ffffff;
-  --nw-surface-2: #f6f8fc;
-  --nw-border: #e3e8f2;
-  --nw-border-strong: #cdd7ea;
+  --nw-surface: #fffefb;
+  --nw-surface-2: #f7f5ec;
+  --nw-border: #e7e3d6;
+  --nw-border-strong: #d9d2bf;
 
   --vp-sidebar-width: 288px;
 }
