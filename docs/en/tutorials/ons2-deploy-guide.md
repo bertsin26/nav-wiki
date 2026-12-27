@@ -24,7 +24,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 | Check | Requirement | Note |
 | --- | --- | --- |
-| Onboard PC | `Ubuntu 22.04/24.04` · `>=8 GB` · `>=25 GB` | Supports RK3588 / Jetson (`arm64`) and x86_64 (`amd64`) |
+| Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports RK3588 / Jetson (`arm64`) and x86_64 (`amd64`) |
 | Odin1 Link | Native blue `USB 3.0` (`5000 Mbps`) | Avoid USB 2.0 ports or unpowered hubs |
 | Chassis | SW01 (UDP `3601->3600`) or `/cmd_vel` | Switchable during install or in Robot Tuner |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
