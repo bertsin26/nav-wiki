@@ -15,7 +15,7 @@ interface InstallerArtifact {
   sha256: string
 }
 
-const RELEASE_TAG = 'odin-installer-v1.0.0'
+const RELEASE_TAG = 'odin-installer-v1.0.1'
 const RELEASE_BASE = `https://github.com/bertsin26/nav-wiki/releases/download/${RELEASE_TAG}`
 const RELEASE_PAGE = `https://github.com/bertsin26/nav-wiki/releases/tag/${RELEASE_TAG}`
 
@@ -28,8 +28,8 @@ const artifacts: InstallerArtifact[] = [
     hintZh: 'Windows 10 / 11（64 位），下载后双击运行',
     hintEn: 'Windows 10 / 11 (64-bit), double-click to launch',
     file: 'odin-installer-windows-amd64.exe',
-    size: '6.8 MB',
-    sha256: 'cd5757e12f5908456a9c57f5775db6bda5da57af1c25c30e4dd8eb0c7a33bb03'
+    size: '7.2 MB',
+    sha256: '001288bbf0801fc2c5804217b3a5d2f418f7e193d6d0a55e5168256c3181f6e6'
   },
   {
     id: 'darwin-arm64',
@@ -39,8 +39,8 @@ const artifacts: InstallerArtifact[] = [
     hintZh: 'M 系列芯片 Mac，终端赋权后运行',
     hintEn: 'Apple Silicon Macs, chmod +x then launch',
     file: 'odin-installer-darwin-arm64',
-    size: '6.5 MB',
-    sha256: '61a5d96655e6bdd1b223e7550440536d8dd2cd5f6598de009a1c8644f9f1f9d3'
+    size: '6.9 MB',
+    sha256: '3e23ee05337a49febab9b687c825711de273952bdb7f2c94760753a67e29189b'
   },
   {
     id: 'darwin-amd64',
@@ -50,8 +50,8 @@ const artifacts: InstallerArtifact[] = [
     hintZh: 'Intel 芯片 Mac，终端赋权后运行',
     hintEn: 'Intel Macs, chmod +x then launch',
     file: 'odin-installer-darwin-amd64',
-    size: '6.8 MB',
-    sha256: '184164cb3beecd70859d2d034c83547941d4803a643237271a0bcc9305d21920'
+    size: '7.2 MB',
+    sha256: '530fc06f8eb6204da452a37aad8cc759a8c849ee71aebbe937d65edf34dfb98c'
   },
   {
     id: 'linux-amd64',
@@ -61,8 +61,8 @@ const artifacts: InstallerArtifact[] = [
     hintZh: '常见 x64 桌面 / 笔记本 Linux 发行版',
     hintEn: 'Standard x86_64 Linux desktops and laptops',
     file: 'odin-installer-linux-amd64',
-    size: '6.6 MB',
-    sha256: '186ace89e4c32cd7608e66f0af1c418f5c5cce5728077750133019415dd08a75'
+    size: '7.0 MB',
+    sha256: '17d555e5e9b67eba4af4608858bd64a62072c92520266cedc5655f7acb9d7d25'
   },
   {
     id: 'linux-arm64',
@@ -72,8 +72,8 @@ const artifacts: InstallerArtifact[] = [
     hintZh: 'ARM64 Linux 主机或嵌入式工作站',
     hintEn: 'ARM64 Linux hosts and embedded workstations',
     file: 'odin-installer-linux-arm64',
-    size: '6.4 MB',
-    sha256: '90c062ca9f142a497795b1a18808a64f8e099ca22bafbd8f97590a9f98954cfc'
+    size: '6.8 MB',
+    sha256: '577f8d9ed1487a2a87271d29564fabcbc75e49a54aaefb52d4d9121061ef320b'
   }
 ]
 

@@ -5,7 +5,7 @@ description: Single-file graphical installer for Windows, macOS, and Linux with 
 
 # ONS2 One-Click Installer
 
-> Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any onboard computer (RK3588 / Jetson / x86_64) over LAN SSH.
+> Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
 
 ## Download for Your Platform
 

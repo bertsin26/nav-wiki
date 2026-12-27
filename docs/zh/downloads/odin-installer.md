@@ -5,7 +5,7 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 
 # ONS2一键安装程序
 
-> 在操作电脑（Windows / macOS / Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至机载电脑（RK3588 / Jetson / 工控机）。
+> 在操作电脑（Windows / macOS / Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` / `amd64`）。
 
 ## 下载对应平台安装包
 

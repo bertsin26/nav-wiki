@@ -15,7 +15,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 | Check | Requirement | Note |
 | --- | --- | --- |
-| Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports RK3588 / Jetson (`arm64`) and x86_64 (`amd64`) |
+| Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
 | Odin1 Link | Native blue `USB 3.0` (`5000 Mbps`) | Avoid USB 2.0 ports or unpowered hubs |
 | Chassis | SW01 (UDP `3601->3600`) or `/cmd_vel` | Switchable during install or in Robot Tuner |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
@@ -95,7 +95,7 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
   ]"
   :rows="[
     { cat: 'Install', symptom: 'LAN scan finds no host', fix: 'Verify same subnet and SSH port 22, or type the robot IP manually.' },
-    { cat: 'Install', symptom: 'Architecture mismatch', fix: 'Follow the blue banner: arm64 for RK3588 / Jetson, amd64 for x86_64.' },
+    { cat: 'Install', symptom: 'Architecture mismatch', fix: 'Follow the blue banner: pick arm64 for arm64 (aarch64) hosts, amd64 for amd64 (x86_64) hosts.' },
     { cat: 'Install', symptom: 'Power lost mid-install', fix: 'Reboot and re-run the wizard; steps are idempotent.' },
     { cat: 'Hardware', symptom: 'Odin1 reports USB 2.0', fix: 'Use a native blue USB 3.0 port without hubs (target: 5000 Mbps).' },
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },
