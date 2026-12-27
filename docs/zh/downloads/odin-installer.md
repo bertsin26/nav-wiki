@@ -1,6 +1,6 @@
 ---
 title: ONS2一键安装程序
-description: Windows / macOS / Linux 五端单文件图形安装向导下载与实操演示。
+description: Windows / macOS / Linux 五端单文件图形安装向导下载与界面预览。
 ---
 
 # ONS2一键安装程序
@@ -11,16 +11,7 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 
 <InstallerDownloads />
 
-## 演示视频与界面预览
-
-<WikiVideo
-  title="ONS2 一键安装程序实操演示"
-  duration="0:14"
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  caption="扫网连接 → 识别 ARM64/x64 → 6 步自动安装 → 硬件验收 PASS。"
-/>
+## 界面预览
 
 <StepCarousel
   :steps="[

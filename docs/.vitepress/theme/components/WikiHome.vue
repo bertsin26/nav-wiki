@@ -10,14 +10,12 @@ interface PreviewSlide {
   link: string
 }
 
-interface VideoCard {
+interface HighlightCard {
   id: string
   title: { zh: string; en: string }
   meta: { zh: string; en: string }
-  poster: string
-  mp4: string
-  webm: string
-  docLink: string
+  image: { zh: string; en: string }
+  link: { zh: string; en: string }
 }
 
 const { lang } = useData()
@@ -26,7 +24,6 @@ const prefix = computed(() => (isZh.value ? '/zh' : '/en'))
 const to = (path: string) => withBase(`${prefix.value}${path}`)
 
 const activePreview = ref(0)
-const activeVideo = ref<VideoCard | null>(null)
 
 const previews: PreviewSlide[] = [
   {
@@ -104,42 +101,58 @@ const tracks = computed(() => [
   }
 ])
 
-const videos: VideoCard[] = [
+const highlights: HighlightCard[] = [
   {
-    id: 'v-install',
-    title: { zh: 'ONS2 一键装机流程', en: 'ONS2 One-Click Setup' },
-    meta: { zh: 'ONS2 专栏 · 0:14', en: 'ONS2 · 0:14' },
-    poster: '/videos/ons2/ons2-installer-walkthrough-poster.webp',
-    mp4: '/videos/ons2/ons2-installer-walkthrough.mp4',
-    webm: '/videos/ons2/ons2-installer-walkthrough.webm',
-    docLink: '/tutorials/ons2-deploy-guide'
+    id: 'h-installer',
+    title: { zh: 'ONS2 一键装机与环境体检', en: 'ONS2 One-Click Installer' },
+    meta: { zh: 'ONS2 专栏 · 图形化安装向导', en: 'ONS2 · Graphical Wizard' },
+    image: {
+      zh: '/images/ons2/installer-connect.webp',
+      en: '/images/ons2/installer-connect.webp'
+    },
+    link: {
+      zh: '/downloads/odin-installer',
+      en: '/downloads/odin-installer'
+    }
   },
   {
-    id: 'v-console',
-    title: { zh: 'ONS2 Web 控制台导览', en: 'ONS2 Web Console Tour' },
-    meta: { zh: 'ONS2 专栏 · 0:14', en: 'ONS2 · 0:14' },
-    poster: '/videos/ons2/ons2-web-console-walkthrough-poster.webp',
-    mp4: '/videos/ons2/ons2-web-console-walkthrough.mp4',
-    webm: '/videos/ons2/ons2-web-console-walkthrough.webm',
-    docLink: '/tutorials/ons2-web-console'
+    id: 'h-tuner',
+    title: { zh: 'ONS2 可视化机器人调参', en: 'ONS2 Visual Robot Tuner' },
+    meta: { zh: 'ONS2 专栏 · Odin1 位姿与安全包络', en: 'ONS2 · Mount Pose & Envelope' },
+    image: {
+      zh: '/images/ons2/robot-tuner-zh.webp',
+      en: '/images/ons2/robot-tuner-en.webp'
+    },
+    link: {
+      zh: '/tutorials/ons2-deploy-guide#第-3-步可视化调参',
+      en: '/tutorials/ons2-deploy-guide#step-3-visual-tuning'
+    }
   },
   {
-    id: 'v-lightnav-vln',
-    title: { zh: 'LightNav-0 语义目标导航实测', en: 'LightNav-0 Semantic Goal VLN' },
-    meta: { zh: '真机评测 · 0:34', en: 'Real-Robot Eval · 0:34' },
-    poster: '/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp',
-    mp4: '/videos/lightnav-0/vln_white_trashcan_110845_34s.mp4',
-    webm: '/videos/lightnav-0/vln_white_trashcan_110845_34s.webm',
-    docLink: '/reports/lightnav-0'
+    id: 'h-lingbot',
+    title: { zh: 'Lingbot-nav 空间记忆与评测', en: 'LingBot-Navi Spatial Memory' },
+    meta: { zh: '评测报告 · 跨楼层与真机基准', en: 'Report · Multi-Floor & Real Robot' },
+    image: {
+      zh: '/images/lingbot-navi/fig04-r2-real-robot.webp',
+      en: '/images/lingbot-navi/fig04-r2-real-robot.webp'
+    },
+    link: {
+      zh: '/reports/lingbot-navi',
+      en: '/reports/lingbot-navi'
+    }
   },
   {
-    id: 'v-lightnav-follow',
-    title: { zh: 'LightNav-0 行人跟随真机实测', en: 'LightNav-0 Person Following' },
-    meta: { zh: '真机评测 · 0:39', en: 'Real-Robot Eval · 0:39' },
-    poster: '/videos/lightnav-0/follow_han_door_114456-poster.webp',
-    mp4: '/videos/lightnav-0/follow_han_door_114456.mp4',
-    webm: '/videos/lightnav-0/follow_han_door_114456.webm',
-    docLink: '/reports/lightnav-0'
+    id: 'h-lightnav',
+    title: { zh: 'LightNav-0 Go2 真机评测', en: 'LightNav-0 Go2 Benchmark' },
+    meta: { zh: '评测报告 · 语义导航与行人跟随', en: 'Report · Semantic VLN & Following' },
+    image: {
+      zh: '/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp',
+      en: '/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp'
+    },
+    link: {
+      zh: '/reports/lightnav-0',
+      en: '/reports/lightnav-0'
+    }
   }
 ]
 
@@ -228,62 +241,32 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
       </div>
     </section>
 
-    <!-- ==================== 3. QUIET COMPACT MEDIA ROW ==================== -->
+    <!-- ==================== 3. VISUAL HIGHLIGHTS (IMAGES) ==================== -->
     <section class="nw-section nw-section--last">
       <div class="nw-sec-head">
-        <h2 class="nw-sec-title">{{ isZh ? '演示与实测视频' : 'Demos & real-robot videos' }}</h2>
+        <h2 class="nw-sec-title">{{ isZh ? '界面与实测一览' : 'Visual highlights' }}</h2>
       </div>
 
-      <div class="nw-videos">
-        <button
-          v-for="vid in videos"
-          :key="vid.id"
-          type="button"
-          class="nw-vid-card"
-          @click="activeVideo = vid"
+      <div class="nw-highlights">
+        <a
+          v-for="item in highlights"
+          :key="item.id"
+          class="nw-hl-card"
+          :href="to(isZh ? item.link.zh : item.link.en)"
         >
-          <div class="nw-vid-card__thumb">
-            <img :src="withBase(vid.poster)" :alt="isZh ? vid.title.zh : vid.title.en" loading="lazy" />
-            <span class="nw-vid-card__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-            </span>
+          <div class="nw-hl-card__thumb">
+            <img
+              :src="withBase(isZh ? item.image.zh : item.image.en)"
+              :alt="isZh ? item.title.zh : item.title.en"
+              loading="lazy"
+            />
           </div>
-          <div class="nw-vid-card__info">
-            <div class="nw-vid-card__title">{{ isZh ? vid.title.zh : vid.title.en }}</div>
-            <div class="nw-vid-card__meta">{{ isZh ? vid.meta.zh : vid.meta.en }}</div>
+          <div class="nw-hl-card__info">
+            <div class="nw-hl-card__title">{{ isZh ? item.title.zh : item.title.en }}</div>
+            <div class="nw-hl-card__meta">{{ isZh ? item.meta.zh : item.meta.en }}</div>
           </div>
-        </button>
+        </a>
       </div>
     </section>
-
-    <!-- ==================== INLINE VIDEO MODAL ==================== -->
-    <Teleport to="body">
-      <div v-if="activeVideo" class="nw-modal-backdrop" @click.self="activeVideo = null">
-        <div class="nw-video-modal" role="dialog" aria-modal="true">
-          <div class="nw-video-modal__head">
-            <h3>{{ isZh ? activeVideo.title.zh : activeVideo.title.en }}</h3>
-            <div class="nw-video-modal__actions">
-              <a class="nw-btn nw-btn--secondary nw-btn--sm" :href="to(activeVideo.docLink)" @click="activeVideo = null">
-                {{ isZh ? '查看对应文档 →' : 'Open doc →' }}
-              </a>
-              <button type="button" class="nw-icon-btn" :aria-label="isZh ? '关闭' : 'Close'" @click="activeVideo = null">
-                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/></svg>
-              </button>
-            </div>
-          </div>
-          <video
-            :key="activeVideo.id"
-            class="nw-video-modal__player"
-            controls
-            autoplay
-            playsinline
-            :poster="withBase(activeVideo.poster)"
-          >
-            <source :src="withBase(activeVideo.webm)" type="video/webm" />
-            <source :src="withBase(activeVideo.mp4)" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-    </Teleport>
   </div>
 </template>

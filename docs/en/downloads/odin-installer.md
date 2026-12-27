@@ -1,6 +1,6 @@
 ---
 title: ONS2 One-Click Installer
-description: Single-file graphical installer for Windows, macOS, and Linux with walkthrough video.
+description: Single-file graphical installer for Windows, macOS, and Linux with interface preview.
 ---
 
 # ONS2 One-Click Installer
@@ -11,16 +11,7 @@ description: Single-file graphical installer for Windows, macOS, and Linux with 
 
 <InstallerDownloads />
 
-## Walkthrough Video & Preview
-
-<WikiVideo
-  title="ONS2 One-Click Installer Walkthrough"
-  duration="0:14"
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  caption="LAN scan → ARM64/x64 preflight → 6-stage install → hardware verification PASS."
-/>
+## Interface Preview
 
 <StepCarousel
   :steps="[

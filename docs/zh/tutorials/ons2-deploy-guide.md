@@ -7,18 +7,9 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 > 零 ROS 2 源码编译，按 **装机 → 调参 → 建图导航 → OTA** 四步完成整车交付（`v0.3.0`）。
 
-## 全流程总览与视频
+## 全流程总览
 
 <Figure src="/images/ons2/deploy-workflow-zh.svg" alt="ONS2 四步交付与运维闭环流程图" caption="ONS2 四步交付闭环：装机、调参、3D 导航、:18099 在线 OTA 与回滚。" :priority="true" />
-
-<WikiVideo
-  title="一键安装向导全流程"
-  duration="0:14"
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  caption="扫网连接 → ARM64/x64 体检 → 6 步自动安装 → USB 3.0 与端口验收 PASS。"
-/>
 
 ## 第 1 步：装前核对
 
@@ -60,15 +51,6 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 打开 `http://<机载电脑IP>:18090/robot-tuner`（或主控制台 **更多 → 机器人调参**）。所有机型直接自定义，**Odin1 安装位姿为唯一事实源**。
 
-<WikiVideo
-  title="可视化机器人调参演示"
-  duration="0:12"
-  src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
-  webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
-  poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
-  caption="切换底盘横移、调整尺寸余量、拖动 Odin1 位置与倾角，自动派生安全包络与静态 TF。"
-/>
-
 <HotspotImage
   src="/images/ons2/robot-tuner-zh.webp"
   alt="ONS2 可视化机器人调参工作台"
@@ -99,14 +81,7 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 访问 `http://<机载电脑IP>:18099` 运维台即可完成在线签名 OTA、离线包升级与一键回滚，`/opt/odin/data` 下的地图与配置自动保留：
 
-<WikiVideo
-  title=":18099 在线签名 OTA 升级与回滚"
-  duration="0:09"
-  src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
-  webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
-  poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
-  caption="支持一键运行时诊断、Ed25519 验签升级、离线 .tar.zst 上传与异常自动回滚。"
-/>
+<Figure src="/images/ons2/ota-console.webp" alt="ONS2 车载 OTA 运维台 (:18099)" caption="支持一键运行时诊断、Ed25519 验签升级、离线 .tar.zst 上传与异常自动回滚。" />
 
 ## 常见问题速查
 

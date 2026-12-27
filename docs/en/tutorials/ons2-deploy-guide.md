@@ -7,18 +7,9 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 > Zero ROS 2 compilation. Follow 4 steps (**Install → Tune → Map & Navigate → OTA**) on ONS2 `v0.3.0`.
 
-## Overview & Video
+## Overview
 
 <Figure src="/images/ons2/deploy-workflow-en.svg" alt="ONS2 4-step deployment workflow" caption="End-to-end delivery loop: install, tune, 3D navigation, and :18099 signed OTA." :priority="true" />
-
-<WikiVideo
-  title="One-Click Installer Walkthrough"
-  duration="0:14"
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  caption="LAN scan → ARM64/x64 preflight → 6-stage install → USB 3.0 & port verification PASS."
-/>
 
 ## Step 1: Prerequisites
 
@@ -60,15 +51,6 @@ Step 3 displays a persistent power-off warning while container layers are writte
 
 Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every robot is configured directly with **Odin1 mount pose as the single source of truth**.
 
-<WikiVideo
-  title="Visual Robot Tuner Walkthrough"
-  duration="0:12"
-  src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
-  webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
-  poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
-  caption="Switch chassis, resize safety envelope, and drag Odin1 mount/pitch to derive static TF live."
-/>
-
 <HotspotImage
   src="/images/ons2/robot-tuner-en.webp"
   alt="ONS2 Visual Robot Tuner"
@@ -99,14 +81,7 @@ Return to `http://<robot-ip>:18090` and pick a mode:
 
 Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads, and one-click rollback while keeping `/opt/odin/data` intact:
 
-<WikiVideo
-  title=":18099 Signed OTA Update & Rollback"
-  duration="0:09"
-  src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
-  webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
-  poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
-  caption="Runtime diagnostics, Ed25519 signature verification, config backup, and automatic rollback."
-/>
+<Figure src="/images/ons2/ota-console.webp" alt="ONS2 Onboard OTA Console (:18099)" caption="Runtime diagnostics, Ed25519 signature verification, offline .tar.zst upload, and automatic rollback." />
 
 ## Troubleshooting Lookup
 
