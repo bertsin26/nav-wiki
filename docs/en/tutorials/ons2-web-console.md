@@ -18,6 +18,17 @@ description: Visual guide to the :18090 browser console with a walkthrough video
   duration="1:31"
 />
 
+## Usage Example
+
+<WikiVideo
+  src="/videos/ons2/ons2-web-console-usage-example.mp4"
+  webm="/videos/ons2/ons2-web-console-usage-example.webm"
+  poster="/videos/ons2/ons2-web-console-usage-example-poster.webp"
+  title="ONS2 Web Console usage example"
+  caption="Loading the office map and route points on the Patrol tab, the robot driving along the planned path, camera view with virtual joystick takeover on the Teleop tab, and topics plus recording on the More tab."
+  duration="1:29"
+/>
+
 ## Main Viewport (:18090)
 
 <HotspotImage

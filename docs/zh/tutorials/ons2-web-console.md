@@ -18,6 +18,17 @@ description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频�
   duration="1:31"
 />
 
+## 使用示例
+
+<WikiVideo
+  src="/videos/ons2/ons2-web-console-usage-example.mp4"
+  webm="/videos/ons2/ons2-web-console-usage-example.webm"
+  poster="/videos/ons2/ons2-web-console-usage-example-poster.webp"
+  title="ONS2 Web 控制台使用示例"
+  caption="巡检页加载 office 地图与路线点、机器人沿规划路径行驶、遥控页相机画面与虚拟摇杆接管、更多页话题与录包。"
+  duration="1:29"
+/>
+
 ## 主界面速览（:18090）
 
 <HotspotImage
