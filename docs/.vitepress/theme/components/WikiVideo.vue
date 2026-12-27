@@ -7,6 +7,8 @@ const props = defineProps<{
   webm?: string
   poster?: string
   caption?: string
+  title?: string
+  duration?: string
 }>()
 
 const { lang } = useData()
@@ -26,7 +28,11 @@ const mimeType = computed(() => {
 
 <template>
   <figure class="wiki-figure wiki-video">
-    <video controls playsinline preload="none" :poster="resolvedPoster || undefined">
+    <div v-if="title || duration" class="wiki-video__bar">
+      <strong v-if="title" class="wiki-video__title">{{ title }}</strong>
+      <span v-if="duration" class="wiki-video__dur">{{ duration }}</span>
+    </div>
+    <video controls playsinline preload="metadata" :poster="resolvedPoster || undefined">
       <source v-if="resolvedWebm" :src="resolvedWebm" type="video/webm" />
       <source :src="resolvedSrc" :type="mimeType" />
       {{ isZh ? '你的浏览器不支持视频播放。' : 'Your browser does not support video playback.' }}
@@ -34,7 +40,7 @@ const mimeType = computed(() => {
     <figcaption>
       <span v-if="caption" class="wiki-figure__caption">{{ caption }}</span>
       <a class="wiki-figure__open" :href="resolvedSrc" target="_blank" rel="noopener noreferrer">
-        {{ isZh ? '打开视频 ↗' : 'Open video ↗' }}
+        {{ isZh ? '打开原视频 ↗' : 'Open video ↗' }}
       </a>
     </figcaption>
   </figure>

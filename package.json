@@ -11,5 +11,11 @@
   },
   "devDependencies": {
     "vitepress": "1.6.4"
+  },
+  "dependencies": {
+    "@floating-ui/vue": "2.0.2",
+    "@tanstack/vue-table": "8.21.3",
+    "embla-carousel-vue": "8.6.0",
+    "vue-sonner": "2.1.0"
   }
 }

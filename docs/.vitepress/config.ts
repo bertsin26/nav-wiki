@@ -136,6 +136,7 @@ export default defineConfig({
   },
   lang: 'zh-CN',
   title: 'Manifold Tech NAV WIKI',
+  appearance: { initialValue: 'light' } as never,
   description: 'Manifold Tech NAV WIKI',
   cleanUrls: false,
   ignoreDeadLinks: false,
@@ -155,6 +156,20 @@ export default defineConfig({
       description: 'ONS2 导航栈部署与使用教程、导航算法复现记录与工程适配笔记。',
       themeConfig: {
         siteTitle: 'Manifold Tech NAV WIKI',
+        nav: [
+          { text: 'ONS2 专栏', link: '/zh/tutorials/ons2-deploy-guide' },
+          { text: '安装器', link: '/zh/downloads/odin-installer' },
+          {
+            text: '算法与评测',
+            items: [
+              { text: 'Odin-Nav-Stack2（ONS2）', link: '/zh/entries/odin-nav-stack2' },
+              { text: 'MT-Real2Sim-Tutorial', link: '/zh/entries/mt-real2sim-tutorial' },
+              { text: 'Lingbot-nav 评测', link: '/zh/reports/lingbot-navi' },
+              { text: 'LightNav-0 评测', link: '/zh/reports/lightnav-0' },
+              { text: 'Manifold4D', link: '/zh/entries/manifold4d' }
+            ]
+          }
+        ],
         sidebar: sidebar('zh'),
         outline: { label: '本页目录', level: [2, 3] },
         docFooter: { prev: '上一篇', next: '下一篇' },
@@ -174,6 +189,20 @@ export default defineConfig({
         'ONS2 deployment and console guides, navigation algorithm reproductions, and engineering adaptation notes.',
       themeConfig: {
         siteTitle: 'Manifold Tech NAV WIKI',
+        nav: [
+          { text: 'ONS2', link: '/en/tutorials/ons2-deploy-guide' },
+          { text: 'Installer', link: '/en/downloads/odin-installer' },
+          {
+            text: 'Research',
+            items: [
+              { text: 'Odin-Nav-Stack2 (ONS2)', link: '/en/entries/odin-nav-stack2' },
+              { text: 'MT-Real2Sim-Tutorial', link: '/en/entries/mt-real2sim-tutorial' },
+              { text: 'LingBot-Navi Report', link: '/en/reports/lingbot-navi' },
+              { text: 'LightNav-0 Report', link: '/en/reports/lightnav-0' },
+              { text: 'Manifold4D', link: '/en/entries/manifold4d' }
+            ]
+          }
+        ],
         sidebar: sidebar('en'),
         outline: { label: 'On this page', level: [2, 3] },
         docFooter: { prev: 'Previous page', next: 'Next page' },

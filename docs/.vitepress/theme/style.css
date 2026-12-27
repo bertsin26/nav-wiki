@@ -1,28 +1,28 @@
 /* ------------------------------------------------------------------ *
  * Design tokens
- * Warm paper surface, hairline borders, one blue accent — the layout
- * of deepwiki.com on a slightly yellow light theme, exposed as
- * VitePress variables so the default theme picks them up everywhere.
+ * Flat pure-white surface, quiet hairline dividers, Manifold blue
+ * accent — matching the calm DeepWiki layout in a crisp blue-white
+ * palette.
  * ------------------------------------------------------------------ */
 
 :root {
-  --vp-c-bg: #fdfcf7;
-  --vp-c-bg-alt: #f7f5ec;
-  --vp-c-bg-soft: #f2efe4;
-  --vp-c-bg-elv: #fffefb;
-  --vp-c-divider: #e7e3d6;
-  --vp-c-gutter: #e7e3d6;
-  --vp-c-text-1: #1b1a17;
-  --vp-c-text-2: #3d3b36;
-  --vp-c-text-3: #6e6b63;
-  --vp-c-brand-1: #2563eb;
-  --vp-c-brand-2: #1d4ed8;
-  --vp-c-brand-3: #1f6feb;
-  --vp-c-brand-soft: rgba(37, 99, 235, 0.1);
-  --vp-c-default-soft: #f2efe4;
-  --vp-nav-bg-color: #fdfcf7;
-  --vp-sidebar-bg-color: #fdfcf7;
-  --vp-code-block-bg: #f7f5ec;
+  --vp-c-bg: #ffffff;
+  --vp-c-bg-alt: #f6f8fc;
+  --vp-c-bg-soft: #f0f4fa;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-divider: #e3e8f2;
+  --vp-c-gutter: #e3e8f2;
+  --vp-c-text-1: #162033;
+  --vp-c-text-2: #42516b;
+  --vp-c-text-3: #6c7a93;
+  --vp-c-brand-1: #225fee;
+  --vp-c-brand-2: #1b4fd1;
+  --vp-c-brand-3: #1b4fd1;
+  --vp-c-brand-soft: rgba(34, 95, 238, 0.08);
+  --vp-c-default-soft: #f0f4fa;
+  --vp-nav-bg-color: #ffffff;
+  --vp-sidebar-bg-color: #ffffff;
+  --vp-code-block-bg: #f6f8fc;
 
   --vp-font-family-base: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC',
     'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
@@ -36,8 +36,13 @@
   --w-radius-img: 8px;
   --w-radius-pill: 999px;
   --w-radius-icon: 6px;
-  --w-index-color: #9a9689;
-  --w-caption-color: #6e6b63;
+  --w-index-color: #8492a9;
+  --w-caption-color: #6c7a93;
+
+  --nw-surface: #ffffff;
+  --nw-surface-2: #f6f8fc;
+  --nw-border: #e3e8f2;
+  --nw-border-strong: #cdd7ea;
 
   --vp-sidebar-width: 288px;
 }
@@ -62,6 +67,11 @@
   --vp-code-block-bg: #161b22;
   --w-index-color: #8b949e;
   --w-caption-color: #8b949e;
+
+  --nw-surface: #161b22;
+  --nw-surface-2: #0d1117;
+  --nw-border: #30363d;
+  --nw-border-strong: #484f58;
 }
 
 /* ------------------------------------------------------------------ *
@@ -604,11 +614,6 @@
   background-color: var(--vp-c-bg-elv);
   border: 1px solid var(--vp-c-divider);
   border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
-}
-
-.dark .wiki-figure img {
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
 }
 
 .wiki-figure figcaption {

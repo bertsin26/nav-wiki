@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
+import { showToast } from './toastBus'
 
 interface InstallerArtifact {
   id: string
@@ -97,6 +98,10 @@ async function copySha(item: InstallerArtifact) {
   try {
     await navigator.clipboard.writeText(item.sha256)
     copiedId.value = item.id
+    showToast(
+      isZh.value ? '已复制 SHA256 校验值' : 'SHA256 checksum copied',
+      item.file
+    )
     window.setTimeout(() => {
       if (copiedId.value === item.id) copiedId.value = ''
     }, 1800)

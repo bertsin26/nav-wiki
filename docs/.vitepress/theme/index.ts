@@ -7,7 +7,12 @@ import Figure from './components/Figure.vue'
 import SourceFiles from './components/SourceFiles.vue'
 import InstallerDownloads from './components/InstallerDownloads.vue'
 import WikiVideo from './components/WikiVideo.vue'
+import WikiHome from './components/WikiHome.vue'
+import StepCarousel from './components/StepCarousel.vue'
+import HotspotImage from './components/HotspotImage.vue'
+import SmartTable from './components/SmartTable.vue'
 import './style.css'
+import './redesign.css'
 
 export default {
   extends: DefaultTheme,
@@ -18,6 +23,10 @@ export default {
     app.component('SourceFiles', SourceFiles)
     app.component('InstallerDownloads', InstallerDownloads)
     app.component('WikiVideo', WikiVideo)
+    app.component('WikiHome', WikiHome)
+    app.component('StepCarousel', StepCarousel)
+    app.component('HotspotImage', HotspotImage)
+    app.component('SmartTable', SmartTable)
     app.component('AskAi', AskAi)
   }
 } satisfies Theme

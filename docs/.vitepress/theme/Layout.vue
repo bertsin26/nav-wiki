@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
 import { useData, useRoute, inBrowser } from 'vitepress'
-import { computed, onMounted, watch, nextTick } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watch, nextTick } from 'vue'
 import type { WikiMeta } from '../shared'
 import BrandLogo from './components/BrandLogo.vue'
+import ToasterHost from './components/ToasterHost.vue'
+import { showToast } from './components/toastBus'
 
 const { lang, theme } = useData()
 const route = useRoute()
@@ -12,8 +14,6 @@ const meta = computed<WikiMeta | undefined>(() => (theme.value as { dw?: WikiMet
 const repoShort = computed(() => meta.value?.repo.split('/').pop() ?? '')
 const isZh = computed(() => lang.value.startsWith('zh'))
 
-// VitePress 1.x bakes the copy-button tooltip into the HTML at build time, so
-// it cannot differ per locale through config. Patch it on the client instead.
 function applyCopyTitles() {
   if (!inBrowser) return
   const title = lang.value.startsWith('zh') ? '复制代码' : 'Copy code'
@@ -22,7 +22,22 @@ function applyCopyTitles() {
   })
 }
 
-onMounted(applyCopyTitles)
+function handleDocumentClick(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  if (!target) return
+  if (target.closest('button.copy')) {
+    showToast(isZh.value ? '已复制命令' : 'Copied')
+  }
+}
+
+onMounted(() => {
+  applyCopyTitles()
+  if (inBrowser) document.addEventListener('click', handleDocumentClick)
+})
+
+onBeforeUnmount(() => {
+  if (inBrowser) document.removeEventListener('click', handleDocumentClick)
+})
 
 watch([lang, () => route.path], async () => {
   await nextTick()
@@ -61,6 +76,7 @@ watch([lang, () => route.path], async () => {
 
     <template #layout-bottom>
       <AskAi />
+      <ToasterHost />
     </template>
   </DefaultTheme.Layout>
 </template>
