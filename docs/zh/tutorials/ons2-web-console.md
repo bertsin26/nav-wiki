@@ -1,6 +1,6 @@
 ---
 title: ONS2 Web 端控制台使用教程
-description: ONS2 :18090 浏览器控制台图文指南，配实操录屏，覆盖 3D 点云查看、巡检、自然语言指令、遥控接管、深浅色与内嵌调参。
+description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频，覆盖 3D 点云查看、巡检、自然语言指令、遥控接管、深浅色与内嵌调参。
 ---
 
 # ONS2 Web 端控制台使用教程
@@ -13,9 +13,9 @@ description: ONS2 :18090 浏览器控制台图文指南，配实操录屏，覆�
   src="/videos/ons2/ons2-web-console-walkthrough.mp4"
   webm="/videos/ons2/ons2-web-console-walkthrough.webm"
   poster="/videos/ons2/ons2-web-console-walkthrough-poster.webp"
-  title="Web 控制台实操录屏"
-  caption="录屏为真实控制台界面：3D 点云旋转、启动巡检、语音指令、遥控接管、浅色主题与内嵌调参，按真人操作节奏展示。"
-  duration="1:24"
+  title="ONS2 Web 控制台操作演示"
+  caption="3D 点云查看、启动巡检、自然语言指令、遥控接管、浅色主题切换与内嵌机器人调参。"
+  duration="1:31"
 />
 
 ## 主界面速览（:18090）

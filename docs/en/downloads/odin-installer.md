@@ -18,7 +18,7 @@ description: Single-file graphical installer for Windows, macOS, and Linux with 
   webm="/videos/ons2/ons2-installer-walkthrough.webm"
   poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
   title="ONS2 One-Click Installer walkthrough"
-  caption="Recorded from the real installer UI: scan, connect and preflight, one-click install, and hardware acceptance, paced at human speed."
+  caption="Discover the onboard computer, run preflight checks, install in one click, and verify hardware acceptance."
   duration="1:15"
 />
 

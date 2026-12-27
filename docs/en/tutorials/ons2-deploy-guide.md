@@ -29,7 +29,7 @@ Download the wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer
   webm="/videos/ons2/ons2-installer-walkthrough.webm"
   poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
   title="Step 2 walkthrough: one-click graphical install"
-  caption="Recorded from the real installer UI, from device discovery through hardware acceptance, at human speed."
+  caption="Discover the device on LAN, run preflight checks, complete the 6-stage install, and verify hardware acceptance."
   duration="1:15"
 />
 
@@ -65,7 +65,7 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
   webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
   poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
   title="Step 3 walkthrough: visual robot tuning"
-  caption="Recorded from the real tuner page: switch the chassis, drag the body and Odin1 pose sliders, then save and restart navigation."
+  caption="Switch chassis and motion constraints, adjust body dimensions and Odin1 mount pose, then save and restart navigation."
   duration="1:28"
 />
 
@@ -104,7 +104,7 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
   webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
   poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
   title="Step 5 walkthrough: signed OTA upgrade"
-  caption="Recorded from the real OTA console: runtime diagnostics, update check, and the job log until the version switches to 0.3.1."
+  caption="Run runtime diagnostics, check and verify the signed release, follow the job log, and switch to 0.3.1."
   duration="0:53"
 />
 

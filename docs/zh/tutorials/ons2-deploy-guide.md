@@ -28,8 +28,8 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
   src="/videos/ons2/ons2-installer-walkthrough.mp4"
   webm="/videos/ons2/ons2-installer-walkthrough.webm"
   poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  title="第 2 步实操录屏：一键图形安装"
-  caption="录屏为真实安装向导界面，从扫描设备到硬件验收全程按真人操作节奏展示。"
+  title="第 2 步演示：一键图形安装"
+  caption="扫描局域网设备、配置 SSH 与底座参数、自动完成 6 步安装并校验硬件验收。"
   duration="1:15"
 />
 
@@ -64,8 +64,8 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
   src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
   webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
   poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
-  title="第 3 步实操录屏：可视化调参"
-  caption="录屏为真实调参页面：切换底盘、拖动车身与 Odin1 位姿滑块，最后点击保存并重启导航。"
+  title="第 3 步演示：可视化调参"
+  caption="切换底盘与横移约束，拖动车身尺寸与 Odin1 位姿滑块，实时生成配置并保存重启导航。"
   duration="1:28"
 />
 
@@ -103,8 +103,8 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
   src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
   webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
   poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
-  title="第 5 步实操录屏：在线 OTA 升级"
-  caption="录屏为真实运维台界面：运行时诊断、检查更新、升级任务日志直到版本切换为 0.3.1。"
+  title="第 5 步演示：在线 OTA 升级"
+  caption="在运维台执行运行时诊断、检查并验签更新包、查看升级任务日志并切换至 0.3.1。"
   duration="0:53"
 />
 
