@@ -14,7 +14,7 @@ ONS2 requires an onboard computer running `Ubuntu 24.04` with at least 2 GB of m
 | Board | Target system | Flashing method | Host-side tool |
 | --- | --- | --- | --- |
 | NVIDIA Jetson Orin | JetPack 7.2 (Jetson Linux r39.2, Ubuntu 24.04 root file system) | Recovery mode plus host flashing | Jetson ISO / SDK Manager / `flash.sh` |
-| Rockchip RK3588 | Vendor-supplied Ubuntu image | Loader or Maskrom mode | RKDevTool (Windows) / `upgrade_tool` (Linux) |
+| Rockchip RK3588 / RK3576 | Board-matched Ubuntu 24.04 image (`update-*.img` or Armbian `.img`) | USB OTG to eMMC / card reader to TF card | `RKDevTool` (Windows) / `upgrade_tool` (Linux) / `balenaEtcher` |
 | x86 industrial PCs and mini PCs | Official Ubuntu 24.04 LTS image | Bootable USB installer | Rufus / balenaEtcher / `dd` |
 | Raspberry Pi and other ARM boards | Ubuntu 24.04 arm64 image | Write to boot media | Raspberry Pi Imager |
 
@@ -108,73 +108,126 @@ The default power mode on JetPack 6.2 and above is typically 25W. To enable maxi
 
 ## Rockchip RK3588 / RK3576 Series
 
-Rockchip images are supplied by the board vendor, and whether an Ubuntu 24.04 image exists depends on the board model. Do not deploy ONS2 on boards without a 24.04 image.
+Rockchip images are supplied by the board vendor, and the required tool depends on both your host OS (Windows vs. Linux) and the image format. Follow the 4 steps below in order to avoid the most common pitfalls.
 
-### Installing the driver and tool
+### Step 1: Verify Board Model, Image Type, and TF Card
 
-1. Download RKDevTool, the driver assistant (DriverAssistant), and the system image from the vendor resource page, and extract each archive.
-2. On first use, run `DriverInstall.exe` from the driver assistant, click **驱动安装**, and open `RKDevTool.exe` afterwards.
+1. **Match the SoC and OS version**: An `RK3588` board only boots `rk3588` images, and an `RK3576` board only boots `rk3576` images — **never cross-flash across SoCs**. Confirm the target OS is **Ubuntu 24.04** (`ubuntu2404` or `noble`).
+2. **Distinguish the two common image formats** (identifiable from the filename):
 
-### Entering flash mode
+| Image format | Typical filename | Target medium & tool |
+| --- | --- | --- |
+| **Rockchip unified firmware** | `update-<soc>-<board>-ubuntu2404-*.img` | Flash to onboard **eMMC** over USB (`RKDevTool` Upgrade Firmware on Windows, or `upgrade_tool uf` on Linux) |
+| **Raw disk image (e.g., Armbian)** | `Armbian-*-noble-*.img` (GPT partition table) | Write to a **TF boot card** via a PC card reader (`balenaEtcher` / `dd`), or write to eMMC at address `0x0` over USB (requires matching `MiniLoaderAll*.bin`) |
 
-1. Disconnect the board from power.
-2. Connect the **OTG** port directly to the computer with a USB cable, without a hub.
-3. Hold the **Recovery** or **Maskrom** button and then power on.
-4. Release the button once the tool shows a device at the bottom of the window.
+::: warning Put the TF card in the right place
+- **When flashing onboard eMMC over USB**: **Remove any TF card from the board first** so it cannot hijack boot order after reboot.
+- **When creating a TF boot card**: Insert the TF card into a **USB card reader on your computer** (not into the development board) so the host OS sees the block device.
+:::
+
+### Step 2: Download the Flashing Tool for Your Host OS
+
+Vendor packages such as `RKDevTool_Win_X64` only run on Windows. **Linux (Ubuntu) hosts cannot run `.exe` tools, but need no driver installation** — use Rockchip's official Linux CLI tool `upgrade_tool` directly:
+
+- **Linux (Ubuntu) host**: Download and extract `upgrade_tool` (no USB driver needed):
+
+  ```bash
+  wget https://dl.radxa.com/rock/tools/linux/upgrade_tool_v2.30_for_linux.zip
+  unzip upgrade_tool_v2.30_for_linux.zip
+  cd upgrade_tool_v2.30_for_linux
+  chmod +x upgrade_tool
+  ```
+
+- **Windows host**: Download `DriverAssitant` and `RKDevTool` from your board vendor's resource page and extract both; on first use run `DriverInstall.exe` → click **Install Driver**, then open `RKDevTool.exe`.
+
+### Step 3: Put the Board into Flash Mode (Buttons & Check)
+
+Connect the board's **USB OTG Type-C port** directly to your PC with a data-capable USB cable (no hub, no charge-only cable), then enter flash mode using either method:
+
+- **From power-off (recommended)**: Unplug DC 12V → hold the **RECOVERY** button (use **MASKROM** for unbricking) → plug in DC 12V → hold for ~3 s until detected, then release.
+- **While powered on**: With USB OTG and DC 12V connected → hold **RECOVERY** (or **MASKROM**) continuously → briefly press **RESET** → hold for 2–3 s until detected, then release.
+
+::: tip Cooling fan stopping / blank screen in flash mode is normal
+In LOADER / MASKROM mode, the board only runs low-level boot code without Linux PWM fan control or HDMI output. **The cooling fan stopping and screen staying blank is completely expected** — verify detection with `lsusb` below.
+:::
 
 <StepCarousel
   :steps="[
     {
       tag: 'RK3588',
       title: 'RK3588 Board — PC Flashing Wiring',
-      summary: 'Connect the right USB 2.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up for LOADER mode (or on-board MASKROM for force recovery).',
+      summary: 'Connect the right USB 2.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up (or tap RESET while holding) for LOADER mode, or MASKROM on PCB for force recovery.',
       image: '/images/ons2/wiring/flash-rk3588-en.svg',
       alt: 'RK3588 board PC flashing wiring diagram'
     },
     {
       tag: 'RK3576',
       title: 'RK3576 Board — PC Flashing Wiring',
-      summary: 'Connect the top USB 3.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up for LOADER mode (MASKROM key is on the back of the PCB).',
+      summary: 'Connect the top USB 3.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up (or tap RESET while holding) for LOADER mode (MASKROM key is on the back of the PCB).',
       image: '/images/ons2/wiring/flash-rk3576-en.svg',
       alt: 'RK3576 board PC flashing wiring diagram'
     }
   ]"
 />
 
-> **Flashing sequence**: 1) With power off, hold the **RECOVERY key** (use **MASKROM** if the system is bricked) → 2) Connect the **USB-C data cable** directly to the PC (no hub, no charge-only cable) and plug in **DC 12V power** → 3) Release once the tool reports a **LOADER / MASKROM device**, then flash the image.
+> **Flashing sequence**: 1) Remove any TF card on the board (for eMMC flashing) and hold **RECOVERY** (use **MASKROM** if bricked) → 2) Connect the **OTG USB-C data cable** and apply **DC 12V power** (or briefly press **RESET** if already powered) → 3) Release once the host detects a **LOADER / MASKROM device**, then flash.
 
-What the status line means:
+**How to verify flash mode succeeded:**
 
-| Status line | Available operations |
-| --- | --- |
-| 发现一个 LOADER 设备 | Flash partition images or upgrade firmware directly |
-| 发现一个 MASKROM 设备 | Upgrade firmware directly; load Boot first before writing single partitions, erasing, or switching storage |
-| 发现多个设备 | Select the target board in the device list at the bottom right |
-| 没有发现设备 | Check the driver, cabling, and power-on sequence |
+- **Linux host**: Run `lsusb` and `sudo ./upgrade_tool ld`:
 
-### Full firmware upgrade
+  | `lsusb` ID | Meaning | Next action |
+  | --- | --- | --- |
+  | `2207:0006` | Board booted into **normal / ADB mode** (NOT flash mode) | Hold `RECOVERY` + briefly press `RESET` (or power-cycle while holding) |
+  | `2207:350b` (RK3588) / `2207:350e` (RK3576) | **In LOADER / MASKROM flash mode** | Run `sudo ./upgrade_tool ld` and confirm `Mode=Loader` or `Mode=Maskrom` |
+  | No `2207:*` device | Charge-only cable, wrong port, or missing DC 12V power | Swap to a data USB cable on the OTG port and verify DC 12V power |
 
-A first-time install uses the vendor `update.img`:
+- **Windows host**: Check the bottom status bar in `RKDevTool`:
+  - **Found One LOADER Device**: Ready to upgrade full firmware or flash partitions;
+  - **Found One MASKROM Device**: Ready to upgrade full firmware; load Boot (`LoaderToDDR`) first before erasing or writing individual partitions;
+  - **No Devices Found**: Check `DriverInstall.exe`, USB cable, and button sequence.
 
-1. Open the **升级固件** tab, click **固件**, and select the extracted `update.img`.
-2. Wait for the tool to read the firmware, then check the file path, chip information, and board model.
-3. Confirm the device is in MASKROM or LOADER mode.
-4. Click **升级** and wait for the log to report **下载固件成功**. Keep power and USB connected throughout.
+### Step 4: Flash the Image (By Host OS & Image Format)
 
-### Loading Boot
+#### Option A · Linux Host Flashing to Onboard eMMC (`upgrade_tool`)
 
-In MASKROM mode, the board must run the upgrade code in memory before you can write single partitions, erase, or switch storage:
+- **Unified `update-*.img` firmware (most common)**:
 
-1. Open the **下载镜像** tab and clear every row.
-2. Double-click the **名字** cell of the first row and choose `LoaderToDDR` from the drop-down list.
-3. Click **…** on that row and select the matching Loader file, for example `MiniLoaderAll.bin`.
-4. Select only the `LoaderToDDR` row and click **执行**. Once the log reports a successful Boot download, clear the row before continuing.
+  ```bash
+  # Optional: verify the file header is a valid Rockchip unified image (prints RKFW)
+  head -c 4 /path/to/update-*.img; echo
 
-Boot is loaded into memory only and is not written to storage, so it must be reloaded after a power cycle.
+  # 1. List devices (Ubuntu desktop users in plugdev usually need no sudo; add sudo if permission denied)
+  ./upgrade_tool ld
+  # Expected output: DevNo=1  Vid=0x2207,Pid=0x350b,...  Mode=Loader
 
-### Linux hosts
+  # 2. Flash to onboard eMMC (~2–3 min for a ~4 GB image; do not cut power or unplug USB)
+  ./upgrade_tool uf /path/to/update-*.img
+  ```
 
-On a Linux host you can use the vendor `upgrade_tool` command-line tool. The command-line mode cannot select a Maskrom device, and the parameters and full-image workflow follow the board vendor documentation.
+  Wait for `Download Image... (100%)`, **`Download Firmware Success`**, and **`Upgrade firmware ok.`**. **Do not cut power immediately** — give the board 1–2 minutes to auto-reboot and finish first-boot initialization (`lsusb` changes back from `2207:350b` to normal `2207:0006` and the fan/LEDs resume).
+
+- **Raw disk image (e.g., Armbian `.img`) to eMMC** (requires matching `MiniLoaderAll*.bin` from the same image directory):
+
+  ```bash
+  sudo ./upgrade_tool db /path/to/MiniLoaderAll.bin   # Load Loader into RAM
+  sudo ./upgrade_tool wl 0 /path/to/Armbian-*.img     # Write image from address 0x0
+  sudo ./upgrade_tool rd                              # Reboot board
+  ```
+
+#### Option B · Windows Host Flashing to Onboard eMMC (`RKDevTool`)
+
+- **Unified `update-*.img` firmware**: Open **Upgrade Firmware** → click **Firmware** to select the extracted `update-*.img` → verify chip/path → click **Upgrade** → wait for **Download Firmware Success**.
+- **Raw disk image (e.g., Armbian `.img`)**: Open **Download Image** → right-click the table → **Load Config** and load the matching `.cfg` → assign `MiniLoaderAll*.bin` to `Loader` and `Armbian-*.img` to `Image` → **check `Write by Address`** → click **Run**.
+- **Loading Boot in MASKROM mode** (before erasing or flashing single partitions): Clear all checkboxes on **Download Image** → double-click row 1 name and choose `LoaderToDDR` with the matching `MiniLoaderAll*.bin` → check only that row and click **Run** (RAM-only; reloads are needed after power cycling).
+
+#### Option C · Creating a TF Boot Card (Raw `.img` such as Armbian only)
+
+1. Insert a TF card (≥ 16 GB) into a **PC USB card reader** and write the extracted `.img` using **balenaEtcher** (Windows / macOS / Linux) or `dd` on Linux.
+2. **Important (clear conflicting eMMC U-Boot)**: If the onboard eMMC still contains factory Android or an older Linux image, its U-Boot may conflict with Armbian on the TF card and prevent booting. Enter flash mode and erase the eMMC first:
+   - **Windows**: `RKDevTool → Advanced Function → EraseAll`;
+   - **Linux**: `sudo ./upgrade_tool ef /path/to/MiniLoaderAll.bin`.
+3. With power off, insert the TF card into the board slot and connect DC 12V power (first boot resizes the root filesystem and may take 3–5 minutes; do not cut power).
 
 ## x86 Industrial PCs and Mini PCs
 
@@ -242,16 +295,76 @@ The command-line mode does not ask for confirmation before erasing the device, s
 
 The principle is the same: use the vendor-supplied Ubuntu 24.04 arm64 image and the matching flashing tool, and follow the board manual to enter flash mode. Do not deploy ONS2 on boards whose vendor provides no 24.04 image.
 
-## Post-Flash Checks
+## Post-Flash Checks & Finding the Board IP
 
-1. Log in and confirm the distribution and architecture:
+After first boot finishes, connect the board to your network, find its exact IP address, and verify system resources before launching the [ONS2 One-Click Installer](/en/downloads/odin-installer).
+
+### 1. Connect to Network & Find the Exact IP (Headless Friendly)
+
+On a busy LAN where the installer discovers many hosts, use one of the two methods below to identify your newly flashed board with zero guesswork:
+
+- **Option A · Headless over USB via `adb` (Rockchip boards — fastest & exact)**:
+  Keep the USB flashing cable plugged in after reboot (`lsusb` shows `2207:0006`) and use `adb` on your PC (Linux: `sudo apt install adb`) to connect Wi-Fi and read the IP without needing a monitor:
+
+  ```bash
+  # Confirm the newly flashed board is attached over USB
+  adb devices
+
+  # 1) If Ethernet is plugged into your router: read the assigned IPv4 directly
+  adb shell "ip -br a"
+
+  # 2) To connect Wi-Fi from the host PC: scan, connect, then read the IP
+  adb shell "nmcli dev wifi list"
+  adb shell "nmcli dev wifi connect '<SSID>' password '<Password>' ifname wlan0"
+  adb shell "ip -br a"
+
+  # 3) If Ethernet is wired directly to a PC NIC (no DHCP router): set a matching static IP
+  # Add ipv4.never-default yes so Wi-Fi (wlan0) keeps internet routing if used together
+  adb shell "nmcli con add type ethernet ifname end1 con-name direct ipv4.method manual ipv4.addresses <STATIC_IP>/24 ipv4.never-default yes"
+  adb shell "nmcli con up direct"
+  ```
+
+- **Option B · With an HDMI display or serial console**:
+  Open a terminal on the board and run:
+
+  ```bash
+  # Check wired or wireless IPv4 address (look for UP interfaces such as eth0 / end0 / end1 / wlan0)
+  ip -br a
+
+  # Connect to Wi-Fi via CLI if needed
+  nmcli dev wifi list
+  nmcli dev wifi connect "<SSID>" password "<Password>"
+  ip -br a
+  ```
+
+- **Check username, default password & SSH port**:
+  - **Find the username**: Run on the board (or over USB `adb`):
+
+    ```bash
+    # List login accounts on the board
+    adb shell "grep -E ':/home/|:/root:' /etc/passwd"
+    # Verify the account is in the sudo group
+    adb shell "id <user>"
+    ```
+
+  - **Default password / resetting over USB**: Linux does not expose plaintext passwords; check the board manual for factory credentials (on many boards the default password matches the username, or uses what you set during first boot). If unknown on a Rockchip board, reset it directly over USB `adb`:
+
+    ```bash
+    adb shell "passwd <user>"
+    ```
+
+  - **Verify SSH port `22` is listening**: Run `ss -tlnp | grep :22` (or `adb shell "ss -tlnp | grep :22"`), test `ssh <user>@<board-ip>` from your PC, then enter the IP, username, and password in the [ONS2 One-Click Installer](/en/downloads/odin-installer).
+
+### 2. Verify OS Release, Architecture & Resources
+
+Log in (or run via `adb shell`) and verify:
+
+1. Confirm OS release (**Ubuntu 24.04**) and architecture (`aarch64` or `x86_64`):
 
    ```bash
    cat /etc/os-release
    uname -m
    ```
-
-   The distribution should be 24.04 and the architecture `aarch64` or `x86_64`.
 
 2. On Jetson, confirm the Jetson Linux release:
 
@@ -259,13 +372,20 @@ The principle is the same: use the vendor-supplied Ubuntu 24.04 arm64 image and 
    cat /etc/nv_tegra_release
    ```
 
-3. Confirm that networking and remote access work by logging in over SSH from your operating computer, and note the IP address.
-4. Check that free storage and memory meet the ONS2 requirements:
+3. Check available memory (≥ 2 GB) and free root storage (≥ 15 GB):
 
    ```bash
-   df -h
+   df -h /
    free -h
    ```
+
+4. Confirm the kernel supports Docker (`overlay` filesystem and `cgroup`) before running the installer:
+
+   ```bash
+   grep -E 'overlay|cgroup' /proc/filesystems || modprobe -n overlay
+   ```
+
+   If `overlay` is absent, try `sudo modprobe overlay`; if the module does not exist, the vendor kernel omitted `CONFIG_OVERLAY_FS` and you must switch to a Docker-enabled image or flash a rebuilt `boot.img` (see Troubleshooting below).
 
 5. Once these checks pass, continue with the [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
 
@@ -273,7 +393,11 @@ The principle is the same: use the vendor-supplied Ubuntu 24.04 arm64 image and 
 
 | Symptom | What to check |
 | --- | --- |
-| Host does not detect the device | Swap the cable and USB port; confirm the device is in recovery, Loader, or Maskrom mode; confirm the driver is installed on Windows; run `lsusb` on Jetson |
+| Host does not detect the device | Swap the cable and USB port; confirm the device is in recovery, Loader, or Maskrom mode; confirm the driver is installed on Windows; check `lsusb` on Linux (`2207:0006` on Rockchip means normal boot mode — repeat `RECOVERY` + `RESET`) |
+| Cooling fan stops / screen stays black in flash mode | Expected behavior: LOADER / MASKROM mode runs low-level boot code without fan or display output; confirm `2207:350b` (RK3588) or `2207:350e` (RK3576) in `lsusb` and proceed |
+| `RKDevTool.exe` will not run on Linux | `RKDevTool` is Windows-only; on Linux no driver is needed — download and run Rockchip's `upgrade_tool` CLI instead |
+| Board fails to boot from an Armbian TF card | Older factory U-Boot on onboard eMMC conflicts with Armbian; enter flash mode and erase eMMC (`EraseAll` / `upgrade_tool ef`) first |
+| Installer fails: kernel missing `overlay` filesystem | Run `sudo modprobe overlay`; if the module is missing and `zcat /proc/config.gz \| grep OVERLAY_FS` shows `is not set`, the vendor kernel stripped Docker support. **Do NOT run `apt install linux-generic` on Rockchip/ARM vendor-kernel boards** — switch to a Docker-enabled Ubuntu 24.04 image (or Armbian), or rebuild `boot.img` from the board SDK with `CONFIG_OVERLAY_FS=y`, `CONFIG_VETH=y`, `CONFIG_MEMCG=y`, `CONFIG_CGROUP_PIDS=y`, `CONFIG_IP_NF_FILTER=y` and flash only the boot partition (`./upgrade_tool di -b boot.img && ./upgrade_tool rd`) |
 | Flashing interrupted by power loss | Re-enter flash mode and flash again; check power and cable stability |
 | Device does not boot after flashing | Confirm the image matches the board and storage medium; on Rockchip boards check that boot switches are restored to normal; on x86 check the UEFI boot order |
 | System is not Ubuntu 24.04 | JetPack 6.x was used on Jetson, or Raspberry Pi OS was used on Raspberry Pi; pick the correct image and flash again |
@@ -285,6 +409,8 @@ The principle is the same: use the vendor-supplied Ubuntu 24.04 arm64 image and 
 - [Jetson Orin Nano Developer Kit User Guide — BSP Setup](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/setup_bsp.html)
 - [NVIDIA Jetson Linux Developer Guide — Flashing Support](https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/FlashingSupport.html)
 - [NVIDIA JetPack SDK Downloads and Notes](https://developer.nvidia.com/embedded/jetpack/downloads)
+- [Rockchip Open Source — Linux `upgrade_tool` documentation](https://opensource.rock-chips.com/wiki_Upgradetool)
+- [Rockchip Linux flashing tools directory (`upgrade_tool` download)](https://dl.radxa.com/rock/tools/linux/)
 - [ArmSoM — RKDevTool manual](https://docs.armsom.org/zh/getting-start/rkdevtool)
 - [Ubuntu — Create a bootable USB stick](https://ubuntu.com/desktop/docs/en/latest/how-to/create-a-bootable-usb-stick/)
 - [Raspberry Pi Documentation — Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html)

@@ -218,6 +218,7 @@ chmod +x ./odin-installer-*
   :rows="[
     { cat: '安装', symptom: '扫网未发现设备', fix: '确认同局域网且 SSH 22 开放，或直接手填机载电脑 IP。' },
     { cat: '安装', symptom: '提示架构不匹配', fix: '按体检页蓝色指引选择：arm64 (aarch64) 设备用 arm64 镜像包，amd64 (x86_64) 设备用 amd64 镜像包。' },
+    { cat: '安装', symptom: '内核 Docker 支持失败（缺少 overlay 文件系统 / cgroup）', fix: '先执行 sudo modprobe overlay；若提示找不到模块且 zcat /proc/config.gz | grep OVERLAY_FS 为 is not set，说明厂商出厂内核裁剪了 Docker。ARM/瑞芯微板卡切勿执行 apt install linux-generic（仅 x86 适用），须更换带 Docker 支持的 Ubuntu 24.04 镜像，或用板卡 SDK 开启 CONFIG_OVERLAY_FS=y、CONFIG_VETH=y、CONFIG_MEMCG=y、CONFIG_CGROUP_PIDS=y、CONFIG_IP_NF_FILTER=y 重编 boot.img 后单刷引导分区（./upgrade_tool di -b boot.img && ./upgrade_tool rd）。' },
     { cat: '安装', symptom: '安装中途意外断电', fix: '通电后重新运行安装程序即可，流程幂等会自动清理残余容器。' },
     { cat: '硬件', symptom: 'Odin1 提示 USB 2.0 或掉线', fix: '直插主板蓝色 USB 3.0 接口并去掉 Hub，验收应显示 5000 Mbps。' },
     { cat: '调参', symptom: '差速底盘横向抖动', fix: '在 /robot-tuner 将横移设为「差速禁止」，自动锁定 max_vy = 0。' },

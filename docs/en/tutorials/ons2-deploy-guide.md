@@ -218,6 +218,7 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
   :rows="[
     { cat: 'Install', symptom: 'LAN scan finds no host', fix: 'Verify same subnet and SSH port 22, or type the robot IP manually.' },
     { cat: 'Install', symptom: 'Architecture mismatch', fix: 'Follow the blue banner: pick arm64 for arm64 (aarch64) hosts, amd64 for amd64 (x86_64) hosts.' },
+    { cat: 'Install', symptom: 'Kernel Docker support failed (missing overlay / cgroup)', fix: 'Try sudo modprobe overlay first. If the module is missing and zcat /proc/config.gz | grep OVERLAY_FS shows is not set, the vendor kernel omitted Docker support. Do NOT run apt install linux-generic on ARM/Rockchip boards (x86 only) — flash a Docker-enabled Ubuntu 24.04 image, or rebuild boot.img from the board SDK with CONFIG_OVERLAY_FS=y, CONFIG_VETH=y, CONFIG_MEMCG=y, CONFIG_CGROUP_PIDS=y, CONFIG_IP_NF_FILTER=y and flash only boot (./upgrade_tool di -b boot.img && ./upgrade_tool rd).' },
     { cat: 'Install', symptom: 'Power lost mid-install', fix: 'Reboot and re-run the wizard; steps are idempotent.' },
     { cat: 'Hardware', symptom: 'Odin1 reports USB 2.0', fix: 'Use a native blue USB 3.0 port without hubs (target: 5000 Mbps).' },
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },

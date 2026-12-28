@@ -439,43 +439,73 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Right rail: "On this page", no marker line, wrapped titles
+ * Right rail: "On this page", compact hierarchy (H2 > H3)
  * ------------------------------------------------------------------ */
 
 .VPDocAsideOutline .content {
-  padding-left: 0;
-  font-size: 15px;
+  padding-left: 12px;
+  padding-bottom: 84px;
+  font-size: 13px;
   font-weight: 400;
-  border-left: none;
+  border-left: 1px solid var(--vp-c-divider);
 }
 
 .VPDocAsideOutline .outline-marker {
-  display: none;
+  left: -1px;
+  width: 2px;
+  background-color: var(--vp-c-brand-1);
 }
 
 .VPDocAsideOutline .outline-title {
-  margin-bottom: 8px;
-  font-size: 20px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.4;
+  letter-spacing: 0.02em;
   color: var(--vp-c-text-1);
+}
+
+.VPDocOutlineItem.root > li + li {
+  margin-top: 4px;
 }
 
 .VPDocOutlineItem .outline-link {
-  font-size: 15px;
-  line-height: 30px;
-  color: var(--vp-c-text-2);
+  display: block;
+  padding: 3.5px 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--vp-c-text-1);
   white-space: normal;
+  transition: color 0.15s ease;
+}
+
+.VPDocOutlineItem .outline-link:hover {
+  color: var(--vp-c-brand-1);
 }
 
 .VPDocOutlineItem .outline-link.active {
-  font-weight: 500;
-  color: var(--vp-c-text-1);
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
 }
 
 .VPDocOutlineItem.nested {
   padding-right: 0;
-  padding-left: 16px;
+  padding-left: 12px;
+  margin-bottom: 4px;
+}
+
+.VPDocOutlineItem.nested .outline-link {
+  padding: 2.5px 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--vp-c-text-2);
+}
+
+.VPDocOutlineItem.nested .outline-link.active {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
 }
 
 /* ------------------------------------------------------------------ *
