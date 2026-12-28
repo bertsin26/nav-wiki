@@ -104,7 +104,17 @@ Pick your sensor section below and switch tabs for your onboard computer (both O
 
 ## Step 2: One-Click Graphical Setup
 
-Download the wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer) and follow the browser flow:
+Download the single-file wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer) (or directly via the [Manifold Tech Download Center](https://version.manifoldtech.cn/download/od?lang=en)), launch it as shown below, and follow the browser flow:
+
+### Launching the Installer
+
+- **Windows**: Double-click the downloaded `.exe` and your browser will open the wizard automatically (if SmartScreen appears, click **More info → Run anyway**).
+- **macOS / Linux**: Open a terminal in the download folder, make the binary executable, and run it:
+
+```bash
+chmod +x ./odin-installer-*
+./odin-installer-*
+```
 
 <WikiVideo
   src="/videos/ons2/ons2-installer-walkthrough-en.mp4"

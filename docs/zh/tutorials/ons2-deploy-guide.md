@@ -104,7 +104,17 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 ## 第 2 步：一键图形安装
 
-前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 下载对应系统的单文件工具，双击后浏览器自动引导：
+前往 [ONS2 一键安装程序](/zh/downloads/odin-installer)（或直接访问 [流形科技下载中心](https://version.manifoldtech.cn/download/od?lang=zh)）下载对应操作系统的单文件工具，按下方方法运行后浏览器会自动打开安装向导：
+
+### 打开与运行安装程序
+
+- **Windows**：下载 `.exe` 后直接双击，浏览器会自动打开安装向导（如遇 Windows SmartScreen 提示，点击 **更多信息 → 仍要运行**）。
+- **macOS / Linux**：在下载目录打开终端，赋予可执行权限后运行（启动后会自动弹出浏览器向导）：
+
+```bash
+chmod +x ./odin-installer-*
+./odin-installer-*
+```
 
 <WikiVideo
   src="/videos/ons2/ons2-installer-walkthrough.mp4"
