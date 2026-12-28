@@ -7,6 +7,7 @@ import EntryMeta from './components/EntryMeta.vue'
 import Figure from './components/Figure.vue'
 import SourceFiles from './components/SourceFiles.vue'
 import InstallerDownloads from './components/InstallerDownloads.vue'
+import DeployFlow from './components/DeployFlow.vue'
 import WikiVideo from './components/WikiVideo.vue'
 import WikiHome from './components/WikiHome.vue'
 import StepCarousel from './components/StepCarousel.vue'
@@ -23,6 +24,7 @@ export default {
     app.component('Figure', Figure)
     app.component('SourceFiles', SourceFiles)
     app.component('InstallerDownloads', InstallerDownloads)
+    app.component('DeployFlow', DeployFlow)
     app.component('WikiVideo', WikiVideo)
     app.component('WikiHome', WikiHome)
     app.component('StepCarousel', StepCarousel)

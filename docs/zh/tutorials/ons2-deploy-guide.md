@@ -11,7 +11,7 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 ## 全流程总览
 
-<Figure src="/images/ons2/deploy-workflow-zh.svg" alt="ONS2 四步交付与运维闭环流程图" caption="ONS2 四步交付闭环：装机、调参、3D 导航、:18099 在线 OTA 与回滚。" :priority="true" />
+<DeployFlow />
 
 ## 第 1 步：装前核对
 

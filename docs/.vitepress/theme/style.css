@@ -1530,3 +1530,215 @@
 .fb-btn--primary:hover {
   background-color: var(--vp-c-brand-2);
 }
+
+/* ------------------------------------------------------------------ *
+ * Deploy flow overview
+ * ------------------------------------------------------------------ */
+
+.deploy-flow {
+  margin: 20px 0 24px;
+  overflow: hidden;
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--nw-border-strong);
+  border-radius: 12px;
+}
+
+.deploy-flow__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.deploy-flow__heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.deploy-flow__meta {
+  font-size: 12.5px;
+  color: var(--vp-c-text-3);
+}
+
+.vp-doc ol.deploy-flow__list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.vp-doc .deploy-flow__item {
+  margin: 0 !important;
+}
+
+.vp-doc .deploy-flow__item + .deploy-flow__item {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc a.deploy-flow__row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  text-decoration: none !important;
+  color: inherit;
+  transition: background-color 0.2s;
+}
+
+.vp-doc a.deploy-flow__row:hover {
+  background-color: var(--vp-c-bg-alt);
+}
+
+.deploy-flow__rail {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: -14px 0;
+  padding-top: 16px;
+}
+
+.deploy-flow__item:not(:first-child) .deploy-flow__rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 16px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background-color: var(--vp-c-divider);
+}
+
+.deploy-flow__item:not(:last-child) .deploy-flow__rail::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background-color: var(--vp-c-divider);
+}
+
+.deploy-flow__num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--w-index-color);
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--nw-border-strong);
+  border-radius: 50%;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.deploy-flow__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.deploy-flow__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--vp-c-text-1);
+  transition: color 0.2s;
+}
+
+.deploy-flow__desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+.deploy-flow__aside {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.vp-doc .deploy-flow__surface {
+  padding: 2px 7px;
+  font-size: 11.5px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+}
+
+.deploy-flow__arrow {
+  font-size: 14px;
+  color: var(--vp-c-text-3);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.vp-doc a.deploy-flow__row:hover .deploy-flow__num {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-1);
+}
+
+.vp-doc a.deploy-flow__row:hover .deploy-flow__title {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc a.deploy-flow__row:hover .deploy-flow__arrow {
+  color: var(--vp-c-brand-1);
+  transform: translateY(2px);
+}
+
+.deploy-flow__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-bg-soft);
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc .deploy-flow__footer code {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  color: var(--vp-c-text-2);
+  background-color: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .vp-doc a.deploy-flow__row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .deploy-flow__aside {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .deploy-flow__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

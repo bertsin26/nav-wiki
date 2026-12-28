@@ -11,7 +11,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 ## Overview
 
-<Figure src="/images/ons2/deploy-workflow-en.svg" alt="ONS2 4-step deployment workflow" caption="End-to-end delivery loop: install, tune, 3D navigation, and :18099 signed OTA." :priority="true" />
+<DeployFlow />
 
 ## Step 1: Prerequisites
 
