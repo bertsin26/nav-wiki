@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.000 --> 00:04.500
+Patrol tab: office 3D point cloud, inflated obstacle map, and 3-waypoint route loaded.
+
+00:04.500 --> 00:09.500
+Open Layers panel to adjust 3D point-cloud and obstacle overlay visibility.
+
+00:09.500 --> 00:14.000
+Review the patrol route in the Patrol tab and click Start Inspection.
+
+00:14.000 --> 00:20.000
+Autonomous navigation starts: the robot drives along the blue planned path through the corridor.
+
+00:20.000 --> 00:24.500
+Switch to the Teleop tab and open the onboard camera feed.
+
+00:24.500 --> 00:34.000
+Live front camera active; click Manual Takeover to drive with the virtual joystick.
+
+00:34.000 --> 00:43.000
+Manual takeover active: steering the robot directly while monitoring the live camera and 3D map.
+
+00:43.000 --> 00:48.500
+Release manual takeover and check the Commands tab for natural-language control.
+
+00:48.500 --> 00:54.000
+Open the More tab to access Tools, Recording, Runtime Logs, Diagnostics, and Robot Tuner.
+
+00:54.000 --> 00:59.000
+Tools Manager: view available robot skills and actions registered to the agent.
+
+00:59.000 --> 01:04.000
+Recording (rosbag): select ROS 2 topics and start or stop data recording.
+
+01:04.000 --> 01:08.500
+Runtime Logs: inspect live navigation stack output directly in the browser.
+
+01:08.500 --> 01:14.500
+Embedded Robot Tuner: adjust chassis geometry, Odin1 mount pose, and speed tier.
+
+01:14.500 --> 01:22.000
+Close Tuner and return to the More tab while the robot continues patrolling.
+
+01:22.000 --> 01:29.100
+Switch back to the Patrol tab to monitor ongoing autonomous navigation on the 3D map.

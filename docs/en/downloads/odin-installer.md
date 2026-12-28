@@ -14,12 +14,11 @@ description: Single-file graphical installer for Windows, macOS, and Linux with 
 ## Walkthrough Video & Interface Preview
 
 <WikiVideo
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
+  src="/videos/ons2/ons2-installer-walkthrough-en.mp4"
+  poster="/videos/ons2/ons2-installer-walkthrough-en-poster.webp"
   title="ONS2 One-Click Installer walkthrough"
   caption="Discover the onboard computer, run preflight checks, install in one click, and verify hardware acceptance."
-  duration="1:15"
+  duration="1:13"
 />
 
 <StepCarousel

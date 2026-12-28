@@ -26,7 +26,6 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 <WikiVideo
   src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
   poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
   title="第 2 步演示：一键图形安装"
   caption="扫描局域网设备、配置 SSH 与底座参数、自动完成 6 步安装并校验硬件验收。"
@@ -62,7 +61,6 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 <WikiVideo
   src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
-  webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
   poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
   title="第 3 步演示：可视化调参"
   caption="切换底盘与横移约束，拖动车身尺寸与 Odin1 位姿滑块，实时生成配置并保存重启导航。"
@@ -101,7 +99,6 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 <WikiVideo
   src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
-  webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
   poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
   title="第 5 步演示：在线 OTA 升级"
   caption="在运维台执行运行时诊断、检查并验签更新包、查看升级任务日志并切换至 0.3.1。"

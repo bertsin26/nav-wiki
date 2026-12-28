@@ -11,7 +11,6 @@ description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频�
 
 <WikiVideo
   src="/videos/ons2/ons2-web-console-walkthrough.mp4"
-  webm="/videos/ons2/ons2-web-console-walkthrough.webm"
   poster="/videos/ons2/ons2-web-console-walkthrough-poster.webp"
   title="ONS2 Web 控制台操作演示"
   caption="3D 点云查看、启动巡检、自然语言指令、遥控接管、浅色主题切换与内嵌机器人调参。"
@@ -22,7 +21,6 @@ description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频�
 
 <WikiVideo
   src="/videos/ons2/ons2-web-console-usage-example.mp4"
-  webm="/videos/ons2/ons2-web-console-usage-example.webm"
   poster="/videos/ons2/ons2-web-console-usage-example-poster.webp"
   title="ONS2 Web 控制台使用示例"
   caption="巡检页加载 office 地图与路线点、机器人沿规划路径行驶、遥控页相机画面与虚拟摇杆接管、更多页话题与录包。"

@@ -25,12 +25,11 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 Download the wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer) and follow the browser flow:
 
 <WikiVideo
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  webm="/videos/ons2/ons2-installer-walkthrough.webm"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
+  src="/videos/ons2/ons2-installer-walkthrough-en.mp4"
+  poster="/videos/ons2/ons2-installer-walkthrough-en-poster.webp"
   title="Step 2 walkthrough: one-click graphical install"
   caption="Discover the device on LAN, run preflight checks, complete the 6-stage install, and verify hardware acceptance."
-  duration="1:15"
+  duration="1:13"
 />
 
 <StepCarousel
@@ -61,12 +60,11 @@ Step 3 displays a persistent power-off warning while container layers are writte
 Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every robot is configured directly with **Odin1 mount pose as the single source of truth**.
 
 <WikiVideo
-  src="/videos/ons2/ons2-robot-tuner-walkthrough.mp4"
-  webm="/videos/ons2/ons2-robot-tuner-walkthrough.webm"
-  poster="/videos/ons2/ons2-robot-tuner-walkthrough-poster.webp"
+  src="/videos/ons2/ons2-robot-tuner-walkthrough-en.mp4"
+  poster="/videos/ons2/ons2-robot-tuner-walkthrough-en-poster.webp"
   title="Step 3 walkthrough: visual robot tuning"
   caption="Switch chassis and motion constraints, adjust body dimensions and Odin1 mount pose, then save and restart navigation."
-  duration="1:28"
+  duration="1:35"
 />
 
 <HotspotImage
@@ -100,9 +98,8 @@ Return to `http://<robot-ip>:18090` and pick a mode:
 Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads, and one-click rollback while keeping `/opt/odin/data` intact:
 
 <WikiVideo
-  src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
-  webm="/videos/ons2/ons2-ota-update-walkthrough.webm"
-  poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
+  src="/videos/ons2/ons2-ota-update-walkthrough-en.mp4"
+  poster="/videos/ons2/ons2-ota-update-walkthrough-en-poster.webp"
   title="Step 5 walkthrough: signed OTA upgrade"
   caption="Run runtime diagnostics, check and verify the signed release, follow the job log, and switch to 0.3.1."
   duration="0:53"
