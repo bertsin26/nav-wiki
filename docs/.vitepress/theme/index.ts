@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
 import AskAi from './components/AskAi.vue'
+import FeedbackButton from './components/FeedbackButton.vue'
 import EntryMeta from './components/EntryMeta.vue'
 import Figure from './components/Figure.vue'
 import SourceFiles from './components/SourceFiles.vue'
@@ -28,5 +29,6 @@ export default {
     app.component('HotspotImage', HotspotImage)
     app.component('SmartTable', SmartTable)
     app.component('AskAi', AskAi)
+    app.component('FeedbackButton', FeedbackButton)
   }
 } satisfies Theme

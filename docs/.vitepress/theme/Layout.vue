@@ -76,6 +76,7 @@ watch([lang, () => route.path], async () => {
 
     <template #layout-bottom>
       <AskAi />
+      <FeedbackButton />
       <ToasterHost />
     </template>
   </DefaultTheme.Layout>
