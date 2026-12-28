@@ -96,6 +96,12 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
   ]"
 />
 
+::: tip Odin1 Lite 网口网络配置要点
+- **经路由器/交换机接入（有 DHCP）**：将机载电脑与 Odin1 Lite 接入同一局域网后，驱动中 `device_ip` 留空即可自动广播发现设备。
+- **网线直连机载电脑网口（无路由器）**：在机载电脑上为该直连网口配置与传感器同一子网的静态 IP（或在该网口启动本地 DHCP 服务如 `udhcpd` 为传感器分配 IP），执行 `ping <传感器IP>` 确认连通后再启动驱动。
+- **多机防串台**：同一局域网有多台 ROS 2 机器人时，建议把 Odin1 Lite 放在独立直连网口并为每台车设置不同的 `ROS_DOMAIN_ID`。
+:::
+
 ## 第 2 步：一键图形安装
 
 前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 下载对应系统的单文件工具，双击后浏览器自动引导：
@@ -156,18 +162,24 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
   ]"
 />
 
-## 第 4 步：上传地图与启动 3D 导航
+## 第 4 步：启动 3D 导航与上传地图
 
-回到 `http://<机载电脑IP>:18090` 巡检页，按需二选一：
+回到 `http://<机载电脑IP>:18090` 巡检页——**刚安装下载完成时，系统默认处于「3D 无图模式」**，无需先建图即可直接验证导航与避障；等后续采集并导出地图（`.pcd` + `.bin`）后，再回到此页面上传并切换为「有图 3D 巡检」模式：
 
 | 模式 | 适用场景 | 操作 |
 | --- | --- | --- |
-| **有图 3D 巡检（推荐）** | 固定场地定点巡检 | 上传 `.pcd` + `.bin` → 选场地 → 点 **启动导航** |
-| **3D 无图直走** | 临时测试 / 未建图环境 | 下拉选 **3D 无图模式** → 点 **启动导航** |
+| **3D 无图模式（初次安装默认）** | 刚装机首次验车 / 临时无图环境 | 保持默认 **3D 无图模式** → 直接点 **启动导航** |
+| **有图 3D 巡检（有地图后切换）** | 固定场地定点 / 循环巡检 | 上传 `.pcd` + `.bin` → 切换至对应场地 → 点 **启动导航** |
 
-<Figure src="/images/ons2/console-inspection-zh.webp" alt="ONS2 Web 控制台 3D 巡检界面" caption="完整操作见 Web 端控制台教程。" />
+### 第一张 3D 地图（`.pcd` + `.bin`）怎么来？
 
-> 下一步：[ONS2 Web 端控制台使用教程](/zh/tutorials/ons2-web-console)
+- **两类采集设备**：支持使用 **Q9000 扫描仪**（大场地推荐）或 **Odin1 / Odin1 Lite** 采集建图数据（单独用 Odin 设备的网页端便捷建图模式正在开发中）。
+- **两款后处理软件**：两类设备采集的工程均可交给 **[MindCloudX AI（XAI）云平台](https://mindcloudx.ai/)**（**更推荐**，免本地独显、每天登录送 300 积分，直接下载 `.pcd` + `.bin`）或 **MindCloud Studio**（本地离线备选）处理导出。
+- **完整步骤与起跑要点**：点击有图导航时尽量停在原轨迹 **1 米内、朝向偏差 ±10° 以内** 且特征丰富的区域；完整采集与导出教程见专栏 👉 **[地图采集和导出教程](/zh/tutorials/ons2-map-guide)**（含 [GitHub 完整图文版](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.zh-CN.md)）。
+
+<Figure src="/images/ons2/console-inspection-zh.webp" alt="ONS2 控制台 3D 巡检界面" caption="完整操作见 ONS2 控制台使用教程。" />
+
+> 下一步：[ONS2 控制台使用教程](/zh/tutorials/ons2-web-console)
 
 ## 第 5 步：后续更新与一键回滚
 
@@ -201,6 +213,9 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
     { cat: '调参', symptom: '差速底盘横向抖动', fix: '在 /robot-tuner 将横移设为「差速禁止」，自动锁定 max_vy = 0。' },
     { cat: '调参', symptom: '平地出现虚假障碍', fix: '侧视图核对低头倾角符号（低头为正）与自清除离地间隙。' },
     { cat: 'OTA', symptom: '升级或回滚被拒', fix: '先在 :18090 停止巡检任务，待导航空闲后重试。' },
+    { cat: '硬件', symptom: 'Odin1 Lite 插网线后搜不到设备', fix: '确认 DC 12V / 2A 已通电、网口灯亮，机载直连网口已设同网段静态 IP（或开启本地 DHCP），先 ping 通传感器 IP。' },
+    { cat: '导航', symptom: '有图模式一直重定位失败', fix: '将车移回原建图轨迹 1 米、朝向 ±10° 内且特征丰富的区域并缓慢微调朝向；核对 .pcd 与 .bin 来自同一场地。' },
+    { cat: '底盘', symptom: '有规划路径但自定义底盘不动', fix: '在 /robot-tuner 确认底盘已选 /cmd_vel，检查底盘节点已订阅 geometry_msgs/Twist（前 X 左 Y 上 Z）且已解除急停。' },
     { cat: '控制台', symptom: ':18090 无法打开', fix: '打开 :18099 运行「运行时诊断」，或在机载电脑执行 docker ps。' }
   ]"
 />

@@ -73,37 +73,37 @@ export const reports: WikiEntry[] = [
 ]
 
 /**
- * Dedicated ONS2 column grouping all ONS2 deployment guides, console guides,
- * installer downloads, and technical architecture docs while keeping existing
- * page URLs stable.
+ * Dedicated ONS2 column ordered chronologically from first-time product
+ * understanding to board flashing, installer download, deployment/mapping,
+ * and daily Web Console operation while keeping existing page URLs stable.
  */
 export const ons2Column: WikiColumnItem[] = [
   {
-    path: 'tutorials/ons2-deploy-guide',
+    path: 'tutorials/ons2-overview',
     title: {
-      zh: 'ONS2 从 0 部署使用教程',
-      en: 'ONS2 Deployment & Setup Guide'
+      zh: '快速了解 ONS2',
+      en: 'ONS2 Quick Overview'
     },
     summary: {
-      zh: '图文详解一键装机、可视化调参、上传地图启动 3D 导航与后续签名 OTA 升级回滚。',
-      en: 'Illustrated end-to-end guide covering one-click Docker setup, visual tuning, map upload, and signed OTA updates.'
+      zh: '3 分钟了解 ONS2 能做什么、支持哪些传感器/机载电脑/底盘、开箱物料清单与新手完整路线图。',
+      en: '3-minute overview of what ONS2 does, supported sensors/boards/chassis, hardware checklist, and end-to-end onboarding roadmap.'
     }
   },
   {
-    path: 'tutorials/ons2-web-console',
+    path: 'tutorials/board-system-flashing',
     title: {
-      zh: 'ONS2 Web 端控制台使用教程',
-      en: 'ONS2 Web Console Guide'
+      zh: '开发板系统烧录教程',
+      en: 'Board OS Flashing Guide'
     },
     summary: {
-      zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
-      en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
+      zh: '覆盖 Jetson Orin、瑞芯微 RK3588 / RK3576、x86 工控机与树莓派的镜像选择、烧录接线、写入与首次启动检查。',
+      en: 'Image selection, flashing wiring, writing, and first-boot checks for Jetson Orin, Rockchip RK3588/RK3576, x86 mini PCs, and Raspberry Pi.'
     }
   },
   {
     path: 'downloads/odin-installer',
     title: {
-      zh: 'ONS2一键安装程序',
+      zh: 'ONS2 一键安装程序',
       en: 'ONS2 One-Click Installer'
     },
     summary: {
@@ -112,34 +112,36 @@ export const ons2Column: WikiColumnItem[] = [
     }
   },
   {
-    path: 'entries/odin-nav-stack2',
+    path: 'tutorials/ons2-deploy-guide',
     title: {
-      zh: 'Odin-Nav-Stack2（ONS2）',
-      en: 'Odin-Nav-Stack2 (ONS2)'
+      zh: 'ONS2 从 0 部署使用教程',
+      en: 'ONS2 Deployment & Setup Guide'
     },
     summary: {
-      zh: '基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。',
-      en: 'Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning.'
+      zh: '图文详解硬件接线、一键装机、可视化调参、建图与启动 3D 导航，以及后续签名 OTA 升级回滚。',
+      en: 'Illustrated end-to-end guide covering hardware wiring, one-click setup, visual tuning, 3D mapping & launch, and signed OTA updates.'
     }
-  }
-]
-
-const ons2EntrySlugs = new Set(['odin-nav-stack2'])
-
-/**
- * Hardware and OS column for board-level preparation that precedes ONS2
- * deployment, such as flashing the onboard computer.
- */
-export const hardwareColumn: WikiColumnItem[] = [
+  },
   {
-    path: 'tutorials/board-system-flashing',
+    path: 'tutorials/ons2-map-guide',
     title: {
-      zh: '开发板系统烧录教程',
-      en: 'Board OS Flashing Guide'
+      zh: '地图采集和导出教程',
+      en: 'Map Capture & Export Guide'
     },
     summary: {
-      zh: '覆盖 Jetson Orin、瑞芯微 RK3588、x86 工控机与树莓派的镜像选择、进入烧录模式、写入与首次启动检查。',
-      en: 'Image selection, flash mode entry, writing, and first-boot checks for Jetson Orin, Rockchip RK3588, x86 industrial PCs, and Raspberry Pi.'
+      zh: '用 Q9000 或 Odin1 采集建图数据，通过 MindCloudX AI（XAI）云平台（推荐）或 MindCloud Studio 导出 .pcd 与 .bin 接入 ONS2。',
+      en: 'Capture mapping data with Q9000 or Odin1 and export .pcd + .bin maps via MindCloudX AI (recommended) or MindCloud Studio.'
+    }
+  },
+  {
+    path: 'tutorials/ons2-web-console',
+    title: {
+      zh: 'ONS2 控制台使用教程',
+      en: 'ONS2 Console Guide'
+    },
+    summary: {
+      zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
+      en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
     }
   }
 ]
@@ -147,10 +149,10 @@ export const hardwareColumn: WikiColumnItem[] = [
 export const entries: WikiEntry[] = [
   {
     slug: 'odin-nav-stack2',
-    title: { zh: 'Odin-Nav-Stack2（ONS2）', en: 'Odin-Nav-Stack2 (ONS2)' },
+    title: { zh: 'Odin-Nav-Stack2（v0.2）', en: 'Odin-Nav-Stack2 (v0.2)' },
     summary: {
-      zh: '基于 Odin1 的自主巡检导航栈：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。',
-      en: 'Autonomous patrol navigation stack on Odin1: global A*, blind-spot obstacle memory and NeuPAN local planning.'
+      zh: '基于 Odin1 的自主巡检导航栈（v0.2 架构条目）：全局 A*、盲区障碍记忆与 NeuPAN 局部规划。',
+      en: 'Autonomous patrol navigation stack on Odin1 (v0.2 architecture entry): global A*, blind-spot obstacle memory and NeuPAN local planning.'
     }
   },
   {
@@ -172,9 +174,9 @@ export const entries: WikiEntry[] = [
 ]
 
 /**
- * The dedicated ONS2 column comes right after Overview so operators find all
- * ONS2 guides, downloads, and technical docs in one place, followed by other
- * algorithm entries and evaluation reports.
+ * The dedicated ONS2 column comes right after Overview in chronological order
+ * so operators go from product overview -> OS flashing -> installer -> deploy
+ * -> Web Console, followed by algorithm entries and evaluation reports.
  */
 export function sidebar(locale: Locale) {
   return [
@@ -190,20 +192,11 @@ export function sidebar(locale: Locale) {
       }))
     },
     {
-      text: locale === 'zh' ? '硬件与系统' : 'Hardware & OS',
-      items: hardwareColumn.map((item) => ({
-        text: item.title[locale],
-        link: `/${locale}/${item.path}`
-      }))
-    },
-    {
       text: locale === 'zh' ? '算法条目' : 'Algorithm entries',
-      items: entries
-        .filter((entry) => !ons2EntrySlugs.has(entry.slug))
-        .map((entry) => ({
-          text: entry.title[locale],
-          link: `/${locale}/entries/${entry.slug}`
-        }))
+      items: entries.map((entry) => ({
+        text: entry.title[locale],
+        link: `/${locale}/entries/${entry.slug}`
+      }))
     },
     {
       text: locale === 'zh' ? '评测报告' : 'Evaluation reports',

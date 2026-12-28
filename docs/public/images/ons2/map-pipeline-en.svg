@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 250" width="1160" height="250">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1.8 L10.8 6 L1 10.2 L3 6 Z" fill="#3a3f45"/>
+    </marker>
+    <style>
+      .h  { font: 700 14.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #111827; }
+      .b  { font: 600 13px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
+      .s  { font: 400 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
+      .hi { font: 600 11px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1d4ed8; }
+      .n  { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #ffffff; }
+      .card { fill: #ffffff; stroke: #9ca3ac; stroke-width: 1.3; }
+      .rec  { fill: #f8fafc; stroke: #1d4ed8; stroke-width: 1.8; }
+      .ln   { fill: none; stroke: #3a3f45; stroke-width: 1.7; }
+      .lna  { fill: none; stroke: #3a3f45; stroke-width: 1.7; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect width="1160" height="250" fill="#ffffff"/>
+
+  <!-- Column headers -->
+  <text x="150" y="28" text-anchor="middle" class="s">1. Capture Device (Choose One)</text>
+  <text x="530" y="28" text-anchor="middle" class="s">2. Processing Software (Works with Both)</text>
+  <text x="845" y="28" text-anchor="middle" class="s">3. Exported Maps</text>
+  <text x="1048" y="28" text-anchor="middle" class="s">4. Load in ONS2</text>
+
+  <!-- Col 1: Two Capture Devices -->
+  <rect x="28" y="46" width="244" height="82" class="card"/>
+  <text x="44" y="72" class="h">Q9000 Scanner</text>
+  <text x="44" y="94" class="s">Large sites · outputs .lx project</text>
+  <text x="44" y="114" class="hi">Copy full folder to local disk first</text>
+
+  <rect x="28" y="144" width="244" height="82" class="card"/>
+  <text x="44" y="170" class="h">Odin1 / Odin1 Lite</text>
+  <text x="44" y="192" class="s">Direct sensor mapping capture</text>
+  <text x="44" y="212" class="s">(Web capture mode coming soon)</text>
+
+  <!-- Connector Col 1 -> Col 2 -->
+  <path d="M272 87 L304 87 L304 136 L322 136" class="ln"/>
+  <path d="M272 185 L304 185 L304 136" class="ln"/>
+  <path d="M322 136 L322 87 L352 87" class="lna"/>
+  <path d="M322 136 L322 185 L352 185" class="lna"/>
+
+  <!-- Col 2: Two Processing Tools -->
+  <rect x="358" y="46" width="344" height="82" class="rec"/>
+  <text x="374" y="72" class="h">MindCloudX AI (XAI) Cloud</text>
+  <rect x="594" y="54" width="96" height="22" fill="#dbeafe"/>
+  <text x="642" y="69" text-anchor="middle" class="hi">Recommended</text>
+  <text x="374" y="95" class="s">mindcloudx.ai · No local GPU · 300 free credits/day</text>
+  <text x="374" y="114" class="s">Upload → Point Cloud training → Download .pcd + .bin</text>
+
+  <rect x="358" y="144" width="344" height="82" class="card"/>
+  <text x="374" y="170" class="h">MindCloud Studio (Desktop)</text>
+  <text x="374" y="193" class="s">For air-gapped / local sites (discrete GPU advised)</text>
+  <text x="374" y="212" class="s">Process locally → export .pcd and .bin</text>
+
+  <!-- Connector Col 2 -> Col 3 -->
+  <path d="M702 87 L734 87 L734 136 L764 136" class="lna"/>
+  <path d="M702 185 L734 185 L734 136" class="ln"/>
+
+  <!-- Col 3: Output Files -->
+  <rect x="770" y="64" width="150" height="144" class="card"/>
+  <rect x="786" y="84" width="118" height="44" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+  <text x="845" y="103" text-anchor="middle" class="b">&lt;site&gt;.pcd</text>
+  <text x="845" y="120" text-anchor="middle" class="s">3D Point Cloud</text>
+  <rect x="786" y="142" width="118" height="44" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+  <text x="845" y="161" text-anchor="middle" class="b">&lt;site&gt;.bin</text>
+  <text x="845" y="178" text-anchor="middle" class="s">Odin Reloc Map</text>
+
+  <line x1="920" y1="136" x2="958" y2="136" class="lna"/>
+
+  <!-- Col 4: Console Upload -->
+  <rect x="964" y="64" width="168" height="144" class="card"/>
+  <text x="1048" y="96" text-anchor="middle" class="h">ONS2 Console</text>
+  <text x="1048" y="116" text-anchor="middle" class="s">:18090</text>
+  <line x1="984" y1="130" x2="1112" y2="130" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="1048" y="154" text-anchor="middle" class="s">Upload .pcd + .bin</text>
+  <text x="1048" y="174" text-anchor="middle" class="s">Switch to Mapped 3D</text>
+  <text x="1048" y="194" text-anchor="middle" class="hi">(Default: Mapless 3D)</text>
+</svg>

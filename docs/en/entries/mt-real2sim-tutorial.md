@@ -172,6 +172,6 @@ On Isaac Sim 6.2, both the ONS2 mobile-navigation track and the Fast-RUA tableto
 
 ## Related entries
 
-- [Odin-Nav-Stack2 (ONS2)](./odin-nav-stack2.md)
+- [Odin-Nav-Stack2 (v0.2)](./odin-nav-stack2.md)
 - Upstream project page: [MT-Real2Sim v0.2.1 Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/)
 - Upstream public docs: [Documentation hub](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/README.md), [Web Console guide](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/webui-guide.md), [Q9000 scanning & conversion](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.md), [Simulator ↔ ONS2 interface contract](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/ons2/simulation-interface.md), [Fast-RUA architecture & deployment](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/rua/architecture.md)

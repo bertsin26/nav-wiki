@@ -1,9 +1,9 @@
 ---
-title: ONS2 Web Console Guide
+title: ONS2 Console Guide
 description: Visual guide to the :18090 browser console with a walkthrough video, covering 3D point-cloud viewing, patrol, voice commands, teleop takeover, theme switching, and embedded tuning.
 ---
 
-# ONS2 Web Console Guide
+# ONS2 Console Guide
 
 > Open `http://<robot-ip>:18090` from any LAN browser — supports zh/en switching and global Light/Dark themes.
 
@@ -94,5 +94,6 @@ description: Visual guide to the :18090 browser console with a walkthrough video
 ## Related Docs
 
 - First-time install & OTA: [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide)
+- Creating `.pcd` & `.bin` maps: [Map Capture & Export Guide](/en/tutorials/ons2-map-guide)
 - 5-OS graphical wizard: [ONS2 One-Click Installer](/en/downloads/odin-installer)
-- Stack architecture: [Odin-Nav-Stack2 (ONS2)](/en/entries/odin-nav-stack2)
+- Stack architecture: [Odin-Nav-Stack2 (v0.2)](/en/entries/odin-nav-stack2)

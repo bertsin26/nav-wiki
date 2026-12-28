@@ -172,6 +172,6 @@ SIM_CONFIG62=/workspace/r2s2r/configs/go2_inspection_rm_62.yaml \
 
 ## 相关条目
 
-- [Odin-Nav-Stack2（ONS2）](./odin-nav-stack2.md)
+- [Odin-Nav-Stack2（v0.2）](./odin-nav-stack2.md)
 - 上游项目主页：[MT-Real2Sim v0.2.1 Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/?lang=zh)
 - 上游公开文档：[文档导航中心](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/README.zh-CN.md)、[Web 控制台指南](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/webui-guide.zh-CN.md)、[Q9000 扫图与场景转换](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.zh-CN.md)、[仿真器 ↔ ONS2 接口契约](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/ons2/simulation-interface.zh-CN.md)、[Fast-RUA 架构与部署](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/rua/architecture.zh-CN.md)

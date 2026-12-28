@@ -96,6 +96,12 @@ Pick your sensor section below and switch tabs for your onboard computer (both O
   ]"
 />
 
+::: tip Odin1 Lite Ethernet Network Setup
+- **Via router / switch (DHCP available)**: Connect both the onboard computer and Odin1 Lite to the same LAN and leave `device_ip` blank so the driver auto-discovers the sensor via broadcast.
+- **Direct Ethernet to the onboard computer (no router)**: Assign a static IP on the same subnet to that NIC (or run a local DHCP server such as `udhcpd` on that interface to lease an IP to the sensor), then verify reachability with `ping <sensor-ip>` before launching the driver.
+- **Multi-robot isolation**: When multiple ROS 2 robots share a LAN, keep Odin1 Lite on a dedicated Ethernet interface and set a unique `ROS_DOMAIN_ID` per robot.
+:::
+
 ## Step 2: One-Click Graphical Setup
 
 Download the wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer) and follow the browser flow:
@@ -156,18 +162,24 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
   ]"
 />
 
-## Step 4: Maps & Starting 3D Navigation
+## Step 4: Starting 3D Navigation & Uploading Maps
 
-Return to `http://<robot-ip>:18090` and pick a mode:
+Return to `http://<robot-ip>:18090` — **right after installation, ONS2 defaults to Mapless 3D Mode** so you can verify navigation and obstacle avoidance immediately without building a map first. Once you capture and export a `.pcd` + `.bin` map, upload it here and switch to **Mapped 3D Patrol**:
 
 | Mode | Best For | Action |
 | --- | --- | --- |
-| **Mapped 3D Patrol (Recommended)** | Fixed sites & patrol routes | Upload `.pcd` + `.bin` → select site → **Start Navigation** |
-| **Mapless 3D** | Unmapped / quick tests | Select **Mapless 3D** → **Start Navigation** |
+| **Mapless 3D (Fresh Install Default)** | First-run check / unmapped sites | Keep default **Mapless 3D** → click **Start Navigation** |
+| **Mapped 3D Patrol (Switch After Mapping)** | Fixed sites & repeatable patrol routes | Upload `.pcd` + `.bin` → select site → **Start Navigation** |
 
-<Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 3D Web Console" caption="See the Web Console guide for full controls." />
+### How to Create Your First 3D Map (`.pcd` + `.bin`)
 
-> Next: [ONS2 Web Console Guide](/en/tutorials/ons2-web-console)
+- **Two capture devices**: Capture raw mapping data with either a **Q9000 scanner** (recommended for large sites) or **Odin1 / Odin1 Lite** *(a web-based standalone Odin mapping mode is currently in development)*.
+- **Two post-processing tools**: Projects from either device can be processed with **[MindCloudX AI (XAI)](https://mindcloudx.ai/)** (**recommended**, browser-based with no local GPU and 300 free daily credits, direct `.pcd` + `.bin` download) or **MindCloud Studio** (local offline alternative).
+- **Full guide & relocalization tip**: When starting Mapped mode, park within **~1 m and ±10°** of the original scan path in a feature-rich area. See **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)** (and the [full illustrated GitHub guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)).
+
+<Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 3D Console" caption="See the ONS2 Console Guide for full controls." />
+
+> Next: [ONS2 Console Guide](/en/tutorials/ons2-web-console)
 
 ## Step 5: OTA Updates & Rollback
 
@@ -201,6 +213,9 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },
     { cat: 'Tuning', symptom: 'Phantom floor obstacles', fix: 'Check Odin1 pitch sign (+ = tilted down) and self-clear clearance.' },
     { cat: 'OTA', symptom: 'Upgrade/rollback refused', fix: 'Stop active navigation in :18090 first, then retry on :18099.' },
+    { cat: 'Hardware', symptom: 'Odin1 Lite not discovered over Ethernet', fix: 'Verify DC 12V / 2A power and NIC link LED, set a matching-subnet static IP (or local DHCP) on the direct NIC, and confirm ping succeeds.' },
+    { cat: 'Nav', symptom: 'Relocalization fails in Mapped mode', fix: 'Move the robot within ~1 m / ±10° of the original mapping path in a feature-rich area and gently rotate; verify .pcd and .bin match.' },
+    { cat: 'Chassis', symptom: 'Path planned but custom chassis does not move', fix: 'Confirm /cmd_vel is selected in /robot-tuner, check your base subscribes to geometry_msgs/Twist (X-forward, Y-left, Z-up), and release E-Stop.' },
     { cat: 'Console', symptom: 'Cannot reach :18090', fix: 'Run Runtime Diagnostics on :18099 or inspect docker ps.' }
   ]"
 />

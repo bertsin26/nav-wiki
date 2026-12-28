@@ -1,9 +1,9 @@
 ---
-title: ONS2 Web 端控制台使用教程
+title: ONS2 控制台使用教程
 description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频，覆盖 3D 点云查看、巡检、自然语言指令、遥控接管、深浅色与内嵌调参。
 ---
 
-# ONS2 Web 端控制台使用教程
+# ONS2 控制台使用教程
 
 > 浏览器打开 `http://<机载电脑IP>:18090` 即可操控整车，支持中英双语与全局深浅色切换。
 
@@ -91,5 +91,6 @@ description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频�
 ## 相关文档
 
 - 首次装机与 OTA：[ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)
+- 制作 `.pcd` 与 `.bin` 地图：[地图采集和导出教程](/zh/tutorials/ons2-map-guide)
 - 下载安装向导：[ONS2 一键安装程序](/zh/downloads/odin-installer)
-- 导航栈架构：[Odin-Nav-Stack2（ONS2）](/zh/entries/odin-nav-stack2)
+- 导航栈架构：[Odin-Nav-Stack2（v0.2）](/zh/entries/odin-nav-stack2)

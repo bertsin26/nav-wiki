@@ -11,9 +11,9 @@ This wiki is organized into **3 tracks**, with full-text search in the top bar (
 
 | Track | Best For | Start Here |
 | --- | --- | --- |
-| **01 Setup** | Fresh onboard PC setup & visual tuning | [ONS2 Deployment Guide](/en/tutorials/ons2-deploy-guide) · [One-Click Installer](/en/downloads/odin-installer) |
-| **02 Operate** | Patrols, voice commands, teleop & OTA | [ONS2 Web Console Guide](/en/tutorials/ons2-web-console) |
-| **03 Research** | Architecture, 3DGS sim & real-robot benchmarks | [Odin-Nav-Stack2](/en/entries/odin-nav-stack2) · [MT-Real2Sim](/en/entries/mt-real2sim-tutorial) · [LingBot-Navi](/en/reports/lingbot-navi) · [LightNav-0](/en/reports/lightnav-0) · [Manifold4D](/en/entries/manifold4d) |
+| **01 Setup** | Fresh onboard PC setup & visual tuning | [ONS2 Quick Overview](/en/tutorials/ons2-overview) · [Board OS Flashing](/en/tutorials/board-system-flashing) · [ONS2 Deployment Guide](/en/tutorials/ons2-deploy-guide) · [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) · [One-Click Installer](/en/downloads/odin-installer) |
+| **02 Operate** | Patrols, voice commands, teleop & OTA | [ONS2 Console Guide](/en/tutorials/ons2-web-console) |
+| **03 Research** | Architecture, 3DGS sim & real-robot benchmarks | [Odin-Nav-Stack2 (v0.2)](/en/entries/odin-nav-stack2) · [MT-Real2Sim](/en/entries/mt-real2sim-tutorial) · [LingBot-Navi](/en/reports/lingbot-navi) · [LightNav-0](/en/reports/lightnav-0) · [Manifold4D](/en/entries/manifold4d) |
 
 ## Maintenance
 

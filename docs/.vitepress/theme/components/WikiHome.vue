@@ -64,7 +64,8 @@ const tracks = computed(() => [
     title: isZh.value ? '首次装机与部署' : 'Deploy from Scratch',
     desc: isZh.value ? '拿到新机载电脑，4 步完成装机与调参。' : 'Fresh onboard PC to 3D navigation in 4 steps.',
     links: [
-      { label: isZh.value ? 'ONS2 从 0 部署使用教程' : 'ONS2 Deployment Guide', href: to('/tutorials/ons2-deploy-guide'), primary: true },
+      { label: isZh.value ? '快速了解 ONS2（能做什么与选型）' : 'ONS2 Quick Overview (Capabilities)', href: to('/tutorials/ons2-overview'), primary: true },
+      { label: isZh.value ? 'ONS2 从 0 部署使用教程' : 'ONS2 Deployment Guide', href: to('/tutorials/ons2-deploy-guide') },
       { label: isZh.value ? '下载五端一键安装程序' : 'Download 5-OS Installer', href: to('/downloads/odin-installer') },
       {
         label: isZh.value ? '可视化机器人调参 (/robot-tuner)' : 'Visual Robot Tuner (/robot-tuner)',
@@ -77,7 +78,7 @@ const tracks = computed(() => [
     title: isZh.value ? '日常操控与运维' : 'Operate & Maintain',
     desc: isZh.value ? '巡检打点、语音指令、遥控与在线 OTA。' : 'Patrol, voice commands, teleop, and OTA.',
     links: [
-      { label: isZh.value ? 'ONS2 Web 端控制台使用教程' : 'ONS2 Web Console Guide', href: to('/tutorials/ons2-web-console'), primary: true },
+      { label: isZh.value ? 'ONS2 控制台使用教程' : 'ONS2 Console Guide', href: to('/tutorials/ons2-web-console'), primary: true },
       {
         label: isZh.value ? '在线签名 OTA 升级与一键回滚' : 'Signed OTA & Rollback',
         href: to(isZh.value ? '/tutorials/ons2-deploy-guide#第-5-步后续更新与一键回滚' : '/tutorials/ons2-deploy-guide#step-5-ota-updates-and-rollback')
@@ -93,7 +94,7 @@ const tracks = computed(() => [
     title: isZh.value ? '算法架构与评测' : 'Architecture & Benchmarks',
     desc: isZh.value ? '深入导航栈架构、仿真与前沿真机复现。' : 'Stack internals, 3DGS sim & real-robot tests.',
     links: [
-      { label: isZh.value ? 'Odin-Nav-Stack2（ONS2）架构' : 'Odin-Nav-Stack2 (ONS2)', href: to('/entries/odin-nav-stack2'), primary: true },
+      { label: isZh.value ? 'Odin-Nav-Stack2（v0.2）架构' : 'Odin-Nav-Stack2 (v0.2)', href: to('/entries/odin-nav-stack2'), primary: true },
       { label: 'MT-Real2Sim-Tutorial', href: to('/entries/mt-real2sim-tutorial') },
       { label: isZh.value ? 'Lingbot-nav / LightNav-0 评测报告' : 'LingBot-Navi & LightNav-0 Reports', href: to('/reports/lingbot-navi') },
       { label: 'Manifold4D', href: to('/entries/manifold4d') }

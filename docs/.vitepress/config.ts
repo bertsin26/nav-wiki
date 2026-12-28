@@ -157,12 +157,12 @@ export default defineConfig({
       themeConfig: {
         siteTitle: 'Manifold Tech NAV WIKI',
         nav: [
-          { text: 'ONS2 专栏', link: '/zh/tutorials/ons2-deploy-guide' },
+          { text: 'ONS2 专栏', link: '/zh/tutorials/ons2-overview' },
           { text: '安装器', link: '/zh/downloads/odin-installer' },
           {
             text: '算法与评测',
             items: [
-              { text: 'Odin-Nav-Stack2（ONS2）', link: '/zh/entries/odin-nav-stack2' },
+              { text: 'Odin-Nav-Stack2（v0.2）', link: '/zh/entries/odin-nav-stack2' },
               { text: 'MT-Real2Sim-Tutorial', link: '/zh/entries/mt-real2sim-tutorial' },
               { text: 'Lingbot-nav 评测', link: '/zh/reports/lingbot-navi' },
               { text: 'LightNav-0 评测', link: '/zh/reports/lightnav-0' },
@@ -190,12 +190,12 @@ export default defineConfig({
       themeConfig: {
         siteTitle: 'Manifold Tech NAV WIKI',
         nav: [
-          { text: 'ONS2', link: '/en/tutorials/ons2-deploy-guide' },
+          { text: 'ONS2', link: '/en/tutorials/ons2-overview' },
           { text: 'Installer', link: '/en/downloads/odin-installer' },
           {
             text: 'Research',
             items: [
-              { text: 'Odin-Nav-Stack2 (ONS2)', link: '/en/entries/odin-nav-stack2' },
+              { text: 'Odin-Nav-Stack2 (v0.2)', link: '/en/entries/odin-nav-stack2' },
               { text: 'MT-Real2Sim-Tutorial', link: '/en/entries/mt-real2sim-tutorial' },
               { text: 'LingBot-Navi Report', link: '/en/reports/lingbot-navi' },
               { text: 'LightNav-0 Report', link: '/en/reports/lightnav-0' },

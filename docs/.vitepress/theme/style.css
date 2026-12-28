@@ -211,12 +211,13 @@
 }
 
 .VPSidebar .nav .group + .group {
-  padding-top: 0;
-  border-top: none;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .VPSidebar .nav .VPSidebarItem.level-0 {
-  padding-bottom: 8px;
+  padding-bottom: 4px;
 }
 
 .VPSidebar .nav .VPSidebarItem .indicator {
@@ -233,26 +234,51 @@
 }
 
 .VPSidebar .nav .VPSidebarItem .text {
-  padding: 6px 10px;
-  font-size: 15px;
+  padding: 5px 10px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 22px;
+  line-height: 21px;
   color: var(--vp-c-text-2);
 }
 
-.VPSidebar .nav .VPSidebarItem.level-0 > .item > .text {
-  font-weight: 500;
+.VPSidebar .nav .VPSidebarItem.level-0:not(.is-link) > .item > .text {
+  padding: 4px 10px 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.01em;
   color: var(--vp-c-text-1);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-0.is-link > .item .text {
+  padding: 6px 10px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 23px;
+  color: var(--vp-c-text-1);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-0 > .items {
+  padding-left: 10px;
+  margin-top: 2px;
 }
 
 .VPSidebar .nav .VPSidebarItem.level-0.is-link > .item > .link:hover .text,
 .VPSidebar .nav .VPSidebarItem.level-1.is-link > .item > .link:hover .text,
 .VPSidebar .nav .VPSidebarItem.level-2.is-link > .item > .link:hover .text,
-.VPSidebar .nav .VPSidebarItem.level-0.is-active > .item .link > .text,
+.VPSidebar .nav .VPSidebarItem.level-0.is-active > .item .link > .text {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
 .VPSidebar .nav .VPSidebarItem.level-1.is-active > .item .link > .text,
-.VPSidebar .nav .VPSidebarItem.level-2.is-active > .item .link > .text,
+.VPSidebar .nav .VPSidebarItem.level-2.is-active > .item .link > .text {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
 .VPSidebar .nav .VPSidebarItem.has-active > .item > .text {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--vp-c-text-1);
 }
 
