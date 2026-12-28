@@ -125,13 +125,13 @@ onMounted(() => {
       <span>
         {{
           isZh
-            ? '官方下载通道：全平台单文件安装包由流形科技云端版本管理系统统一提供'
+            ? '官方下载通道：全平台单文件安装包由留形科技云端版本管理系统统一提供'
             : 'Official download portal: all platform installers are provided via Manifold Tech Cloud Version Center'
         }}
       </span>
       <span class="installer-footer__links">
         <a :href="downloadUrl" target="_blank" rel="noopener noreferrer">
-          {{ isZh ? '前往流形科技下载中心 ↗' : 'Open Manifold Tech Download Center ↗' }}
+          {{ isZh ? '前往留形科技下载中心 ↗' : 'Open Manifold Tech Download Center ↗' }}
         </a>
       </span>
     </div>
