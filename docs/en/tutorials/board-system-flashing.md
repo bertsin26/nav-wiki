@@ -59,6 +59,8 @@ Flashing from a host requires Force Recovery Mode:
 3. Connect power, and release the button once the host detects the device.
 4. Run `lsusb` on the Ubuntu host and confirm an NVIDIA USB device is present before flashing.
 
+<Figure src="/images/ons2/wiring/flash-orin-nx-en.svg" alt="Damiao Jetson Orin NX carrier board PC flashing wiring diagram" caption="Damiao Orin NX carrier flashing wiring: connect the left Type-C port to the host PC, hold the middle REC key while plugging the right yellow XT30 power for ~3 s to enter Force Recovery." />
+
 ### Using SDK Manager
 
 Install and launch it on an Ubuntu 22.04 host:
@@ -102,7 +104,7 @@ JetPack 7.2 and later installations on the Jetson Orin Nano Developer Kit requir
 
 The default power mode on JetPack 6.2 and above is typically 25W. To enable maximum performance, open the power mode menu in the Ubuntu desktop top bar and choose **MAXN SUPER**.
 
-## Rockchip RK3588 Series
+## Rockchip RK3588 / RK3576 Series
 
 Rockchip images are supplied by the board vendor, and whether an Ubuntu 24.04 image exists depends on the board model. Do not deploy ONS2 on boards without a 24.04 image.
 
@@ -117,6 +119,25 @@ Rockchip images are supplied by the board vendor, and whether an Ubuntu 24.04 im
 2. Connect the **OTG** port directly to the computer with a USB cable, without a hub.
 3. Hold the **Recovery** or **Maskrom** button and then power on.
 4. Release the button once the tool shows a device at the bottom of the window.
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'KICKPI K8C (RK3588)',
+      title: 'KICKPI K8C (RK3588) — PC Flashing Wiring',
+      summary: 'Connect the right USB 2.0 OTG Type-C port directly to the PC with independent DC 12V power; hold the 3rd side RECOVERY key on power-up for LOADER mode (or on-board MASKROM for force recovery).',
+      image: '/images/ons2/wiring/flash-rk3588-k8c-en.svg',
+      alt: 'KICKPI K8C (RK3588) PC flashing wiring diagram'
+    },
+    {
+      tag: 'KICKPI K7 (RK3576)',
+      title: 'KICKPI K7 (RK3576) — PC Flashing Wiring',
+      summary: 'Connect the top USB 3.0 OTG Type-C port directly to the PC with independent DC 12V power; hold the 3rd side RECOVERY key on power-up for LOADER mode (MASKROM key is on the back of the PCB).',
+      image: '/images/ons2/wiring/flash-rk3576-k7-en.svg',
+      alt: 'KICKPI K7 (RK3576) PC flashing wiring diagram'
+    }
+  ]"
+/>
 
 What the status line means:
 
@@ -183,6 +204,8 @@ The Ubuntu documentation reports a known issue in Ventoy 1.1.11 that prevents Ub
 1. Insert the bootable USB stick and reboot the machine.
 2. Press the boot menu key at startup (usually `F12`) and choose the USB stick.
 3. Follow the installer, preferring a minimal install with third-party drivers.
+
+<Figure src="/images/ons2/wiring/flash-nuc-en.svg" alt="NUC mini PC Ubuntu 24.04 USB installation wiring diagram" caption="NUC mini PC USB installation wiring: connect rear DC power, HDMI monitor, bootable USB stick, and front keyboard/mouse, then press F12 at boot." />
 
 ## Raspberry Pi and Other ARM Boards
 

@@ -18,9 +18,46 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 | 检查项 | 最低要求 | 注意事项 |
 | --- | --- | --- |
 | 机载电脑 | `Ubuntu 24.04` · 内存至少2GB · 存储空间至少15GB | 支持各类 `arm64`（aarch64）与 `amd64`（x86_64）Linux 机载电脑 |
-| Odin1 连线 | 蓝色 `USB 3.0`（`5000 Mbps`） | 勿接 USB 2.0 或无源 Hub |
+| 传感器连线与供电 | Odin1：蓝色 `USB 3.0`（`5000 Mbps`） · Odin1 Lite：千兆网口 | 传感器供电均为 `DC 12V / 2A`；O1L 杜邦时间同步线默认悬空不接 |
 | 底盘控制 | SW01（UDP `3601->3600`）或通用 `/cmd_vel` | 装机或调参页可随时切换 |
 | 网络与端口 | 操作电脑与机载电脑同局域网，开放 SSH `22` | 控制台 `:18090` · OTA `:18099` |
+
+### 硬件接线示意（Odin1 / Odin1 Lite）
+
+按当前使用的机载电脑切换标签查看接线，右侧按所持传感器在 **方案 A（Odin1）** 与 **方案 B（Odin1 Lite）** 中二选一：
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'KICKPI K7 (RK3576)',
+      title: 'KICKPI K7（RK3576）接 Odin1 / Odin1 Lite',
+      summary: '顶部 3 个蓝色 USB 3.0 任选其一接 Odin1；ETH1 千兆网口接 Odin1 Lite 一分三航插线（ETH2 可连底盘/路由器）。传感器供电均为 DC 12V / 2A。',
+      image: '/images/ons2/wiring/wiring-rk3576-k7-zh.svg',
+      alt: 'KICKPI K7（RK3576）接 Odin1 与 Odin1 Lite 实机接线示意'
+    },
+    {
+      tag: 'KICKPI K8C (RK3588)',
+      title: 'KICKPI K8C（RK3588）接 Odin1 / Odin1 Lite',
+      summary: '接 Odin1 必须插右侧双层 USB-A 的下层蓝色 USB 3.0（勿插上层 USB 2.0）；接 Odin1 Lite 使用顶部千兆网口。传感器供电均为 DC 12V / 2A。',
+      image: '/images/ons2/wiring/wiring-rk3588-k8c-zh.svg',
+      alt: 'KICKPI K8C（RK3588）接 Odin1 与 Odin1 Lite 实机接线示意'
+    },
+    {
+      tag: '达秒 Orin NX',
+      title: '达秒科技 Orin NX 载板接 Odin1 / Odin1 Lite',
+      summary: '左侧 Type-C 外接 5Gbps USB 3.0 拓展坞连 Odin1；右下方多 Pin 彩色直连网口线接 Odin1 Lite；右侧黄色 XT30 为载板供电。',
+      image: '/images/ons2/wiring/wiring-orin-nx-zh.svg',
+      alt: '达秒科技 Jetson Orin NX 载板接 Odin1 与 Odin1 Lite 实机接线示意'
+    },
+    {
+      tag: 'NUC 迷你主机',
+      title: 'NUC 机载电脑接 Odin1 / Odin1 Lite',
+      summary: '蓝色 USB 3.0 直连 Odin1，后置 LAN 口直连 Odin1 Lite 一分三航插线（前置另有 3×USB + Type-C 可扩接千兆 USB 网卡）。',
+      image: '/images/ons2/wiring/wiring-nuc-zh.svg',
+      alt: 'NUC 机载电脑接 Odin1 与 Odin1 Lite 实机接线示意'
+    }
+  ]"
+/>
 
 ## 第 2 步：一键图形安装
 

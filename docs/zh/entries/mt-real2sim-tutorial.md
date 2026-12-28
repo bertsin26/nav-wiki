@@ -38,6 +38,13 @@ tags:
   ]"
 />
 
+<Figure
+  src="/images/real2sim-go2-multiview.webp"
+  alt="MT-Real2Sim 中的 Go2 导航效果：左侧为照片级 Real2Sim 三维场景，右侧为三维点云与导航路径、RGB 和深度图"
+  caption="Go2 在 1:1 扫描实景中的 Real2Sim 导航效果：左侧为照片级三维仿真画面，右侧同步显示三维点云与导航路径、RGB 和深度感知流。"
+  :priority="true"
+/>
+
 ## 这是什么 / 解决什么问题
 
 一句话：MT-Real2Sim `v0.2.1` 是基于 Isaac Sim 6.2（RT2 实时光追 + NuRec 3DGS 三维高斯泼溅）与 ROS 2 Jazzy（Robot Operating System 2，机器人操作系统 2）的 Real2Sim 具身智能仿真器——**一行命令一键安装，网页端一键启停**，在同一套 1:1 实景扫描核心上同时跑通 **ONS2（Odin-Nav-Stack2）移动导航** 与 **Fast-RUA（视觉语言工具调用桌面操作框架）机械臂操作**。

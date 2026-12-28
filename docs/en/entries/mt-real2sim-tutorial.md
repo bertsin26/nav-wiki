@@ -38,6 +38,13 @@ tags:
   ]"
 />
 
+<Figure
+  src="/images/real2sim-go2-multiview.webp"
+  alt="Go2 navigation in MT-Real2Sim: photorealistic Real2Sim 3D view alongside the 3D point cloud and navigation path, RGB, and depth streams"
+  caption="Go2 navigation in a 1:1 scanned real-world scene: the left panel shows the photorealistic Real2Sim view, while the right panels stream the 3D point cloud with the navigation path, RGB, and depth."
+  :priority="true"
+/>
+
 ## What it is / what problem it solves
 
 In one sentence: MT-Real2Sim `v0.2.1` is an **Isaac Sim 6.2** (RT2 Ray Tracing + NuRec 3D Gaussian Splatting, 3DGS) and **ROS 2 Jazzy** (Robot Operating System 2) Real2Sim simulator — **one command to install via a browser wizard, one click in the Web Console to launch**, running both **ONS2 (Odin-Nav-Stack2) mobile navigation** and **Fast-RUA (vision-language tool-calling tabletop manipulation)** on one 1:1 scanned-scene core.

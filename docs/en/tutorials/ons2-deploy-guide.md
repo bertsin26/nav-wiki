@@ -18,9 +18,46 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 | Check | Requirement | Note |
 | --- | --- | --- |
 | Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
-| Odin1 Link | Native blue `USB 3.0` (`5000 Mbps`) | Avoid USB 2.0 ports or unpowered hubs |
+| Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V / 2A`; leave O1L DuPont sync unconnected |
 | Chassis | SW01 (UDP `3601->3600`) or `/cmd_vel` | Switchable during install or in Robot Tuner |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
+
+### Hardware Wiring (Odin1 / Odin1 Lite)
+
+Select your onboard computer tab below, then follow **Option A (Odin1)** or **Option B (Odin1 Lite)** on the right:
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'KICKPI K7 (RK3576)',
+      title: 'KICKPI K7 (RK3576) — Odin1 / Odin1 Lite Wiring',
+      summary: 'Plug Odin1 into any of the 3 top blue USB 3.0 ports, or connect Odin1 Lite to ETH1 (ETH2 remains free for chassis/router). Both sensors require DC 12V / 2A.',
+      image: '/images/ons2/wiring/wiring-rk3576-k7-en.svg',
+      alt: 'KICKPI K7 (RK3576) Odin1 and Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'KICKPI K8C (RK3588)',
+      title: 'KICKPI K8C (RK3588) — Odin1 / Odin1 Lite Wiring',
+      summary: 'Plug Odin1 into the lower blue USB 3.0 slot of the right dual-stacked USB-A port (never the upper USB 2.0), or connect Odin1 Lite to a top Gigabit LAN port. Both sensors require DC 12V / 2A.',
+      image: '/images/ons2/wiring/wiring-rk3588-k8c-en.svg',
+      alt: 'KICKPI K8C (RK3588) Odin1 and Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'Damiao Orin NX',
+      title: 'Damiao Orin NX Carrier — Odin1 / Odin1 Lite Wiring',
+      summary: 'Use the left Type-C port via a 5Gbps USB 3.0 hub for Odin1, or the lower-right multi-pin RJ45 pigtail for Odin1 Lite; right yellow XT30 powers the carrier.',
+      image: '/images/ons2/wiring/wiring-orin-nx-en.svg',
+      alt: 'Damiao Jetson Orin NX carrier Odin1 and Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'NUC Mini PC',
+      title: 'NUC Mini PC — Odin1 / Odin1 Lite Wiring',
+      summary: 'Connect Odin1 directly to blue USB 3.0, or connect Odin1 Lite to the rear Gigabit LAN port (front panel adds 3×USB + Type-C for an extra USB GbE adapter if needed).',
+      image: '/images/ons2/wiring/wiring-nuc-en.svg',
+      alt: 'NUC mini PC Odin1 and Odin1 Lite wiring diagram'
+    }
+  ]"
+/>
 
 ## Step 2: One-Click Graphical Setup
 

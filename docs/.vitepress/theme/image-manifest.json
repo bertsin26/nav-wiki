@@ -488,5 +488,19 @@
         "width": 960
       }
     ]
+  },
+  "/images/real2sim-go2-multiview.webp": {
+    "width": 1024,
+    "height": 572,
+    "variants": [
+      {
+        "src": "/images/real2sim-go2-multiview-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/real2sim-go2-multiview-960w.webp",
+        "width": 960
+      }
+    ]
   }
 }

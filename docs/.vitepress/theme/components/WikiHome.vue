@@ -40,8 +40,8 @@ const previews: PreviewSlide[] = [
     id: 'real2sim',
     tab: { zh: 'Real2Sim', en: 'Real2Sim' },
     image: {
-      zh: '/images/real2sim-bridge.svg',
-      en: '/images/real2sim-bridge.svg'
+      zh: '/images/real2sim-go2-multiview.webp',
+      en: '/images/real2sim-go2-multiview.webp'
     },
     fit: 'contain',
     link: '/entries/mt-real2sim-tutorial'

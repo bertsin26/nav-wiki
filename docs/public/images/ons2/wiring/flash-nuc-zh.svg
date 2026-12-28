@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 480" width="1240" height="480">
+
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1.5 L10.5 6 L1 10.5 L3.2 6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1.5 L10.5 6 L1 10.5 L3.2 6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1.5 L10.5 6 L1 10.5 L3.2 6 Z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t-title   { font: 700 17px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #0f172a; }
+      .t-sub     { font: 500 12px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #64748b; }
+      .t-sec     { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #0369a1; }
+      .t-dev     { font: 700 13.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #1e293b; }
+      .t-dev-sub { font: 500 11px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #64748b; }
+      .t-lbl     { font: 600 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-lbl-b   { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #0369a1; }
+      .t-lbl-a   { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #b45309; }
+      .t-tiny    { font: 500 10.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #64748b; }
+      .t-tiny-b  { font: 700 10.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #0369a1; }
+      .t-tiny-a  { font: 700 10.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #b45309; }
+      .t-silk    { font: 600 8.5px 'JetBrains Mono', monospace, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #64748b; }
+      .t-tip     { font: 500 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #334155; }
+      .t-tip-b   { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Inter', system-ui, sans-serif; fill: #0f172a; }
+      .line-main { fill: #ffffff; stroke: #64748b; stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+      .line-sub  { fill: #f8fafc; stroke: #94a3b8; stroke-width: 0.9; stroke-linejoin: round; stroke-linecap: round; }
+      .line-can  { fill: #e2e8f0; stroke: #64748b; stroke-width: 1.1; stroke-linejoin: round; }
+      .line-chip { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 0.85; }
+      .hi-blue   { fill: #e0f2fe; stroke: #0284c7; stroke-width: 1.7; stroke-linejoin: round; }
+      .hi-amber  { fill: #fef3c7; stroke: #d97706; stroke-width: 1.7; stroke-linejoin: round; }
+      .cable     { fill: none; stroke: #475569; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+      .cable-in  { fill: none; stroke: #ffffff; stroke-width: 0.75; stroke-linecap: round; stroke-linejoin: round; }
+      .arr-b     { fill: none; stroke: #0284c7; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arr-blue); }
+      .arr-a     { fill: none; stroke: #d97706; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arr-amber); }
+      .arr-g     { fill: none; stroke: #64748b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arr-gray); }
+    </style>
+  </defs>
+
+
+  <rect width="1240" height="100%" fill="#ffffff"/>
+  <text x="34" y="36" class="t-title">NUC 工控迷你主机 U 盘安装 Ubuntu 24.04 接线示意</text>
+  <text x="34" y="55" class="t-sub">x86 架构无需 OTG 刷机：插入 Ubuntu 24.04 启动 U 盘，连接显示器与键鼠按 F12 引导安装</text>
+  <g transform="translate(890, 24)">
+    <line x1="0" y1="7" x2="24" y2="7" class="arr-b"/>
+    <text x="32" y="11" class="t-tiny-b">启动盘 / 显示 / 网络</text>
+    <line x1="176" y1="7" x2="200" y2="7" class="arr-a"/>
+    <text x="208" y="11" class="t-tiny-a">DC 供电输入</text>
+  </g>
+  <line x1="34" y1="68" x2="1206" y2="68" stroke="#e2e8f0" stroke-width="1"/>
+
+
+  
+  <g transform="translate(116,174)">
+    <!-- Left & Right WiFi Antennas -->
+    <rect x="13" y="-72" width="18" height="72" rx="8" class="line-sub"/>
+    <rect x="10" y="-8" width="24" height="16" rx="2" class="line-can"/>
+    <circle cx="22" cy="0" r="3.8" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+    <rect x="273" y="-72" width="18" height="72" rx="8" class="line-sub"/>
+    <rect x="270" y="-8" width="24" height="16" rx="2" class="line-can"/>
+    <circle cx="282" cy="0" r="3.8" fill="#ffffff" stroke="#64748b" stroke-width="1"/>
+
+    <rect x="0" y="0" width="304" height="140" rx="10" class="line-main"/>
+    <rect x="56.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="68.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="81.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="93.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="106.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="118.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="131.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="143.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="156.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="168.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="181.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="193.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="206.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="218.5" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/><rect x="231.0" y="12" width="5.5" height="24" rx="2.7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+
+    <!-- DC_IN -->
+    <text x="34" y="54" text-anchor="middle" class="t-silk" style="fill:#b45309">DC_IN</text>
+    <circle cx="34" cy="74" r="10" class="hi-amber"/>
+    <circle cx="34" cy="74" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="1.1"/>
+    <circle cx="34" cy="74" r="1.6" fill="#d97706"/>
+
+    <!-- HDMI -->
+    <text x="86" y="54" text-anchor="middle" class="t-silk" style="fill:#0369a1">HDMI</text>
+    <path d="M68 66 L104 66 L104 76 L100 80 L72 80 L68 76 Z" class="hi-blue"/>
+    <line x1="73" y1="73" x2="99" y2="73" stroke="#0284c7" stroke-width="1.2"/>
+
+    <!-- MINI_DP -->
+    <text x="136" y="54" text-anchor="middle" class="t-silk">MINI_DP</text>
+    <path d="M124 66 L148 66 L148 77 L145 80 L127 80 L124 77 Z" class="line-can"/>
+
+    <!-- COM DB9 -->
+    <text x="110" y="96" text-anchor="middle" class="t-silk">COM</text>
+    <circle cx="74" cy="114" r="4.2" class="line-sub"/>
+    <path d="M84 104 L136 104 L133 124 L87 124 Z" class="line-can"/>
+    <circle cx="146" cy="114" r="4.2" class="line-sub"/>
+
+    <!-- LAN -->
+    <text x="188" y="53" text-anchor="middle" class="t-silk" style="fill:#0369a1">LAN</text>
+    <rect x="168" y="62" width="40" height="36" rx="3" class="hi-blue"/>
+    <path d="M178 68 L198 68 L198 86 L194 86 L194 92 L182 92 L182 86 L178 86 Z" fill="#ffffff" stroke="#0284c7" stroke-width="1.1"/>
+
+    <!-- Dual Stacked USB 3.0 -->
+    <rect x="228" y="62" width="48" height="44" rx="3" class="hi-blue"/>
+    <rect x="234" y="68" width="36" height="13" rx="1" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <rect x="236" y="74" width="32" height="4" fill="#0284c7"/>
+    <rect x="234" y="87" width="36" height="13" rx="1" fill="#ffffff" stroke="#0284c7" stroke-width="1"/>
+    <rect x="236" y="93" width="32" height="4" fill="#0284c7"/>
+    <text x="252" y="124" text-anchor="middle" class="t-silk" style="fill:#0369a1">USB 3.0</text>
+    <circle cx="34" cy="74" r="16" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3.5 2"/><rect x="64" y="61" width="44" height="24" rx="5" fill="none" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="3.5 2"/><rect x="162" y="56" width="52" height="48" rx="7" fill="none" stroke="#0284c7" stroke-width="1.7" stroke-dasharray="4 2.2"/><rect x="223" y="56" width="58" height="56" rx="7" fill="none" stroke="#0284c7" stroke-width="1.7" stroke-dasharray="4 2.2"/>
+  </g>
+
+  <!-- DC Power cleanly right below DC_IN at (150, 248) without crossing text -->
+  <path d="M150 334 L150 266" class="arr-a"/>
+  <rect x="74" y="334" width="152" height="26" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="150" y="351" text-anchor="middle" class="t-tiny-a">NUC 原装 DC 电源</text>
+
+  <!-- Front USB note badge -->
+  <rect x="242" y="334" width="246" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="365" y="351" text-anchor="middle" class="t-tiny">前置 USB 口：接键盘与鼠标</text>
+
+  <text x="268" y="388" text-anchor="middle" class="t-dev">NUC 机载电脑（后置面板）</text>
+  <text x="268" y="405" text-anchor="middle" class="t-dev-sub">前置面板另有 3×USB + 1×Type-C（可插键盘鼠标或启动 U 盘）</text>
+
+  <!-- Right-side Peripherals cleanly routed to HDMI (202,246), LAN (304,254), USB3 (368,258) -->
+  <!-- 1. Top: HDMI Monitor -->
+  <path d="M202 232 L202 108 L658 108" class="arr-b"/>
+  <g transform="translate(668, 84)">
+    <rect x="0" y="0" width="234" height="54" rx="8" class="line-main"/>
+    <rect x="12" y="10" width="40" height="28" rx="3" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.2"/>
+    <line x1="22" y1="43" x2="42" y2="43" stroke="#64748b" stroke-width="1.6"/>
+    <line x1="32" y1="38" x2="32" y2="43" stroke="#64748b" stroke-width="1.6"/>
+    <text x="64" y="24" class="t-lbl-b">HDMI 显示器</text>
+    <text x="64" y="42" class="t-tiny">查看 BIOS 与安装向导</text>
+  </g>
+
+  <!-- 2. Middle: LAN Router -->
+  <path d="M304 226 L304 166 L658 166" class="arr-b"/>
+  <g transform="translate(668, 148)">
+    <rect x="0" y="0" width="234" height="54" rx="8" class="line-main"/>
+    <rect x="12" y="14" width="40" height="26" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.2"/>
+    <circle cx="22" cy="27" r="2.2" fill="#0284c7"/><circle cx="32" cy="27" r="2.2" fill="#0284c7"/><circle cx="42" cy="27" r="2.2" fill="#94a3b8"/>
+    <text x="64" y="24" class="t-lbl-b">网线 → 路由器 / 局域网</text>
+    <text x="64" y="42" class="t-tiny">装机联网更新 &amp; 便于后续 SSH</text>
+  </g>
+
+  <!-- 3. Lower-Right: Bootable USB Stick -> NUC USB 3.0 -->
+  <path d="M658 258 L404 258" class="arr-b"/>
+  <!-- USB Flash Drive graphic -->
+  <g transform="translate(668, 224)">
+    <rect x="0" y="0" width="290" height="68" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+    <!-- Stick icon -->
+    <g transform="translate(16, 20)">
+      <rect x="0" y="6" width="14" height="14" rx="1.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+      <rect x="14" y="2" width="34" height="22" rx="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+      <text x="31" y="16" text-anchor="middle" class="t-silk" style="fill:#0369a1">ISO</text>
+    </g>
+    <text x="76" y="29" class="t-lbl-b">Ubuntu 24.04 启动 U 盘</text>
+    <text x="76" y="49" class="t-tiny">≥8 GB（Rufus / balenaEtcher 制作）</text>
+  </g>
+
+  <!-- BIOS tip card far right -->
+  <g transform="translate(984, 150)">
+    <rect x="0" y="0" width="218" height="142" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="109" y="30" text-anchor="middle" class="t-dev">UEFI / GPT</text>
+    <line x1="20" y1="44" x2="198" y2="44" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="109" y="72" text-anchor="middle" class="t-lbl-b">开机按 F12 选 U 盘启动</text>
+    <text x="109" y="96" text-anchor="middle" class="t-tiny">安装 Ubuntu 24.04 LTS</text>
+    <text x="109" y="118" text-anchor="middle" class="t-tiny">装完开启 SSH 即可一键部署 ONS2</text>
+  </g>
+
+  <rect x="34" y="422" width="1172" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="448" class="t-tip"><tspan class="t-tip-b">安装步骤：</tspan>① 插好 <tspan class="t-lbl-b">Ubuntu 24.04 启动 U 盘</tspan>、<tspan class="t-lbl-b">HDMI 显示器</tspan>、键鼠与 <tspan class="t-lbl-a">DC 电源</tspan> → ② 开机连按 <tspan class="t-lbl-b">F12</tspan> 选择从 U 盘引导 → ③ 安装完成后拔出 U 盘重启并确认 SSH 可用。</text>
+</svg>

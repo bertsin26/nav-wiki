@@ -59,6 +59,8 @@ Jetson 的系统版本由 JetPack 决定，两代产品的根文件系统不同�
 3. 接通电源，主机识别到设备后松开按键。
 4. 在 Ubuntu 主机执行 `lsusb`，确认出现 NVIDIA 设备后再开始刷机。
 
+<Figure src="/images/ons2/wiring/flash-orin-nx-zh.svg" alt="达秒科技 Jetson Orin NX 载板连电脑刷机接线示意" caption="达秒科技 Orin NX 载板刷机接线：左侧 Type-C 直连主机、断电按住左侧中间 REC 键接通右侧黄色 XT30 供电约 3 秒进入 Force Recovery。" />
+
 ### 使用 SDK Manager
 
 在 Ubuntu 22.04 主机上安装并启动：
@@ -102,7 +104,7 @@ Jetson Orin Nano 开发套件安装 JetPack 7.2 及以上版本前，设备需�
 
 JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面顶栏点击电源模式，选择 **MAXN SUPER**。
 
-## 瑞芯微 RK3588 系列
+## 瑞芯微 RK3588 / RK3576 系列
 
 瑞芯微板卡的镜像由板卡厂商提供，是否提供 Ubuntu 24.04 版本需要按板型确认。没有 24.04 镜像的板型不要部署 ONS2。
 
@@ -117,6 +119,25 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 2. 用 USB 数据线把 **OTG** 口直连电脑，不要经过 Hub。
 3. 按住 **Recovery** 或 **Maskrom** 键再上电。
 4. 工具底部出现设备提示后松开按键。
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'KICKPI K8C (RK3588)',
+      title: 'KICKPI K8C（RK3588）连电脑烧录接线',
+      summary: '右侧 USB 2.0 OTG Type-C 直连电脑，独立接 DC 12V 电源；断电长按右侧第 3 颗 RECOVERY 键上电进 LOADER（救砖按板面 MASKROM 键）。',
+      image: '/images/ons2/wiring/flash-rk3588-k8c-zh.svg',
+      alt: 'KICKPI K8C（RK3588）连电脑烧录接线示意'
+    },
+    {
+      tag: 'KICKPI K7 (RK3576)',
+      title: 'KICKPI K7（RK3576）连电脑烧录接线',
+      summary: '顶部 USB 3.0 OTG Type-C 直连电脑，独立接 DC 12V 电源；断电长按右侧第 3 颗 RECOVERY 键上电进 LOADER（MASKROM 键在主板背面）。',
+      image: '/images/ons2/wiring/flash-rk3576-k7-zh.svg',
+      alt: 'KICKPI K7（RK3576）连电脑烧录接线示意'
+    }
+  ]"
+/>
 
 底部提示的含义：
 
@@ -183,6 +204,8 @@ Ubuntu 官方文档指出 Ventoy 1.1.11 存在导致 Ubuntu 安装失败的问�
 1. 插入启动 U 盘并重启设备。
 2. 开机时按启动菜单按键（通常为 `F12`），选择从 U 盘启动。
 3. 按安装向导完成安装，建议选择最小安装并安装第三方驱动。
+
+<Figure src="/images/ons2/wiring/flash-nuc-zh.svg" alt="NUC 工控迷你主机 U 盘安装 Ubuntu 24.04 接线示意" caption="NUC 迷你主机 U 盘安装接线：后置 DC 供电、HDMI 接显示器、USB 3.0 插启动 U 盘、前置 USB 接键鼠，开机按 F12 引导安装。" />
 
 ## 树莓派与其它 ARM 板
 
