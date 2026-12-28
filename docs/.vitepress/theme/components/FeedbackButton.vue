@@ -143,7 +143,7 @@ function submit() {
 
 <template>
   <button type="button" class="fb-fab" @click="open">
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
       <path
         d="M4 5h16v11H9l-5 4V5z"
         fill="none"

@@ -1275,9 +1275,9 @@
   z-index: 99;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  font-size: 13px;
+  gap: 8px;
+  padding: 13px 20px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--vp-c-text-1);
   background-color: var(--vp-c-bg);
@@ -1294,7 +1294,7 @@
 }
 
 /* Lift the button above the centred Ask AI composer once they would collide. */
-@media (max-width: 1180px) {
+@media (max-width: 1220px) {
   .fb-fab {
     bottom: 132px;
   }
