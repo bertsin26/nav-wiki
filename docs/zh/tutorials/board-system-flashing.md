@@ -59,7 +59,9 @@ Jetson 的系统版本由 JetPack 决定，两代产品的根文件系统不同�
 3. 接通电源，主机识别到设备后松开按键。
 4. 在 Ubuntu 主机执行 `lsusb`，确认出现 NVIDIA 设备后再开始刷机。
 
-<Figure src="/images/ons2/wiring/flash-orin-nx-zh.svg" alt="达秒科技 Jetson Orin NX 载板连电脑刷机接线示意" caption="达秒科技 Orin NX 载板刷机接线：左侧 Type-C 直连主机、断电按住左侧中间 REC 键接通右侧黄色 XT30 供电约 3 秒进入 Force Recovery。" />
+<Figure src="/images/ons2/wiring/flash-orin-nx-zh.svg" alt="Jetson Orin NX 载板连电脑刷机接线示意" caption="Jetson Orin NX 载板刷机接线：左侧 Type-C 直连 Ubuntu 主机、右侧接 XT30 电源。" />
+
+> **刷机接线与按键顺序**：① 断电先接好左侧 **Type-C 刷机数据线** → ② 按住左侧中间 **REC 恢复键** 不放，同时接通右侧 **XT30 电源** → ③ 保持约 3 秒后松手，在主机执行 `lsusb` 看到 NVIDIA 设备即可开始刷机。
 
 ### 使用 SDK Manager
 
@@ -123,21 +125,23 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 <StepCarousel
   :steps="[
     {
-      tag: 'KICKPI K8C (RK3588)',
-      title: 'KICKPI K8C（RK3588）连电脑烧录接线',
-      summary: '右侧 USB 2.0 OTG Type-C 直连电脑，独立接 DC 12V 电源；断电长按右侧第 3 颗 RECOVERY 键上电进 LOADER（救砖按板面 MASKROM 键）。',
-      image: '/images/ons2/wiring/flash-rk3588-k8c-zh.svg',
-      alt: 'KICKPI K8C（RK3588）连电脑烧录接线示意'
+      tag: 'RK3588',
+      title: 'RK3588 开发板连电脑烧录接线',
+      summary: '右侧 USB 2.0 OTG Type-C 直连电脑，同时接 DC 12V 电源；断电按住右侧第 3 颗 RECOVERY 键上电进 LOADER（救砖按板面 MASKROM 键）。',
+      image: '/images/ons2/wiring/flash-rk3588-zh.svg',
+      alt: 'RK3588 开发板连电脑烧录接线示意'
     },
     {
-      tag: 'KICKPI K7 (RK3576)',
-      title: 'KICKPI K7（RK3576）连电脑烧录接线',
-      summary: '顶部 USB 3.0 OTG Type-C 直连电脑，独立接 DC 12V 电源；断电长按右侧第 3 颗 RECOVERY 键上电进 LOADER（MASKROM 键在主板背面）。',
-      image: '/images/ons2/wiring/flash-rk3576-k7-zh.svg',
-      alt: 'KICKPI K7（RK3576）连电脑烧录接线示意'
+      tag: 'RK3576',
+      title: 'RK3576 开发板连电脑烧录接线',
+      summary: '顶部 USB 3.0 OTG Type-C 直连电脑，同时接 DC 12V 电源；断电按住右侧第 3 颗 RECOVERY 键上电进 LOADER（救砖用 MASKROM 键在主板背面）。',
+      image: '/images/ons2/wiring/flash-rk3576-zh.svg',
+      alt: 'RK3576 开发板连电脑烧录接线示意'
     }
   ]"
 />
+
+> **烧录步骤说明**：① 断电按住 **RECOVERY 键** 不放（系统损坏救砖时改按 **MASKROM 键**）→ ② 插好 **Type-C 烧录数据线**（勿用纯充电线，不要经过 Hub）并接通 **DC 12V 电源** → ③ 烧录工具底部提示识别到 **LOADER / MASKROM 设备** 后松手，即可刷入镜像。
 
 底部提示的含义：
 
@@ -205,7 +209,9 @@ Ubuntu 官方文档指出 Ventoy 1.1.11 存在导致 Ubuntu 安装失败的问�
 2. 开机时按启动菜单按键（通常为 `F12`），选择从 U 盘启动。
 3. 按安装向导完成安装，建议选择最小安装并安装第三方驱动。
 
-<Figure src="/images/ons2/wiring/flash-nuc-zh.svg" alt="NUC 工控迷你主机 U 盘安装 Ubuntu 24.04 接线示意" caption="NUC 迷你主机 U 盘安装接线：后置 DC 供电、HDMI 接显示器、USB 3.0 插启动 U 盘、前置 USB 接键鼠，开机按 F12 引导安装。" />
+<Figure src="/images/ons2/wiring/flash-nuc-zh.svg" alt="NUC 迷你主机 U 盘安装 Ubuntu 24.04 接线示意" caption="NUC 迷你主机 U 盘安装接线：后置接 DC 电源、HDMI 显示器、网线与启动 U 盘，前置接口接键盘鼠标。" />
+
+> **安装步骤说明**：① 插好 **Ubuntu 24.04 启动 U 盘**、**HDMI 显示器**、键鼠与 **DC 电源**（建议同时接好网线）→ ② 开机按 **F12** 选择从 U 盘引导完成安装 → ③ 安装完成后拔出 U 盘重启，进入系统开启 SSH 即可。
 
 ## 树莓派与其它 ARM 板
 

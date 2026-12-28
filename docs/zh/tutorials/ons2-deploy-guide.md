@@ -24,37 +24,74 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 ### 硬件接线示意（Odin1 / Odin1 Lite）
 
-按当前使用的机载电脑切换标签查看接线，右侧按所持传感器在 **方案 A（Odin1）** 与 **方案 B（Odin1 Lite）** 中二选一：
+按所持传感器选择下方对应分组，再按机载电脑切换标签查看接线（Odin1 与 Odin1 Lite 供电均为 **DC 12V / 2A**）：
+
+#### 接 Odin1（USB 3.0 数据 + DC 12V / 2A 供电）
 
 <StepCarousel
   :steps="[
     {
-      tag: 'KICKPI K7 (RK3576)',
-      title: 'KICKPI K7（RK3576）接 Odin1 / Odin1 Lite',
-      summary: '顶部 3 个蓝色 USB 3.0 任选其一接 Odin1；ETH1 千兆网口接 Odin1 Lite 一分三航插线（ETH2 可连底盘/路由器）。传感器供电均为 DC 12V / 2A。',
-      image: '/images/ons2/wiring/wiring-rk3576-k7-zh.svg',
-      alt: 'KICKPI K7（RK3576）接 Odin1 与 Odin1 Lite 实机接线示意'
+      tag: 'RK3576',
+      title: 'RK3576 开发板接 Odin1',
+      summary: '顶部 3 个 USB 3.0 接口任选其一，用 USB 3.0 数据线直连 Odin1；航插供电端接 DC 12V / 2A 电源线。',
+      image: '/images/ons2/wiring/odin1-rk3576-zh.svg',
+      alt: 'RK3576 开发板接 Odin1 接线示意'
     },
     {
-      tag: 'KICKPI K8C (RK3588)',
-      title: 'KICKPI K8C（RK3588）接 Odin1 / Odin1 Lite',
-      summary: '接 Odin1 必须插右侧双层 USB-A 的下层蓝色 USB 3.0（勿插上层 USB 2.0）；接 Odin1 Lite 使用顶部千兆网口。传感器供电均为 DC 12V / 2A。',
-      image: '/images/ons2/wiring/wiring-rk3588-k8c-zh.svg',
-      alt: 'KICKPI K8C（RK3588）接 Odin1 与 Odin1 Lite 实机接线示意'
+      tag: 'RK3588',
+      title: 'RK3588 开发板接 Odin1',
+      summary: '必须插在右侧双层 USB-A 的下层 USB 3.0 接口（勿插上层 USB 2.0）；航插供电端接 DC 12V / 2A 电源线。',
+      image: '/images/ons2/wiring/odin1-rk3588-zh.svg',
+      alt: 'RK3588 开发板接 Odin1 接线示意'
     },
     {
-      tag: '达秒 Orin NX',
-      title: '达秒科技 Orin NX 载板接 Odin1 / Odin1 Lite',
-      summary: '左侧 Type-C 外接 5Gbps USB 3.0 拓展坞连 Odin1；右下方多 Pin 彩色直连网口线接 Odin1 Lite；右侧黄色 XT30 为载板供电。',
-      image: '/images/ons2/wiring/wiring-orin-nx-zh.svg',
-      alt: '达秒科技 Jetson Orin NX 载板接 Odin1 与 Odin1 Lite 实机接线示意'
+      tag: 'Orin NX',
+      title: 'Jetson Orin NX 载板接 Odin1',
+      summary: '左侧 Type-C 经支持 5Gbps 的 USB 3.0 拓展坞连接 Odin1，右侧 XT30 为载板供电；Odin1 航插端接 DC 12V / 2A 电源线。',
+      image: '/images/ons2/wiring/odin1-orin-nx-zh.svg',
+      alt: 'Jetson Orin NX 载板接 Odin1 接线示意'
     },
     {
-      tag: 'NUC 迷你主机',
-      title: 'NUC 机载电脑接 Odin1 / Odin1 Lite',
-      summary: '蓝色 USB 3.0 直连 Odin1，后置 LAN 口直连 Odin1 Lite 一分三航插线（前置另有 3×USB + Type-C 可扩接千兆 USB 网卡）。',
-      image: '/images/ons2/wiring/wiring-nuc-zh.svg',
-      alt: 'NUC 机载电脑接 Odin1 与 Odin1 Lite 实机接线示意'
+      tag: 'NUC',
+      title: 'NUC 迷你主机接 Odin1',
+      summary: '后置 USB 3.0 接口直连 Odin1（前置另有 3×USB + Type-C）；Odin1 航插端接 DC 12V / 2A 电源线。',
+      image: '/images/ons2/wiring/odin1-nuc-zh.svg',
+      alt: 'NUC 迷你主机接 Odin1 接线示意'
+    }
+  ]"
+/>
+
+#### 接 Odin1 Lite（网口数据 + DC 12V / 2A 供电）
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'RK3576',
+      title: 'RK3576 开发板接 Odin1 Lite',
+      summary: '一分三航插线的网线接入顶部千兆网口（ETH1），电源分支接 DC 12V / 2A 电源线，2-Pin 时间同步杜邦线默认悬空不接。',
+      image: '/images/ons2/wiring/odin1lite-rk3576-zh.svg',
+      alt: 'RK3576 开发板接 Odin1 Lite 接线示意'
+    },
+    {
+      tag: 'RK3588',
+      title: 'RK3588 开发板接 Odin1 Lite',
+      summary: '一分三航插线的网线接入顶部千兆网口（ETH2），电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
+      image: '/images/ons2/wiring/odin1lite-rk3588-zh.svg',
+      alt: 'RK3588 开发板接 Odin1 Lite 接线示意'
+    },
+    {
+      tag: 'Orin NX',
+      title: 'Jetson Orin NX 载板接 Odin1 Lite',
+      summary: '通过载板右下方网口线直连一分三航插线的网线，电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
+      image: '/images/ons2/wiring/odin1lite-orin-nx-zh.svg',
+      alt: 'Jetson Orin NX 载板接 Odin1 Lite 接线示意'
+    },
+    {
+      tag: 'NUC',
+      title: 'NUC 迷你主机接 Odin1 Lite',
+      summary: '一分三航插线的网线直连后置 LAN 网口，电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
+      image: '/images/ons2/wiring/odin1lite-nuc-zh.svg',
+      alt: 'NUC 迷你主机接 Odin1 Lite 接线示意'
     }
   ]"
 />

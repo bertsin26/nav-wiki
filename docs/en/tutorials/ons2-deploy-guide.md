@@ -24,37 +24,74 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 ### Hardware Wiring (Odin1 / Odin1 Lite)
 
-Select your onboard computer tab below, then follow **Option A (Odin1)** or **Option B (Odin1 Lite)** on the right:
+Pick your sensor section below and switch tabs for your onboard computer (both Odin1 and Odin1 Lite require **DC 12V / 2A** power):
+
+#### Connecting Odin1 (USB 3.0 Data + DC 12V / 2A Power)
 
 <StepCarousel
   :steps="[
     {
-      tag: 'KICKPI K7 (RK3576)',
-      title: 'KICKPI K7 (RK3576) — Odin1 / Odin1 Lite Wiring',
-      summary: 'Plug Odin1 into any of the 3 top blue USB 3.0 ports, or connect Odin1 Lite to ETH1 (ETH2 remains free for chassis/router). Both sensors require DC 12V / 2A.',
-      image: '/images/ons2/wiring/wiring-rk3576-k7-en.svg',
-      alt: 'KICKPI K7 (RK3576) Odin1 and Odin1 Lite wiring diagram'
+      tag: 'RK3576',
+      title: 'RK3576 Board — Odin1 Wiring',
+      summary: 'Plug the USB 3.0 data cable into any of the 3 top USB 3.0 ports, and power Odin1 via the DC 12V / 2A aviation power cable.',
+      image: '/images/ons2/wiring/odin1-rk3576-en.svg',
+      alt: 'RK3576 board Odin1 wiring diagram'
     },
     {
-      tag: 'KICKPI K8C (RK3588)',
-      title: 'KICKPI K8C (RK3588) — Odin1 / Odin1 Lite Wiring',
-      summary: 'Plug Odin1 into the lower blue USB 3.0 slot of the right dual-stacked USB-A port (never the upper USB 2.0), or connect Odin1 Lite to a top Gigabit LAN port. Both sensors require DC 12V / 2A.',
-      image: '/images/ons2/wiring/wiring-rk3588-k8c-en.svg',
-      alt: 'KICKPI K8C (RK3588) Odin1 and Odin1 Lite wiring diagram'
+      tag: 'RK3588',
+      title: 'RK3588 Board — Odin1 Wiring',
+      summary: 'Always use the lower USB 3.0 slot of the right dual-stacked USB-A port (never the upper USB 2.0), and power Odin1 via DC 12V / 2A.',
+      image: '/images/ons2/wiring/odin1-rk3588-en.svg',
+      alt: 'RK3588 board Odin1 wiring diagram'
     },
     {
-      tag: 'Damiao Orin NX',
-      title: 'Damiao Orin NX Carrier — Odin1 / Odin1 Lite Wiring',
-      summary: 'Use the left Type-C port via a 5Gbps USB 3.0 hub for Odin1, or the lower-right multi-pin RJ45 pigtail for Odin1 Lite; right yellow XT30 powers the carrier.',
-      image: '/images/ons2/wiring/wiring-orin-nx-en.svg',
-      alt: 'Damiao Jetson Orin NX carrier Odin1 and Odin1 Lite wiring diagram'
+      tag: 'Orin NX',
+      title: 'Jetson Orin NX Carrier — Odin1 Wiring',
+      summary: 'Connect Odin1 to the left Type-C port via a 5Gbps USB 3.0 hub, power the carrier via the right XT30 port, and power Odin1 via DC 12V / 2A.',
+      image: '/images/ons2/wiring/odin1-orin-nx-en.svg',
+      alt: 'Jetson Orin NX carrier Odin1 wiring diagram'
     },
     {
-      tag: 'NUC Mini PC',
-      title: 'NUC Mini PC — Odin1 / Odin1 Lite Wiring',
-      summary: 'Connect Odin1 directly to blue USB 3.0, or connect Odin1 Lite to the rear Gigabit LAN port (front panel adds 3×USB + Type-C for an extra USB GbE adapter if needed).',
-      image: '/images/ons2/wiring/wiring-nuc-en.svg',
-      alt: 'NUC mini PC Odin1 and Odin1 Lite wiring diagram'
+      tag: 'NUC',
+      title: 'NUC Mini PC — Odin1 Wiring',
+      summary: 'Connect Odin1 directly to a rear USB 3.0 port (front panel adds 3×USB + Type-C), and power Odin1 via DC 12V / 2A.',
+      image: '/images/ons2/wiring/odin1-nuc-en.svg',
+      alt: 'NUC mini PC Odin1 wiring diagram'
+    }
+  ]"
+/>
+
+#### Connecting Odin1 Lite (Ethernet Data + DC 12V / 2A Power)
+
+<StepCarousel
+  :steps="[
+    {
+      tag: 'RK3576',
+      title: 'RK3576 Board — Odin1 Lite Wiring',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH1, supply DC 12V / 2A to the power branch, and leave the 2-pin time-sync DuPont cable unconnected by default.',
+      image: '/images/ons2/wiring/odin1lite-rk3576-en.svg',
+      alt: 'RK3576 board Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'RK3588',
+      title: 'RK3588 Board — Odin1 Lite Wiring',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH2, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected by default.',
+      image: '/images/ons2/wiring/odin1lite-rk3588-en.svg',
+      alt: 'RK3588 board Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'Orin NX',
+      title: 'Jetson Orin NX Carrier — Odin1 Lite Wiring',
+      summary: 'Connect the Ethernet branch of the 3-way aviation cable to the lower-right Ethernet cable, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
+      image: '/images/ons2/wiring/odin1lite-orin-nx-en.svg',
+      alt: 'Jetson Orin NX carrier Odin1 Lite wiring diagram'
+    },
+    {
+      tag: 'NUC',
+      title: 'NUC Mini PC — Odin1 Lite Wiring',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable directly into the rear LAN port, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
+      image: '/images/ons2/wiring/odin1lite-nuc-en.svg',
+      alt: 'NUC mini PC Odin1 Lite wiring diagram'
     }
   ]"
 />
