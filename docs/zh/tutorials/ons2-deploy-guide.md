@@ -7,6 +7,8 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 
 > 零 ROS 2 源码编译，按 **装机 → 调参 → 建图导航 → OTA** 四步完成整车交付（`v0.3.0`）。
 
+> 机载电脑尚未安装系统时，先按 [开发板系统烧录教程](/zh/tutorials/board-system-flashing) 刷成 Ubuntu 24.04，再回到本页继续。
+
 ## 全流程总览
 
 <Figure src="/images/ons2/deploy-workflow-zh.svg" alt="ONS2 四步交付与运维闭环流程图" caption="ONS2 四步交付闭环：装机、调参、3D 导航、:18099 在线 OTA 与回滚。" :priority="true" />

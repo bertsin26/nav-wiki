@@ -7,6 +7,8 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 > Zero ROS 2 compilation. Follow 4 steps (**Install → Tune → Map & Navigate → OTA**) on ONS2 `v0.3.0`.
 
+> If the onboard computer has no system yet, follow the [Board OS Flashing Guide](/en/tutorials/board-system-flashing) to bring it to Ubuntu 24.04 first, then return to this page.
+
 ## Overview
 
 <Figure src="/images/ons2/deploy-workflow-en.svg" alt="ONS2 4-step deployment workflow" caption="End-to-end delivery loop: install, tune, 3D navigation, and :18099 signed OTA." :priority="true" />

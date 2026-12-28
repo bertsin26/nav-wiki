@@ -126,6 +126,24 @@ export const ons2Column: WikiColumnItem[] = [
 
 const ons2EntrySlugs = new Set(['odin-nav-stack2'])
 
+/**
+ * Hardware and OS column for board-level preparation that precedes ONS2
+ * deployment, such as flashing the onboard computer.
+ */
+export const hardwareColumn: WikiColumnItem[] = [
+  {
+    path: 'tutorials/board-system-flashing',
+    title: {
+      zh: '开发板系统烧录教程',
+      en: 'Board OS Flashing Guide'
+    },
+    summary: {
+      zh: '覆盖 Jetson Orin、瑞芯微 RK3588、x86 工控机与树莓派的镜像选择、进入烧录模式、写入与首次启动检查。',
+      en: 'Image selection, flash mode entry, writing, and first-boot checks for Jetson Orin, Rockchip RK3588, x86 industrial PCs, and Raspberry Pi.'
+    }
+  }
+]
+
 export const entries: WikiEntry[] = [
   {
     slug: 'odin-nav-stack2',
@@ -167,6 +185,13 @@ export function sidebar(locale: Locale) {
     {
       text: locale === 'zh' ? 'ONS2 专栏' : 'ONS2',
       items: ons2Column.map((item) => ({
+        text: item.title[locale],
+        link: `/${locale}/${item.path}`
+      }))
+    },
+    {
+      text: locale === 'zh' ? '硬件与系统' : 'Hardware & OS',
+      items: hardwareColumn.map((item) => ({
         text: item.title[locale],
         link: `/${locale}/${item.path}`
       }))
