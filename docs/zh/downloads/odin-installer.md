@@ -8,7 +8,7 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 > 在操作电脑（Windows / macOS / Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` / `amd64`）。
 
 <Figure
-  src="/images/ons2/installer-topology-zh.svg"
+  src="/images/ons2/installer-topology-zh.svg?v=4"
   alt="ONS2 一键安装向导在线与离线部署拓扑"
   caption="操作电脑通过局域网 SSH 部署机载电脑；在线模式由目标机拉取镜像，离线模式由主机直接流式推送镜像包。"
   :n="1"

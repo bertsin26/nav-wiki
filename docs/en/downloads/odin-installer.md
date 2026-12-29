@@ -8,7 +8,7 @@ description: Single-file graphical installer for Windows, macOS, and Linux, plus
 > Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
 
 <Figure
-  src="/images/ons2/installer-topology-en.svg"
+  src="/images/ons2/installer-topology-en.svg?v=4"
   alt="ONS2 one-click installer online and offline deployment topology"
   caption="The operator PC deploys to the onboard computer over LAN SSH; online mode pulls the image on the target, while offline mode streams it directly from the host."
   :n="1"

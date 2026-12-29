@@ -14,11 +14,11 @@ description: "Integrate a third-party or custom chassis with ONS2: install the v
 | **Officially supported chassis** (no custom bridge needed) | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, and **Dobot Lubot Mini**. After deploying with the matching official adaptation package, only verify body size and sensor pose in `/robot-tuner`. |
 | **Other third-party / custom bases** (wheeled / tracked / quadruped) | Follow the 4 steps on this page to install the vendor SDK, write the `/cmd_vel` bridge node, and complete the first-drive checks. |
 
-<Figure src="/images/ons2/chassis-adapt-flow-en.svg" alt="Four-step new chassis adaptation workflow" caption="Adaptation flow: verify vendor low-level control first, bridge standard /cmd_vel, then tune visually and complete the first-drive safety checks." :priority="true" />
+<Figure src="/images/ons2/chassis-adapt-flow-en.svg?v=2" alt="Four-step new chassis adaptation workflow" caption="Adaptation flow: verify vendor low-level control first, bridge standard /cmd_vel, then tune visually and complete the first-drive safety checks." :priority="true" />
 
 ## Step 1: Install Vendor SDK & Verify Base Motion
 
-<Figure src="/images/ons2/chassis-bridge-arch-en.svg" alt="ONS2 container, host bridge node, and robot chassis control architecture" caption="The ONS2 container emits standard /cmd_vel only; vendor SDKs and the chassis bridge run on the host. Coordinate convention: +X forward, +Y left, +Z counter-clockwise." />
+<Figure src="/images/ons2/chassis-bridge-arch-en.svg?v=2" alt="ONS2 container, host bridge node, and robot chassis control architecture" caption="The ONS2 container emits standard /cmd_vel only; vendor SDKs and the chassis bridge run on the host. Coordinate convention: +X forward, +Y left, +Z counter-clockwise." />
 
 - **Architecture split**: The ONS2 container runs with `--network=host` and handles perception, localization, planning, obstacle avoidance, and the web console. **Do not install the vendor SDK inside the container** — install the chassis SDK / driver directly on the onboard computer host.
 
