@@ -29,7 +29,7 @@ When the wizard reaches **Install Source & Chassis**, the default online install
 | `amd64` | x86 NUC / Industrial PC | `odin-stack-0.3.0-amd64.tar.zst` |
 
 ::: tip Download portal
-Open the [Manifold Tech version management and download portal](https://version.manifoldtech.cn/download/od?lang=en), then download the `.tar.zst` package for the matching architecture from the ONS2 navigation stack image area. Direct offline archive links will be updated on this page shortly.
+Open the [Manifold Tech version management and download portal](https://version.manifoldtech.cn/download/ons2?lang=en), then download the `.tar.zst` package for the matching architecture from the ONS2 navigation stack image area. Direct offline archive links will be updated on this page shortly.
 :::
 
 <Figure

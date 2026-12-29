@@ -168,19 +168,19 @@ export const entries: WikiEntry[] = [
     }
   },
   {
-    slug: 'sru-odin',
-    title: { zh: 'SRU-Odin', en: 'SRU-Odin' },
-    summary: {
-      zh: '单 Odin1 替代 ZED-X 深度与 DLIO 里程计，将 ETH RSL SRU 端到端无地图强化学习导航部署到 Unitree Go2。',
-      en: 'One Odin1 replaces ZED-X depth and DLIO odometry to deploy ETH RSL SRU end-to-end mapless RL navigation on Unitree Go2.'
-    }
-  },
-  {
     slug: 'mt-real2sim-tutorial',
     title: { zh: 'MT-Real2Sim-Tutorial', en: 'MT-Real2Sim-Tutorial' },
     summary: {
       zh: '基于 Isaac Sim 6.2（3DGS）与 ROS 2 Jazzy 的 Real2Sim 仿真平台（v0.2.1）：一键安装与网页端一键操控，一套核心覆盖 ONS2 移动导航与 Fast-RUA 桌面操作。',
       en: 'Isaac Sim 6.2 (3DGS) and ROS 2 Jazzy Real2Sim simulator (v0.2.1): 1-click browser setup and Web Console covering ONS2 mobile navigation and Fast-RUA tabletop manipulation.'
+    }
+  },
+  {
+    slug: 'sru-odin',
+    title: { zh: 'SRU-Odin', en: 'SRU-Odin' },
+    summary: {
+      zh: '单 Odin1 替代 ZED-X 深度与 DLIO 里程计，将 ETH RSL SRU 端到端无地图强化学习导航部署到 Unitree Go2。',
+      en: 'One Odin1 replaces ZED-X depth and DLIO odometry to deploy ETH RSL SRU end-to-end mapless RL navigation on Unitree Go2.'
     }
   },
   {

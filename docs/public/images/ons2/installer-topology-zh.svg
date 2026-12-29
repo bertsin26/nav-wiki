@@ -1,69 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" width="1160" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 300" width="1120" height="300">
   <defs>
-    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M1 1.8 L10.8 6 L1 10.2 L3 6 Z" fill="#3a3f45"/>
     </marker>
-    <marker id="arrBlue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M1 1.8 L10.8 6 L1 10.2 L3 6 Z" fill="#1d4ed8"/>
-    </marker>
     <style>
-      .h  { font: 700 14.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #111827; }
-      .b  { font: 600 13px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
-      .s  { font: 400 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
-      .ss { font: 400 10.8px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
-      .hi { font: 600 11px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1d4ed8; }
-      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2937; }
-      .card { fill: #ffffff; stroke: #9ca3ac; stroke-width: 1.3; }
-      .rec  { fill: #f8fafc; stroke: #1d4ed8; stroke-width: 1.8; }
-      .soft { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.5; }
-      .ln   { fill: none; stroke: #3a3f45; stroke-width: 1.7; }
-      .lna  { fill: none; stroke: #3a3f45; stroke-width: 1.7; marker-end: url(#arr); }
-      .dashblue { fill: none; stroke: #1d4ed8; stroke-width: 1.8; stroke-dasharray: 6 5; marker-end: url(#arrBlue); }
+      .title { font: 700 14.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #111827; }
+      .h     { font: 700 13.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #111827; }
+      .b     { font: 600 12.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
+      .s     { font: 400 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
+      .ss    { font: 400 11px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
+      .blue  { font: 600 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1d4ed8; }
+      .ln    { fill: none; stroke: #3a3f45; stroke-width: 1.5; }
+      .lna   { fill: none; stroke: #3a3f45; stroke-width: 1.5; marker-end: url(#arr); }
+      .dash  { fill: none; stroke: #9ca3ac; stroke-width: 1.4; stroke-dasharray: 4 4; }
     </style>
   </defs>
-  <rect width="1160" height="320" fill="#ffffff"/>
-  <rect x="250" y="10" width="660" height="30" rx="15" fill="#dbeafe"/>
-  <text x="580" y="30" text-anchor="middle" class="hi">部署拓扑：操作电脑通过局域网 SSH 将 ONS2 安装到机载电脑</text>
+  <rect width="1120" height="300" fill="#ffffff"/>
 
-  <rect x="32" y="56" width="350" height="242" rx="3" class="rec"/>
-  <text x="52" y="84" class="h">操作电脑（主机 / 引导端）</text>
-  <rect x="58" y="105" width="80" height="52" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.4"/>
-  <rect x="65" y="112" width="66" height="37" rx="2" fill="#ffffff" stroke="#9ca3ac" stroke-width="1"/>
-  <circle cx="98" cy="130" r="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
-  <path d="M50 160 L146 160 L154 170 L42 170 Z" fill="#f8fafc" stroke="#111827" stroke-width="1.3"/>
-  <text x="158" y="119" class="b">一键安装向导</text>
-  <text x="158" y="141" class="s">扫描 · 体检 · 部署</text>
-  <text x="52" y="184" class="s">支持主机系统</text>
-  <rect x="52" y="193" width="310" height="42" rx="21" fill="#ffffff" stroke="#9ca3ac" stroke-width="1.1"/>
-  <text x="207" y="211" text-anchor="middle" class="ss">Windows x64 · macOS (Intel / Apple Silicon)</text>
-  <text x="207" y="228" text-anchor="middle" class="ss">Linux (x64 / ARM64)</text>
-  <text x="52" y="257" class="hi">可选：预存离线镜像包</text>
-  <text x="52" y="279" class="mono">odin-stack-0.3.0-*.tar.zst</text>
+  <!-- Title -->
+  <text x="560" y="24" text-anchor="middle" class="title">一键安装与运行拓扑</text>
 
-  <text x="580" y="82" text-anchor="middle" class="b">局域网 / 网线 SSH</text>
-  <text x="580" y="109" text-anchor="middle" class="hi">在线模式 / Online</text>
-  <text x="580" y="128" text-anchor="middle" class="ss">机载电脑联网拉取镜像</text>
-  <line x1="392" y1="151" x2="768" y2="151" class="lna"/>
-  <text x="580" y="194" text-anchor="middle" class="hi">离线模式（免外网） / Offline</text>
-  <text x="580" y="213" text-anchor="middle" class="ss">主机流式推送 .tar.zst</text>
-  <line x1="392" y1="236" x2="768" y2="236" class="dashblue"/>
-  <text x="580" y="270" text-anchor="middle" class="ss">两种模式最终都在目标端启动同一套 ONS2 Docker 栈</text>
+  <!-- Cloud Portal -->
+  <circle cx="100" cy="70" r="38" fill="#f8fafc" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M 88 82 a 14 14 0 0 1 2 -26 a 18 18 0 0 1 34 -6 a 15 15 0 0 1 -8 32 z" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="100" y="126" text-anchor="middle" class="ss">版本管理云端</text>
 
-  <rect x="778" y="56" width="350" height="242" rx="3" class="card"/>
-  <text x="798" y="84" class="h">机载电脑（目标端）</text>
-  <rect x="804" y="104" width="74" height="52" rx="5" fill="#f8fafc" stroke="#111827" stroke-width="1.4"/>
-  <rect x="824" y="118" width="30" height="24" rx="2" fill="#ffffff" stroke="#3a3f45" stroke-width="1.2"/>
-  <path d="M812 110 v-8 M824 110 v-8 M836 110 v-8 M848 110 v-8 M860 110 v-8" class="ln"/>
-  <path d="M812 150 v8 M824 150 v8 M836 150 v8 M848 150 v8 M860 150 v8" class="ln"/>
-  <circle cx="812" cy="148" r="2.5" fill="#1d4ed8"/>
-  <text x="894" y="119" class="b">ONS2 Docker 导航栈</text>
-  <text x="894" y="141" class="s">容器化部署与验收</text>
-  <rect x="798" y="166" width="310" height="26" rx="13" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
-  <text x="953" y="184" text-anchor="middle" class="hi">Ubuntu Linux (22.04 / 24.04)</text>
-  <text x="798" y="216" class="s">ARM64 (Jetson / RK3588 / RK3576)</text>
-  <text x="798" y="238" class="s">AMD64 (NUC / 工控机)</text>
-  <rect x="798" y="254" width="150" height="26" rx="13" fill="#ffffff" stroke="#9ca3ac" stroke-width="1.1"/>
-  <text x="873" y="272" text-anchor="middle" class="ss">Web Console :18090</text>
-  <rect x="958" y="254" width="140" height="26" rx="13" fill="#ffffff" stroke="#9ca3ac" stroke-width="1.1"/>
-  <text x="1028" y="272" text-anchor="middle" class="ss">OTA :18099</text>
+  <!-- Dotted link: Cloud to Operator PC -->
+  <path d="M 100 110 L 100 172" class="dash" marker-end="url(#arr)"/>
+
+  <!-- Operator PC (Laptop) -->
+  <rect x="62" y="180" width="76" height="50" rx="4" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <rect x="70" y="188" width="60" height="34" fill="#f8fafc" stroke="none"/>
+  <path d="M 52 236 L 148 236 L 142 228 L 58 228 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="100" y="262" text-anchor="middle" class="h">操作电脑</text>
+  <text x="100" y="282" text-anchor="middle" class="s">一键安装向导</text>
+
+  <!-- Link 1: Operator PC to Onboard Computer -->
+  <path d="M 150 208 L 278 208" class="lna"/>
+  <text x="214" y="176" text-anchor="middle" class="b">局域网 SSH</text>
+  <text x="214" y="196" text-anchor="middle" class="blue">在线</text>
+  <text x="214" y="236" text-anchor="middle" class="blue">离线</text>
+
+  <!-- Onboard Computer (Mini PC) -->
+  <rect x="282" y="176" width="92" height="58" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <rect x="292" y="202" width="16" height="12" rx="1" fill="#f8fafc" stroke="#111827" stroke-width="1.2"/>
+  <rect x="314" y="202" width="16" height="12" rx="1" fill="#f8fafc" stroke="#111827" stroke-width="1.2"/>
+  <rect x="336" y="202" width="28" height="12" rx="1" fill="#f8fafc" stroke="#111827" stroke-width="1.2"/>
+  <text x="328" y="262" text-anchor="middle" class="h">机载电脑</text>
+  <text x="328" y="282" text-anchor="middle" class="s">Ubuntu Linux</text>
+  <text x="328" y="162" text-anchor="middle" class="hi" style="font-weight:700; fill:#111827;">ONS2</text>
+
+  <!-- Link 2: Onboard Computer to Odin1 -->
+  <path d="M 378 208 L 506 208" class="lna"/>
+  <text x="442" y="194" text-anchor="middle" class="ss">USB 3.0 / 千兆网口</text>
+
+  <!-- Odin1 / Odin1 Lite Sensor -->
+  <rect x="510" y="176" width="86" height="58" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <circle cx="553" cy="205" r="12" fill="#f8fafc" stroke="#111827" stroke-width="1.6"/>
+  <circle cx="553" cy="205" r="4.5" fill="#1d4ed8"/>
+  <text x="553" y="262" text-anchor="middle" class="h">Odin1 / Odin1 Lite</text>
+
+  <!-- Link 3: Odin1 to Robot -->
+  <path d="M 600 208 L 726 208" class="lna"/>
+  <text x="663" y="194" text-anchor="middle" class="ss">UART / UDP / CAN</text>
+
+  <!-- Robot Chassis -->
+  <rect x="742" y="184" width="86" height="42" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
+  <circle cx="758" cy="230" r="7" fill="#ffffff" stroke="#111827" stroke-width="1.7"/>
+  <circle cx="812" cy="230" r="7" fill="#ffffff" stroke="#111827" stroke-width="1.7"/>
+  <circle cx="785" cy="205" r="3.5" fill="#1d4ed8"/>
+  <text x="785" y="262" text-anchor="middle" class="h">机器人底盘</text>
 </svg>

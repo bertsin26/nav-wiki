@@ -29,7 +29,7 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 | `amd64` | x86 NUC / Industrial PC（工控机） | `odin-stack-0.3.0-amd64.tar.zst` |
 
 ::: tip 下载入口
-请先打开 [留形科技版本管理与下载中心](https://version.manifoldtech.cn/download/od?lang=zh)，进入 ONS2 导航栈镜像包区域下载对应架构的 `.tar.zst`；离线镜像包的直链稍后也会同步更新到本页。
+请先打开 [留形科技版本管理与下载中心](https://version.manifoldtech.cn/download/ons2?lang=zh)，进入 ONS2 导航栈镜像包区域下载对应架构的 `.tar.zst`；离线镜像包的直链稍后也会同步更新到本页。
 :::
 
 <Figure

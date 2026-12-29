@@ -22,10 +22,13 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 | 底盘控制 | 官方已提供适配：宇树系列（Go2、AS2、AS2W）、璇玑系列（SW01）、松灵系列（Scout Mini）、越疆 Lubot Mini；另支持通用 `/cmd_vel` 自定义底盘 | 其它底盘请按 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation) 安装 SDK 并接入 `/cmd_vel` |
 | 网络与端口 | 操作电脑与机载电脑同局域网，开放 SSH `22` | 控制台 `:18090` · OTA `:18099` |
 
-::: warning Odin1 Lite + x86 机载电脑暂无重定位功能
-当前版本中，**Odin1 Lite** 雷达搭配 **x86 架构（amd64）机载电脑**时**没有重定位功能**，依赖重定位的能力（例如在已建地图中定位并执行有图 3D 巡检）不可用。需要重定位时请改用 `arm64`（aarch64）机载电脑或标准版 Odin1。
+::: warning Odin1 Lite 的回环与重定位依赖上位机架构
+**Odin1 Lite（O1L）** 的回环与重定位算法在上位机（机载电脑）运行，因此依赖机载电脑架构，目前支持 **Odin NX**、**Orin AGX**、**Jetson Thor**、**瑞芯微 RK3588** 与**部分 x86 架构芯片**。O1 Lite 的重定位算法库下载脚本将更新到云端版本管理系统固定链接：[下载 O1 Lite 算法库脚本](https://version.manifoldtech.cn/download/odinalgodownloadscript?lang=zh)。
 :::
 
+### Odin1 Lite 固件升级与快速检测
+
+将 O1L 插入机载电脑后，可以在浏览器中打开 Dashboard 网页 `http://<设备IP>:8080`（默认出厂 IP 见机身标签或手册）核对并升级固件，快速检查点云与里程计输出是否正常。
 ### 硬件接线示意（Odin1 / Odin1 Lite）
 
 按所持传感器选择下方对应分组，再按机载电脑切换标签查看接线（Odin1 与 Odin1 Lite 供电均为 **DC 12V / 2A**）：

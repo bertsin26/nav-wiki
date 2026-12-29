@@ -22,10 +22,13 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 | Chassis | Officially supported: Unitree series (Go2, AS2, AS2W), Xuanji series (SW01), AgileX series (Scout Mini), Dobot Lubot Mini; plus generic `/cmd_vel` custom bases | For other bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
 
-::: warning No relocalization with Odin1 Lite on x86 onboard computers
-In the current release, an **Odin1 Lite** sensor paired with an **x86 (amd64) onboard computer** has **no relocalization**, so capabilities that depend on it (for example localizing inside a pre-built map for Mapped 3D patrol) are unavailable. Use an `arm64` (aarch64) onboard computer or the standard Odin1 when relocalization is required.
+::: warning Odin1 Lite loop closure and relocalization depend on the host architecture
+Loop closure and relocalization for **Odin1 Lite (O1L)** run on the host (onboard computer), so compatibility depends on the onboard-computer architecture. Currently supported are **Odin NX**, **Orin AGX**, **Jetson Thor**, **Rockchip RK3588**, and **some x86 processors**. The O1 Lite relocalization algorithm download script will be updated at the fixed cloud version management link: [Download O1 Lite algorithm script](https://version.manifoldtech.cn/download/odinalgodownloadscript?lang=en).
 :::
 
+### Odin1 Lite Firmware Upgrade & Quick Health Check
+
+After plugging O1L into the onboard computer, open the Dashboard in your browser at `http://<device IP>:8080` (see the factory-default IP on the device label or manual) to verify and upgrade the firmware, and quickly confirm that point-cloud and odometry outputs are working.
 ### Hardware Wiring (Odin1 / Odin1 Lite)
 
 Pick your sensor section below and switch tabs for your onboard computer (both Odin1 and Odin1 Lite require **DC 12V / 2A** power):
