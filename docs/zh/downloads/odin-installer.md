@@ -1,11 +1,11 @@
 ---
-title: ONS2一键安装程序
-description: Windows / macOS / Linux 五端单文件图形安装向导下载与离线镜像包说明。
+title: 安装包下载链接
+description: Windows、macOS 与 Linux 五端单文件图形安装向导下载与离线镜像包说明。
 ---
 
-# ONS2一键安装程序
+# 安装包下载链接
 
-> 在操作电脑（Windows / macOS / Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` / `amd64`）。
+> 在操作电脑（Windows、macOS 与 Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` 或 `amd64`）。
 
 <Figure
   src="/images/ons2/installer-topology-zh.svg?v=4"
@@ -15,18 +15,18 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
   :priority="true"
 />
 
-## 下载一键安装向导
+## 下载安装向导
 
 <InstallerDownloads />
 
-## 下载离线导航栈镜像包（机载电脑无外网时使用）
+## 下载导航安装包（离线）
 
 运行安装向导到 **「安装来源与底盘配置」** 时，默认在线安装要求 Linux 机载电脑可以访问互联网并自行拉取导航栈镜像。如果机载电脑不能访问外网，请先在 **操作电脑** 上下载与目标架构匹配的 `.tar.zst` 镜像包，再在向导中选择 **「离线安装包（机载电脑免外网）」**。
 
 | 机载电脑架构 | 典型设备 | 离线镜像包 |
 | --- | --- | --- |
-| `arm64` | Jetson Orin / RK3588 / RK3576 / Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
-| `amd64` | x86 NUC / Industrial PC（工控机） | `odin-stack-0.3.0-amd64.tar.zst` |
+| `arm64` | Jetson Orin、RK3588、RK3576 或 Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
+| `amd64` | x86 NUC 或 Industrial PC（工控机） | `odin-stack-0.3.0-amd64.tar.zst` |
 
 ::: tip 下载入口
 请先打开 [留形科技版本管理与下载中心](https://version.manifoldtech.cn/download/ons2?lang=zh)，进入 ONS2 导航栈镜像包区域下载对应架构的 `.tar.zst`；离线镜像包的直链稍后也会同步更新到本页。
@@ -46,11 +46,11 @@ description: Windows / macOS / Linux 五端单文件图形安装向导下载与�
 ## 运行方法
 
 - **Windows**：下载 `.exe` 后直接双击，浏览器自动打开安装向导（如遇 SmartScreen 点「更多信息 → 仍要运行」）。
-- **macOS / Linux**：终端赋权并运行：
+- **macOS 与 Linux**：终端赋权并运行：
 
 ```bash
 chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> 完整的 1:15 实操视频、安装后调参、上传地图与 OTA 升级步骤见 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。
+> 完整的 1:15 实操视频、安装后调参、上传地图与 OTA 升级步骤见 [安装教程详细版](/zh/tutorials/ons2-deploy-guide)。

@@ -5,7 +5,7 @@ description: Flashing guide for ONS2 onboard computers, covering image selection
 
 # Board OS Flashing Guide
 
-> The goal is to bring the onboard computer to **Ubuntu 24.04**, then continue with the [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
+> The goal is to bring the onboard computer to **Ubuntu 24.04**, then continue with the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
 
 ## Before You Start
 
@@ -297,7 +297,7 @@ The principle is the same: use the vendor-supplied Ubuntu 24.04 arm64 image and 
 
 ## Post-Flash Checks & Finding the Board IP
 
-After first boot finishes, connect the board to your network, find its exact IP address, and verify system resources before launching the [ONS2 One-Click Installer](/en/downloads/odin-installer).
+After first boot finishes, connect the board to your network, find its exact IP address, and verify system resources before launching the [Installer & Image Downloads](/en/downloads/odin-installer).
 
 ### 1. Connect to Network & Find the Exact IP (Headless Friendly)
 
@@ -353,7 +353,7 @@ On a busy LAN where the installer discovers many hosts, use one of the two metho
     adb shell "passwd <user>"
     ```
 
-  - **Verify SSH port `22` is listening**: Run `ss -tlnp | grep :22` (or `adb shell "ss -tlnp | grep :22"`), test `ssh <user>@<board-ip>` from your PC, then enter the IP, username, and password in the [ONS2 One-Click Installer](/en/downloads/odin-installer).
+  - **Verify SSH port `22` is listening**: Run `ss -tlnp | grep :22` (or `adb shell "ss -tlnp | grep :22"`), test `ssh <user>@<board-ip>` from your PC, then enter the IP, username, and password in the [Installer & Image Downloads](/en/downloads/odin-installer).
 
 ### 2. Verify OS Release, Architecture & Resources
 
@@ -388,7 +388,7 @@ Log in (or run via `adb shell`) and verify:
 
    If `overlay` is absent, or `CONFIG_BPF_SYSCALL` / `CONFIG_CGROUP_BPF` is not `=y`, switch to a Docker+BPF-enabled image or flash a matching `boot.img` (see Troubleshooting below). If the vendor does not provide one, follow the [GitHub · AI-assisted kernel rebuild guide (copy-paste prompt + 5 guardrails)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) and let an AI assistant rebuild and verify the kernel.
 
-5. Once these checks pass, continue with the [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
+5. Once these checks pass, continue with the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
 
 ## Troubleshooting
 

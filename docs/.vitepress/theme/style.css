@@ -1884,3 +1884,140 @@
 .vp-doc img:not([data-no-zoom]) {
   cursor: zoom-in;
 }
+
+/* ------------------------------------------------------------------ *
+ * Larger desktop navigation controls and wider reading measure
+ * ------------------------------------------------------------------ */
+
+@media (min-width: 768px) {
+  :root {
+    --vp-nav-height: 70px;
+    --vp-layout-max-width: 1680px;
+  }
+
+  .VPNavBarTitle .title {
+    column-gap: 12px;
+    font-size: 18px;
+  }
+
+  .VPNavBar.has-sidebar .VPNavBarTitle .title {
+    column-gap: 10px;
+    font-size: 15.5px;
+  }
+
+  .brand-logo {
+    width: 33px;
+    height: 33px;
+  }
+
+  .VPNavBarSearch {
+    width: 240px;
+  }
+
+  .DocSearch-Button {
+    height: 40px;
+    font-size: 14.5px;
+  }
+
+  .DocSearch-Button .DocSearch-Search-Icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .DocSearch-Button .DocSearch-Button-Placeholder {
+    font-size: 14.5px;
+  }
+
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPFlyout > .button {
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  .VPNavBarTranslations .option-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .VPNavBarAppearance .VPSwitchAppearance {
+    transform: scale(1.15);
+    transform-origin: center;
+  }
+
+  .dw-nav-btn {
+    margin-left: 18px;
+    padding: 7px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPDoc {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .VPDoc .aside {
+    max-width: 224px;
+    padding-left: 24px;
+  }
+
+  .VPDoc .aside-container {
+    width: 200px;
+  }
+
+  .VPDoc .content {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 940px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .VPNavBarTitle .title {
+    font-size: 16px;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Quick-start placeholder for the forthcoming console walkthrough video. */
+.quickstart-video-placeholder {
+  margin: 20px 0 24px;
+  padding: 22px 24px;
+  border: 1.5px dashed var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.quickstart-video-placeholder__badge {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.quickstart-video-placeholder__title {
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.quickstart-video-placeholder p {
+  margin: 8px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 14.5px;
+}

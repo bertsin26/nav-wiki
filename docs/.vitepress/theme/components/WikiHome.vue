@@ -55,8 +55,9 @@ const tracks = computed(() => [
     desc: isZh.value ? '拿到新机载电脑，4 步完成装机与调参。' : 'Fresh onboard PC to 3D navigation in 4 steps.',
     links: [
       { label: isZh.value ? '快速了解 ONS2（能做什么与选型）' : 'ONS2 Quick Overview (Capabilities)', href: to('/tutorials/ons2-overview'), primary: true },
-      { label: isZh.value ? 'ONS2 从 0 部署使用教程' : 'ONS2 Deployment Guide', href: to('/tutorials/ons2-deploy-guide') },
-      { label: isZh.value ? '下载五端一键安装程序' : 'Download 5-OS Installer', href: to('/downloads/odin-installer') },
+      { label: isZh.value ? '快速安装和使用' : 'Quick Install & Start', href: to('/tutorials/ons2-quick-start') },
+      { label: isZh.value ? '安装教程详细版' : 'Detailed Installation Guide', href: to('/tutorials/ons2-deploy-guide') },
+      { label: isZh.value ? '安装包下载链接' : 'Installer & Image Downloads', href: to('/downloads/odin-installer') },
       {
         label: isZh.value ? '可视化机器人调参 (/robot-tuner)' : 'Visual Robot Tuner (/robot-tuner)',
         href: to(isZh.value ? '/tutorials/ons2-deploy-guide#第-3-步可视化调参' : '/tutorials/ons2-deploy-guide#step-3-visual-tuning')
@@ -68,7 +69,7 @@ const tracks = computed(() => [
     title: isZh.value ? '日常操控与运维' : 'Operate & Maintain',
     desc: isZh.value ? '巡检打点、语音指令、遥控与在线 OTA。' : 'Patrol, voice commands, teleop, and OTA.',
     links: [
-      { label: isZh.value ? 'ONS2 控制台使用教程' : 'ONS2 Console Guide', href: to('/tutorials/ons2-web-console'), primary: true },
+      { label: isZh.value ? '导航使用教程' : 'Navigation Usage Guide', href: to('/tutorials/ons2-web-console'), primary: true },
       {
         label: isZh.value ? '在线签名 OTA 升级与一键回滚' : 'Signed OTA & Rollback',
         href: to(isZh.value ? '/tutorials/ons2-deploy-guide#第-5-步后续更新与一键回滚' : '/tutorials/ons2-deploy-guide#step-5-ota-updates-and-rollback')
@@ -96,7 +97,7 @@ const tracks = computed(() => [
 const highlights: HighlightCard[] = [
   {
     id: 'h-installer',
-    title: { zh: 'ONS2 一键装机与环境体检', en: 'ONS2 One-Click Installer' },
+    title: { zh: '安装包下载链接', en: 'Installer & Image Downloads' },
     meta: { zh: 'ONS2 专栏 · 图形化安装向导', en: 'ONS2 · Graphical Wizard' },
     image: {
       zh: '/images/ons2/installer-connect.webp',
@@ -165,11 +166,11 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
           }}
         </p>
         <div class="nw-hero__actions">
-          <a class="nw-btn nw-btn--primary" :href="to('/tutorials/ons2-deploy-guide')">
-            {{ isZh ? 'ONS2 部署教程' : 'ONS2 Setup Guide' }}
+          <a class="nw-btn nw-btn--primary" :href="to('/tutorials/ons2-quick-start')">
+            {{ isZh ? '快速安装导航' : 'Quick Install Guide' }}
           </a>
-          <a class="nw-btn nw-btn--secondary" :href="to('/guide/')">
-            {{ isZh ? '阅读提示与目录' : 'Reading Guide' }}
+          <a class="nw-btn nw-btn--secondary" :href="to('/downloads/odin-installer')">
+            {{ isZh ? '安装包下载链接' : 'Download Links' }}
           </a>
         </div>
       </div>

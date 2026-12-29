@@ -1,9 +1,9 @@
 ---
-title: ONS2 Deployment & Setup Guide
+title: Detailed Installation Guide
 description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning, 3D mapping, and signed OTA updates.
 ---
 
-# ONS2 Deployment & Setup Guide
+# Detailed Installation Guide
 
 > Zero ROS 2 compilation. Follow 4 steps (**Install → Tune → Map & Navigate → OTA**) on ONS2 `v0.3.0`.
 
@@ -17,7 +17,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 
 | Check | Requirement | Note |
 | --- | --- | --- |
-| Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
+| Onboard PC | **Odin1**: `Ubuntu 24.04` · at least **2 GB RAM** · at least **15 GB storage**<br>**Odin1 Lite**: `Ubuntu 24.04` · **4 GB RAM or more** · at least **15 GB storage** | Odin1 Lite runs relocalization on the onboard computer, so memory use grows with relocalization map size; supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
 | Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V / 2A`; leave O1L DuPont sync unconnected |
 | Chassis | Officially supported: Unitree series (Go2, AS2, AS2W), Xuanji series (SW01), AgileX series (Scout Mini), Dobot Lubot Mini; plus generic `/cmd_vel` custom bases | For other bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
@@ -111,7 +111,7 @@ Pick your sensor section below and switch tabs for your onboard computer (both O
 
 ## Step 2: One-Click Graphical Setup
 
-Download the single-file wizard from [ONS2 One-Click Installer](/en/downloads/odin-installer) (or directly via the [Manifold Tech Download Center](https://version.manifoldtech.cn/download/od?lang=en)), launch it as shown below, and follow the browser flow:
+Download the single-file wizard from [Installer & Image Downloads](/en/downloads/odin-installer) (or directly via the [Manifold Tech Download Center](https://version.manifoldtech.cn/download/od?lang=en)), launch it as shown below, and follow the browser flow:
 
 ### Launching the Installer
 
@@ -158,7 +158,7 @@ chmod +x ./odin-installer-*
 />
 
 ::: tip Onboard computer offline?
-First download the matching `.tar.zst` offline image onto your operator PC from the [ONS2 One-Click Installer](/en/downloads/odin-installer) page, then choose offline installation in the wizard.
+First download the matching `.tar.zst` offline image onto your operator PC from the [Installer & Image Downloads](/en/downloads/odin-installer) page, then choose offline installation in the wizard.
 :::
 
 ::: warning Do Not Power Off During Installation
@@ -209,9 +209,9 @@ Return to `http://<robot-ip>:18090` — **right after installation, ONS2 default
 - **Two post-processing tools**: Projects from either device can be processed with **[MindCloudX AI (XAI)](https://mindcloudx.ai/)** (**recommended**, browser-based with no local GPU and 300 free daily credits, direct `.pcd` + `.bin` download) or **MindCloud Studio** (local offline alternative).
 - **Full guide & relocalization tip**: When starting Mapped mode, park within **~1 m and ±10°** of the original scan path in a feature-rich area. See **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)** (and the [full illustrated GitHub guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)).
 
-<Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 3D Console" caption="See the ONS2 Console Guide for full controls." />
+<Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 3D Console" caption="See the Navigation Usage Guide for full controls." />
 
-> Next: using a custom chassis? Follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) first; otherwise head straight to the [ONS2 Console Guide](/en/tutorials/ons2-web-console), then the [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) when ready for mapped patrol.
+> Next: using a custom chassis? Follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) first; otherwise head straight to the [Navigation Usage Guide](/en/tutorials/ons2-web-console), then the [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) when ready for mapped patrol.
 
 ## Step 5: OTA Updates & Rollback
 

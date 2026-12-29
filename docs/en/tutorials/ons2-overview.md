@@ -31,7 +31,7 @@ Once mounted on a robot, ONS2 provides 7 out-of-the-box capabilities without wri
 | Layer | Supported hardware | Key integration notes |
 | --- | --- | --- |
 | **Sensor** | **Odin1** (USB 3.0)<br>**Odin1 Lite** (Gigabit Ethernet) | Both require **DC 12V / 2A** power. Plug Odin1 into a motherboard blue USB 3.0 port (5000 Mbps); connect Odin1 Lite via the 3-way aviation Ethernet cable (leave the 2-pin time-sync DuPont cable unconnected by default). |
-| **Onboard Computer** | **RK3576 / RK3588 Boards**<br>**Jetson Orin NX Carrier**<br>**x86 NUC Mini PC** | Requires **Ubuntu 24.04** (`arm64` or `amd64`), ≥ 2 GB RAM, and ≥ 15 GB free storage. |
+| **Onboard Computer** | **RK3576 / RK3588 Boards**<br>**Jetson Orin NX Carrier**<br>**x86 NUC Mini PC** | **Odin1**: `Ubuntu 24.04`, at least **2 GB RAM**, and at least **15 GB** free storage.<br>**Odin1 Lite**: `Ubuntu 24.04`, **4 GB RAM or more**, and at least **15 GB** free storage; Lite runs relocalization on the onboard computer, so larger maps require more memory. |
 | **Robot Chassis** | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, **Dobot Lubot Mini**<br>**Generic `/cmd_vel` custom bases** (wheeled / tracked / quadruped) | Switch chassis and strafe limits directly in `/robot-tuner`; see the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) for custom bases. **Need another robot model? Let us know via [GitHub Issues](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/issues).** |
 
 ## Before You Start: Hardware Checklist
@@ -45,15 +45,22 @@ Verify you have these items ready before starting installation:
 
 ## Reading Roadmap
 
-Follow the **ONS2** sidebar from top to bottom to go from unboxing to autonomous navigation in 7 steps:
+### Beginner Quick Start
 
-1. **Board OS Flashing Guide** → If Ubuntu 24.04 is not installed yet, start with the [Board OS Flashing Guide](/en/tutorials/board-system-flashing) (includes PC flashing diagrams and step sequences for all 4 board families).
-2. **ONS2 One-Click Installer** → Grab the single-file graphical installer on [ONS2 One-Click Installer](/en/downloads/odin-installer).
-3. **ONS2 Deployment & Setup Guide** → Follow the [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide) for Odin1 / Odin1 Lite wiring diagrams, 6-step installation, and visual robot sizing/pose tuning in `/robot-tuner`.
-4. **New Chassis Adaptation Guide (required for non-pre-integrated bases)** → For third-party or custom bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) to install the vendor SDK, bridge `/cmd_vel`, and complete First-Use Check.
-5. **ONS2 Console Guide (default Mapless 3D first run, teleop, and patrol)** → Use the [ONS2 Console Guide](/en/tutorials/ons2-web-console) for patrol routes, voice commands, teleop, and diagnostics; handle future upgrades via `:18099`.
-6. **Map Capture & Export Guide (Mapped 3D patrol for fixed sites)** → Follow the [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) to scan with Q9000 or Odin devices and export `.pcd` + `.bin` maps via **MindCloudX AI (XAI)** (recommended) or MindCloud Studio, then switch to Mapped 3D Patrol.
-7. **More advanced GitHub docs** → For custom bases, parameter tuning, and voice model setup, see upstream GitHub guides: [Integrate Your Robot](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md) · [Parameter Tuning](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.md) · [Voice Model Deployment](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/voice_model_deployment.md).
+New to ONS2? Follow these 3 steps first:
+
+1. **[Installer & Image Downloads](/en/downloads/odin-installer)** → Download the installer wizard for your operator computer; if the onboard computer is offline, also download the offline navigation package.
+2. **[Quick Install & Start](/en/tutorials/ons2-quick-start)** → Launch the wizard and follow the one-click graphical install video.
+3. **[Navigation Usage Guide](/en/tutorials/ons2-web-console)** → Open the `:18090` Web Console and learn patrol waypoints, voice commands, teleop takeover, and Emergency Stop.
+
+### Advanced Deployment & Custom Adaptation
+
+For wiring, preflight checks, offline details, troubleshooting, or custom chassis integration, use these references as needed:
+
+- **[Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)**: wiring, preflight checks, offline installation, visual tuning, mapped navigation, OTA, and troubleshooting.
+- **[Board OS Flashing Guide](/en/tutorials/board-system-flashing)**: use this first when the onboard computer does not yet have Ubuntu 24.04.
+- **[New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation)**: integrate third-party or custom bases through `/cmd_vel`.
+- **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)**: capture and export `.pcd` + `.bin` maps for fixed-site Mapped 3D Patrol.
 
 ::: tip First-run safety check
 When testing a newly integrated chassis for the first time, lift the wheels off the ground (or test in an open flat area at low speed) to verify forward/backward/turn directions in Teleop, and confirm the top-right red **Emergency Stop** button stops the robot immediately before starting autonomous patrol.

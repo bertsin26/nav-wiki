@@ -5,7 +5,7 @@ description: 面向 ONS2 机载电脑的系统烧录指南，覆盖 NVIDIA Jetso
 
 # 开发板系统烧录教程
 
-> 目标是把机载电脑刷成 ONS2 可用的 **Ubuntu 24.04**，再进入 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。
+> 目标是把机载电脑刷成 ONS2 可用的 **Ubuntu 24.04**，再进入 [安装教程详细版](/zh/tutorials/ons2-deploy-guide)。
 
 ## 烧录前准备
 
@@ -13,9 +13,9 @@ ONS2 对机载电脑的最低要求是 `Ubuntu 24.04`、内存 2 GB 以上、可
 
 | 板型 | 目标系统 | 烧录方式 | 主机侧工具 |
 | --- | --- | --- | --- |
-| NVIDIA Jetson Orin | JetPack 7.2（Jetson Linux r39.2，Ubuntu 24.04 根文件系统） | 恢复模式 + 主机刷机 | Jetson ISO / SDK Manager / `flash.sh` |
-| 瑞芯微 RK3588 / RK3576 | 对应板型的 Ubuntu 24.04 镜像（`update-*.img` 或 Armbian `.img`） | USB OTG 烧录 eMMC / 读卡器写 TF 卡 | `RKDevTool`（Windows）/ `upgrade_tool`（Linux）/ `balenaEtcher` |
-| x86 工控机与迷你主机 | Ubuntu 24.04 LTS 官方镜像 | U 盘启动盘安装 | Rufus / balenaEtcher / `dd` |
+| NVIDIA Jetson Orin | JetPack 7.2（Jetson Linux r39.2，Ubuntu 24.04 根文件系统） | 恢复模式 + 主机刷机 | Jetson ISO、SDK Manager 或 `flash.sh` |
+| 瑞芯微 RK3588 与 RK3576 | 对应板型的 Ubuntu 24.04 镜像（`update-*.img` 或 Armbian `.img`） | USB OTG 烧录 eMMC，或用读卡器写 TF 卡 | `RKDevTool`（Windows）、`upgrade_tool`（Linux）或 `balenaEtcher` |
+| x86 工控机与迷你主机 | Ubuntu 24.04 LTS 官方镜像 | U 盘启动盘安装 | Rufus、balenaEtcher 或 `dd` |
 | 树莓派与其它 ARM 板 | Ubuntu 24.04 arm64 镜像 | 写启动介质 | Raspberry Pi Imager |
 
 通用准备事项：
@@ -106,9 +106,9 @@ Jetson Orin Nano 开发套件安装 JetPack 7.2 及以上版本前，设备需�
 
 JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面顶栏点击电源模式，选择 **MAXN SUPER**。
 
-## 瑞芯微 RK3588 / RK3576 系列
+## 瑞芯微 RK3588 与 RK3576 系列
 
-瑞芯微开发板由各板卡厂商提供配套镜像，且不同主机系统（Windows / Linux）与不同镜像格式的烧录工具不一样。动手前按下面 4 步逐一核对，可避免 90% 的踩坑。
+瑞芯微开发板由各板卡厂商提供配套镜像，且不同主机系统（Windows 或 Linux）与不同镜像格式的烧录工具不一样。动手前按下面 4 步逐一核对，可避免 90% 的踩坑。
 
 ### 第一步：核对板型、镜像格式与 TF 卡位置
 
@@ -118,14 +118,14 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 | 镜像类型 | 常见文件名特征 | 写入目标与工具 |
 | --- | --- | --- |
 | **瑞芯微整包固件** | `update-<芯片>-<板型>-ubuntu2404-*.img` | 通过 USB 烧录到板载 **eMMC**（Windows 用 `RKDevTool` 升级固件；Linux 用 `upgrade_tool uf`） |
-| **原始磁盘镜像（如 Armbian）** | `Armbian-*-noble-*.img`（含 GPT 分区表） | 可用**读卡器**写 **TF 启动卡**（`balenaEtcher` / `dd`），或通过 USB 按地址 `0x0` 写入 eMMC（须配套同板型 `MiniLoaderAll*.bin`） |
+| **原始磁盘镜像（如 Armbian）** | `Armbian-*-noble-*.img`（含 GPT 分区表） | 可用**读卡器**写 **TF 启动卡**（`balenaEtcher` 或 `dd`），或通过 USB 按地址 `0x0` 写入 eMMC（须配套同板型 `MiniLoaderAll*.bin`） |
 
 ::: warning TF 卡千万别插错位置
 - **用 USB 线往板载 eMMC 烧录系统时**：请**先拔掉开发板上的 TF 卡**，避免烧录完重启时抢占引导。
 - **制作 TF 启动卡时**：请把 TF 卡插入**电脑的 USB 读卡器**（不要插在开发板上），电脑才能识别到磁盘设备。
 :::
 
-### 第二步：按你的电脑系统下载工具（Windows / Linux）
+### 第二步：按你的电脑系统下载工具（Windows 或 Linux）
 
 板卡厂商资料页提供的 `RKDevTool_Win_X64` 仅限 Windows 使用；**Linux（Ubuntu）主机不能运行 `.exe`，但也无需安装驱动**，直接用瑞芯微官方 Linux 工具 `upgrade_tool` 即可：
 
@@ -147,8 +147,8 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 - **断电状态进入（推荐）**：拔掉 DC 12V 电源 → 左手按住 **RECOVERY 键**不放（系统损坏救砖时改按 **MASKROM 键**）→ 插上 DC 12V 电源 → 保持约 3 秒待主机识别后松手。
 - **已通电状态进入**：接好 USB 烧录线与电源 → 左手一直按住 **RECOVERY 键**（或 **MASKROM 键**）不放 → 右手短按一下 **RESET 键** → 保持 2~3 秒待主机识别后松手。
 
-::: tip 进入烧录模式后「风扇停转 / 黑屏」是正常现象
-进入 LOADER / MASKROM 模式后，主板只运行底层引导程序、不会启动系统 PWM 风扇控制与画面输出，因此**散热风扇停止转动、显示器黑屏完全正常**，并不是板子断电或损坏。直接用下方 `lsusb` 确认即可。
+::: tip 进入烧录模式后「风扇停转或黑屏」是正常现象
+进入 LOADER 或 MASKROM 模式后，主板只运行底层引导程序、不会启动系统 PWM 风扇控制与画面输出，因此**散热风扇停止转动、显示器黑屏完全正常**，并不是板子断电或损坏。直接用下方 `lsusb` 确认即可。
 :::
 
 <StepCarousel
@@ -170,7 +170,7 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
   ]"
 />
 
-> **烧录步骤说明**：① 拔掉主板 TF 卡（烧 eMMC 时），按住 **RECOVERY 键**不放（救砖改按 **MASKROM 键**）→ ② 接好 **OTG Type-C 数据线**并接通 **DC 12V 电源**（已通电时短按 **RESET 键**）→ ③ 确认主机识别到 **LOADER / MASKROM 设备**后松手，再开始烧录。
+> **烧录步骤说明**：① 拔掉主板 TF 卡（烧 eMMC 时），按住 **RECOVERY 键**不放（救砖改按 **MASKROM 键**）→ ② 接好 **OTG Type-C 数据线**并接通 **DC 12V 电源**（已通电时短按 **RESET 键**）→ ③ 确认主机识别到 **LOADER 或 MASKROM 设备**后松手，再开始烧录。
 
 **如何确认真的进入烧录模式？**
 
@@ -178,8 +178,8 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 
   | `lsusb` 设备 ID | 含义 | 处理方式 |
   | --- | --- | --- |
-  | `2207:0006` | 板子处于**正常开机 / ADB 模式**（尚未进烧录模式） | 重新按住 `RECOVERY` + 短按 `RESET`（或断电重按） |
-  | `2207:350b`（RK3588）/ `2207:350e`（RK3576） | **已进入 LOADER / MASKROM 烧录模式** | 执行 `sudo ./upgrade_tool ld`，看到 `Mode=Loader` 或 `Mode=Maskrom` 即可刷机 |
+  | `2207:0006` | 板子处于**正常开机的 ADB 模式**（尚未进烧录模式） | 重新按住 `RECOVERY` + 短按 `RESET`（或断电重按） |
+  | `2207:350b`（RK3588）或 `2207:350e`（RK3576） | **已进入 LOADER 或 MASKROM 烧录模式** | 执行 `sudo ./upgrade_tool ld`，看到 `Mode=Loader` 或 `Mode=Maskrom` 即可刷机 |
   | 没有任何 `2207:*` 设备 | 数据线为纯充电线、插错了口或未接通 DC 12V | 更换支持数据的 USB 线、直连主板 OTG 口并检查 12V 供电 |
 
 - **Windows 主机**：看 `RKDevTool` 底部状态栏：
@@ -205,7 +205,7 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
   ./upgrade_tool uf /path/to/update-*.img
   ```
 
-  进度跑到 `Download Image... (100%)` 并输出 **`Download Firmware Success`** 与 **`Upgrade firmware ok.`** 即表示烧录完成。**此时切勿立刻断电**，等待 1~2 分钟让开发板自动重启并完成首次系统初始化（`lsusb` 会从 `2207:350b` 恢复为正常开机 `2207:0006`，风扇/指示灯恢复工作）。
+  进度跑到 `Download Image... (100%)` 并输出 **`Download Firmware Success`** 与 **`Upgrade firmware ok.`** 即表示烧录完成。**此时切勿立刻断电**，等待 1~2 分钟让开发板自动重启并完成首次系统初始化（`lsusb` 会从 `2207:350b` 恢复为正常开机 `2207:0006`，风扇与指示灯恢复工作）。
 
 - **烧录 Armbian 等原始磁盘 `.img` 到 eMMC**（需从同镜像目录获取配套 `MiniLoaderAll*.bin`）：
 
@@ -219,12 +219,12 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 
 - **烧录 `update-*.img` 整包固件**：切到 **升级固件** 页 → 点 **固件** 选择解压后的 `update-*.img` → 核对芯片与路径无误后点 **升级** → 等待日志显示 **下载固件成功**。
 - **烧录 Armbian 等原始磁盘 `.img`**：切到 **下载镜像** 页 → 右键分区表选 **导入配置（Load Config）** 导入同目录 `.cfg` → 为 `Loader` 选配套 `MiniLoaderAll*.bin`、为 `Image` 选 `Armbian-*.img` → **务必勾选「按地址写入（Write by Address）」** → 点 **执行**。
-- **MASKROM 下单独写分区 / 擦除前先加载 Boot**：在 **下载镜像** 页取消全部勾选 → 首行双击名字选 `LoaderToDDR` 并指定配套 `MiniLoaderAll*.bin` → 仅勾选该行点 **执行**（Boot 仅加载到内存，断电后需重装）。
+- **MASKROM 下单独写分区，或擦除前先加载 Boot**：在 **下载镜像** 页取消全部勾选 → 首行双击名字选 `LoaderToDDR` 并指定配套 `MiniLoaderAll*.bin` → 仅勾选该行点 **执行**（Boot 仅加载到内存，断电后需重装）。
 
 #### 方案 C · 制作 TF 启动卡（仅限 Armbian 等原始 `.img`）
 
-1. 将 TF 卡（≥ 16 GB）插入**电脑 USB 读卡器**，使用 **balenaEtcher**（Windows / macOS / Linux 通用）或 Linux `dd` 将解压后的 `.img` 写入 TF 卡。
-2. **重要（避免旧系统冲突）**：如果开发板板载 eMMC 里原本预装了 Android / 旧版 Linux，插上 Armbian TF 卡可能会因旧版 U-Boot 不兼容而无法启动。需先让开发板进烧录模式清空 eMMC：
+1. 将 TF 卡（≥ 16 GB）插入**电脑 USB 读卡器**，使用 **balenaEtcher**（Windows、macOS 与 Linux 通用）或 Linux `dd` 将解压后的 `.img` 写入 TF 卡。
+2. **重要（避免旧系统冲突）**：如果开发板板载 eMMC 里原本预装了 Android 或旧版 Linux，插上 Armbian TF 卡可能会因旧版 U-Boot 不兼容而无法启动。需先让开发板进烧录模式清空 eMMC：
    - **Windows**：`RKDevTool → 高级功能 → 擦除 Flash（EraseAll）`；
    - **Linux**：`sudo ./upgrade_tool ef /path/to/MiniLoaderAll.bin`。
 3. 断电将写好的 TF 卡插入开发板卡槽，接通 DC 12V 电源即可启动（首次启动扩展分区约需 3~5 分钟，请勿中途断电）。
@@ -239,7 +239,7 @@ JetPack 6.2 及以上默认电源模式为 25W。需要满性能时，在桌面�
 | --- | --- | --- |
 | Windows | Rufus | 分区方案选 GPT，目标系统选 UEFI (non CSM)；提示 ISOHybrid 镜像时确认 **Write in ISO Image mode** |
 | macOS | balenaEtcher | Flash from file → Select target → Flash! |
-| Linux | Disks / Startup Disk Creator | Disks 中选择 U 盘 → Drive Options → Restore Disk Image… |
+| Linux | Disks 或 Startup Disk Creator | Disks 中选择 U 盘 → Drive Options → Restore Disk Image… |
 | Linux 命令行 | `dd` | 先确认设备名再写入 |
 
 命令行写入示例：
@@ -297,7 +297,7 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
 
 ## 烧录后检查与联网查 IP
 
-系统首次开机完成后，按下面步骤完成联网、查出板子的精确 IP 并确认环境达标，即可直接交给 [ONS2 一键安装程序](/zh/downloads/odin-installer)。
+系统首次开机完成后，按下面步骤完成联网、查出板子的精确 IP 并确认环境达标，即可直接交给 [安装包下载链接](/zh/downloads/odin-installer)。
 
 ### 1. 联网并查询新板子的精确 IP（无显示器也能操作）
 
@@ -347,13 +347,13 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
     adb shell "id <用户名>"
     ```
 
-  - **查/重设默认密码**：Linux 无法直接明文读出密码，出厂默认密码需查看对应板卡使用手册（多数开发板默认密码与用户名相同，例如用户与密码同名，或见首次开机向导自定义值）。如果查不到默认密码，瑞芯微板卡可直接通过 USB `adb` 一键重设密码：
+  - **查询或重设默认密码**：Linux 无法直接明文读出密码，出厂默认密码需查看对应板卡使用手册（多数开发板默认密码与用户名相同，例如用户与密码同名，或见首次开机向导自定义值）。如果查不到默认密码，瑞芯微板卡可直接通过 USB `adb` 一键重设密码：
 
     ```bash
     adb shell "passwd <用户名>"
     ```
 
-  - **确认 SSH 端口 `22` 已开启**：执行 `ss -tlnp | grep :22`（或 `adb shell "ss -tlnp | grep :22"`），看到监听 `:22` 后，在操作电脑运行 `ssh <用户名>@<开发板IP>` 验证可登录，再把 IP、用户名与密码填入 [ONS2 一键安装程序](/zh/downloads/odin-installer)。
+  - **确认 SSH 端口 `22` 已开启**：执行 `ss -tlnp | grep :22`（或 `adb shell "ss -tlnp | grep :22"`），看到监听 `:22` 后，在操作电脑运行 `ssh <用户名>@<开发板IP>` 验证可登录，再把 IP、用户名与密码填入 [安装包下载链接](/zh/downloads/odin-installer)。
 
 ### 2. 核对系统版本、架构与剩余空间
 
@@ -386,19 +386,19 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
    zcat /proc/config.gz 2>/dev/null | grep -E 'CONFIG_(OVERLAY_FS|BPF_SYSCALL|CGROUP_BPF)='
    ```
 
-   若 `overlay` 缺失，或 `CONFIG_BPF_SYSCALL` / `CONFIG_CGROUP_BPF` 未显示 `=y`，请更换支持 Docker+BPF 的固件，或重刷匹配的 `boot.img`（详见下方常见问题）。若厂商没有现成镜像，按 [GitHub · AI 辅助内核重编指南（Prompt 模板与 5 条防翻车红线）](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 让 AI 助手完成重编与验证。
+   若 `overlay` 缺失，或 `CONFIG_BPF_SYSCALL` 或 `CONFIG_CGROUP_BPF` 未显示 `=y`，请更换支持 Docker+BPF 的固件，或重刷匹配的 `boot.img`（详见下方常见问题）。若厂商没有现成镜像，按 [GitHub · AI 辅助内核重编指南（Prompt 模板与 5 条防翻车红线）](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 让 AI 助手完成重编与验证。
 
-5. 以上检查通过后，即可前往 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide) 完成装机。
+5. 以上检查通过后，即可前往 [安装教程详细版](/zh/tutorials/ons2-deploy-guide) 完成装机。
 
 ## 常见问题
 
 | 现象 | 排查方向 |
 | --- | --- |
 | 主机识别不到设备 | 更换数据线与 USB 接口；确认设备已进入恢复、Loader 或 Maskrom 模式；Windows 确认已安装驱动；Linux 用 `lsusb` 确认（瑞芯微若显示 `2207:0006` 说明还在普通开机模式，需重按 `RECOVERY` + `RESET`） |
-| 进入烧录模式后风扇停转 / 屏幕无显示 | 正常现象：LOADER / MASKROM 底层模式不驱动风扇与显示，直接执行 `lsusb` 看到 `2207:350b`（RK3588）或 `2207:350e`（RK3576）即可继续烧录 |
+| 进入烧录模式后风扇停转或屏幕无显示 | 正常现象：LOADER 或 MASKROM 底层模式不驱动风扇与显示，直接执行 `lsusb` 看到 `2207:350b`（RK3588）或 `2207:350e`（RK3576）即可继续烧录 |
 | Linux 主机打不开 `RKDevTool.exe` | `RKDevTool` 是 Windows 工具；Linux 主机无需装驱动，直接下载使用瑞芯微 `upgrade_tool` 命令行工具即可 |
-| Armbian TF 卡插开发板不开机 | 板载 eMMC 中预装的旧版 U-Boot 与 Armbian 冲突；请先进入烧录模式执行擦除 Flash（`EraseAll` / `upgrade_tool ef`）后再插 TF 卡启动 |
-| 装机报错「内核缺少 overlay / cgroup BPF 支持」 | 先在板子执行 `sudo modprobe overlay`，再用 `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF` 核对。若 `CONFIG_OVERLAY_FS`、`CONFIG_BPF_SYSCALL` 或 `CONFIG_CGROUP_BPF` 不是 `=y`，说明该厂商内核裁剪了 Docker / `BPF_CGROUP_DEVICE` 支持。**ARM/瑞芯微板卡切勿执行 `apt install linux-generic`**，需改刷带 Docker+BPF 支持的 Ubuntu 24.04 固件，或用板卡 SDK 开启 `CONFIG_OVERLAY_FS=y`、`CONFIG_VETH=y`、`CONFIG_MEMCG=y`、`CONFIG_CGROUP_PIDS=y`、`CONFIG_IP_NF_FILTER=y`、`CONFIG_BPF_SYSCALL=y`、`CONFIG_CGROUP_BPF=y` 重编 `boot.img` 后单刷引导分区（`./upgrade_tool di -b boot.img && ./upgrade_tool rd`）。无现成镜像时按 [AI 辅助内核重编指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 操作 |
+| Armbian TF 卡插开发板不开机 | 板载 eMMC 中预装的旧版 U-Boot 与 Armbian 冲突；请先进入烧录模式执行擦除 Flash（`EraseAll` 或 `upgrade_tool ef`）后再插 TF 卡启动 |
+| 装机报错「内核缺少 overlay 或 cgroup BPF 支持」 | 先在板子执行 `sudo modprobe overlay`，再用 `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF` 核对。若 `CONFIG_OVERLAY_FS`、`CONFIG_BPF_SYSCALL` 或 `CONFIG_CGROUP_BPF` 不是 `=y`，说明该厂商内核裁剪了 Docker / `BPF_CGROUP_DEVICE` 支持。**ARM 或瑞芯微板卡切勿执行 `apt install linux-generic`**，需改刷带 Docker+BPF 支持的 Ubuntu 24.04 固件，或用板卡 SDK 开启 `CONFIG_OVERLAY_FS=y`、`CONFIG_VETH=y`、`CONFIG_MEMCG=y`、`CONFIG_CGROUP_PIDS=y`、`CONFIG_IP_NF_FILTER=y`、`CONFIG_BPF_SYSCALL=y`、`CONFIG_CGROUP_BPF=y` 重编 `boot.img` 后单刷引导分区（`./upgrade_tool di -b boot.img && ./upgrade_tool rd`）。无现成镜像时按 [AI 辅助内核重编指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 操作 |
 | 烧录中途断电或中断 | 重新进入烧录模式后重刷；确认电源与数据线连接稳定 |
 | 刷完无法启动 | 核对镜像与板型、存储介质是否匹配；瑞芯微板卡检查启动拨码开关是否恢复正常启动设置；x86 检查 UEFI 启动顺序 |
 | 系统不是 Ubuntu 24.04 | Jetson 误用了 JetPack 6.x；树莓派误用了 Raspberry Pi OS；按板型重新选择镜像后重刷 |

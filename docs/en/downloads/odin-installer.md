@@ -1,9 +1,9 @@
 ---
-title: ONS2 One-Click Installer
+title: Installer & Image Downloads
 description: Single-file graphical installer for Windows, macOS, and Linux, plus offline image package instructions.
 ---
 
-# ONS2 One-Click Installer
+# Installer & Image Downloads
 
 > Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
 
@@ -15,11 +15,11 @@ description: Single-file graphical installer for Windows, macOS, and Linux, plus
   :priority="true"
 />
 
-## Download One-Click Installer Wizard
+## Download Installer Wizard
 
 <InstallerDownloads />
 
-## Download Offline Navigation Stack Image (For Offline Onboard Computers)
+## Download Navigation Package (Offline)
 
 When the wizard reaches **Install Source & Chassis**, the default online installation requires the Linux onboard computer to access the internet and pull the navigation stack image itself. If the onboard computer cannot access the internet, download the matching `.tar.zst` image onto your **operator PC** first, then select **Offline Image (No Internet Required on Target)** in the wizard.
 
@@ -53,4 +53,4 @@ chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> Full 1:15 walkthrough video, post-install tuning, maps, and OTA updates: [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
+> Full 1:15 walkthrough video, post-install tuning, maps, and OTA updates: [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).

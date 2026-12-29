@@ -158,7 +158,7 @@ export default defineConfig({
         siteTitle: 'Manifold Tech NAV WIKI',
         nav: [
           { text: 'ONS2 专栏', link: '/zh/tutorials/ons2-overview' },
-          { text: '安装器', link: '/zh/downloads/odin-installer' },
+          { text: '安装包下载链接', link: '/zh/downloads/odin-installer' },
           {
             text: '算法与评测',
             items: [
@@ -192,7 +192,7 @@ export default defineConfig({
         siteTitle: 'Manifold Tech NAV WIKI',
         nav: [
           { text: 'ONS2', link: '/en/tutorials/ons2-overview' },
-          { text: 'Installer', link: '/en/downloads/odin-installer' },
+          { text: 'Download Links', link: '/en/downloads/odin-installer' },
           {
             text: 'Research',
             items: [

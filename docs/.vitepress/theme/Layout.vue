@@ -60,7 +60,7 @@ watch([lang, () => route.path], async () => {
       <a
         v-if="meta"
         class="dw-nav-btn"
-        :href="`https://github.com/${meta.repo}`"
+        :href="'https://github.com/ManifoldTechLtd/Odin-Nav-Stack2'"
         target="_blank"
         rel="noopener noreferrer"
       >

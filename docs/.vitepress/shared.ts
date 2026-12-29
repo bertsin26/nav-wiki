@@ -86,8 +86,52 @@ export const ons2Column: WikiColumnItem[] = [
       en: 'ONS2 Quick Overview'
     },
     summary: {
-      zh: '3 分钟了解 ONS2 能做什么、支持哪些传感器/机载电脑/底盘、开箱物料清单与新手完整路线图。',
-      en: '3-minute overview of what ONS2 does, supported sensors/boards/chassis, hardware checklist, and end-to-end onboarding roadmap.'
+      zh: '3 分钟了解 ONS2 能做什么、支持哪些传感器、机载电脑与底盘、开箱物料清单与阅读路线图。',
+      en: '3-minute overview of what ONS2 does, supported sensors, boards, chassis, hardware checklist, and reading roadmap.'
+    }
+  },
+  {
+    path: 'downloads/odin-installer',
+    title: {
+      zh: '安装包下载链接',
+      en: 'Installer & Image Downloads'
+    },
+    summary: {
+      zh: 'Windows、macOS 与 Linux 单文件图形安装向导，以及离线导航安装包下载说明。',
+      en: 'Single-file graphical installer wizard for Windows, macOS, and Linux, plus offline navigation package downloads.'
+    }
+  },
+  {
+    path: 'tutorials/ons2-quick-start',
+    title: {
+      zh: '快速安装和使用',
+      en: 'Quick Install & Start'
+    },
+    summary: {
+      zh: '零基础友好的极简上手页：下载、运行安装向导、跟着视频完成安装并打开 Web 控制台。',
+      en: 'A beginner-friendly quick start: download, run the installer wizard, follow the install video, and open the Web Console.'
+    }
+  },
+  {
+    path: 'tutorials/ons2-deploy-guide',
+    title: {
+      zh: '安装教程详细版',
+      en: 'Detailed Installation Guide'
+    },
+    summary: {
+      zh: '图文详解硬件接线、一键装机、可视化调参、建图与启动 3D 导航，以及后续签名 OTA 升级回滚。',
+      en: 'Illustrated end-to-end guide covering hardware wiring, one-click setup, visual tuning, 3D mapping & launch, and signed OTA updates.'
+    }
+  },
+  {
+    path: 'tutorials/ons2-web-console',
+    title: {
+      zh: '导航使用教程',
+      en: 'Navigation Usage Guide'
+    },
+    summary: {
+      zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
+      en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
     }
   },
   {
@@ -97,30 +141,8 @@ export const ons2Column: WikiColumnItem[] = [
       en: 'Board OS Flashing Guide'
     },
     summary: {
-      zh: '覆盖 Jetson Orin、瑞芯微 RK3588 / RK3576、x86 工控机与树莓派的镜像选择、烧录接线、写入与首次启动检查。',
+      zh: '覆盖 Jetson Orin、瑞芯微 RK3588 与 RK3576、x86 工控机与树莓派的镜像选择、烧录接线、写入与首次启动检查。',
       en: 'Image selection, flashing wiring, writing, and first-boot checks for Jetson Orin, Rockchip RK3588/RK3576, x86 mini PCs, and Raspberry Pi.'
-    }
-  },
-  {
-    path: 'downloads/odin-installer',
-    title: {
-      zh: 'ONS2 一键安装程序',
-      en: 'ONS2 One-Click Installer'
-    },
-    summary: {
-      zh: 'Windows / macOS / Linux 五端单文件图形安装向导，一键完成机载电脑 Docker 部署与验收。',
-      en: 'Single-file graphical deployment wizard for Windows, macOS, and Linux to install and verify ONS2 on onboard computers.'
-    }
-  },
-  {
-    path: 'tutorials/ons2-deploy-guide',
-    title: {
-      zh: 'ONS2 从 0 部署使用教程',
-      en: 'ONS2 Deployment & Setup Guide'
-    },
-    summary: {
-      zh: '图文详解硬件接线、一键装机、可视化调参、建图与启动 3D 导航，以及后续签名 OTA 升级回滚。',
-      en: 'Illustrated end-to-end guide covering hardware wiring, one-click setup, visual tuning, 3D mapping & launch, and signed OTA updates.'
     }
   },
   {
@@ -132,17 +154,6 @@ export const ons2Column: WikiColumnItem[] = [
     summary: {
       zh: '第三方或自研底盘接入：安装厂商 SDK，复制 ROS 2 Python/C++ /cmd_vel 桥接模板，在 /robot-tuner 标定并完成首次使用检查。',
       en: 'Integrate third-party or custom bases: install the vendor SDK, copy ROS 2 Python/C++ /cmd_vel bridge templates, calibrate in /robot-tuner, and run First-Use Check.'
-    }
-  },
-  {
-    path: 'tutorials/ons2-web-console',
-    title: {
-      zh: 'ONS2 控制台使用教程',
-      en: 'ONS2 Console Guide'
-    },
-    summary: {
-      zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
-      en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
     }
   },
   {
@@ -195,8 +206,8 @@ export const entries: WikiEntry[] = [
 
 /**
  * The dedicated ONS2 column comes right after Overview in chronological order
- * so operators go from product overview -> OS flashing -> installer -> deploy
- * -> chassis adaptation -> Web Console -> mapped patrol, followed by algorithm
+ * so operators go from product overview -> downloads -> quick start -> detailed install
+ * -> Web Console -> OS flashing -> chassis adaptation -> mapped patrol, followed by algorithm
  * entries and evaluation reports.
  */
 export function sidebar(locale: Locale) {

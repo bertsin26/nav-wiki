@@ -297,4 +297,4 @@ For troubleshooting, open **More → Diagnostics** in the main console: the Chas
 | Phantom floor obstacles | Verify Odin1 pitch sign (`+` = tilted down), mount height, and teal self-clear floor clearance |
 
 - Upstream reference: [Integrate Your Own Robot (GitHub)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)
-- Next page: [ONS2 Console Guide](/en/tutorials/ons2-web-console)
+- Next page: [Navigation Usage Guide](/en/tutorials/ons2-web-console)
