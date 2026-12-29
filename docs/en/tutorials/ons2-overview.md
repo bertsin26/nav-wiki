@@ -5,13 +5,13 @@ description: 3-minute overview of what ONS2 (v0.3.0) can do, supported sensors/b
 
 # ONS2 Quick Overview
 
-> **Odin-Nav-Stack2 (ONS2)** is a ready-to-run autonomous 3D navigation brain built for wheeled or quadruped robots carrying **Odin1 / Odin1 Lite** — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, remote teleop, and signed OTA updates (current product release **v0.3.0**). Stay tuned to ManifoldTech release announcements and keep updated to the latest version for more features and support.
+> **Odin-Nav-Stack2 (ONS2)** is a ready-to-run autonomous 3D navigation brain built for wheeled or quadruped robots carrying **Odin1 / Odin1 Lite** — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, and remote teleop (current product release **v0.3.0**). Stay tuned to ManifoldTech release announcements and keep updated to the latest version for more features and support.
 
 <Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 Console 3D point cloud and live autonomous patrol view" caption="Operate directly from any browser: live 3D point-cloud localization, waypoint loop patrol, obstacle avoidance, and one-click E-Stop." :priority="true" />
 
 ## What ONS2 Can Do
 
-Once mounted on a robot, ONS2 provides 7 out-of-the-box capabilities without writing navigation code:
+Once mounted on a robot, ONS2 provides 6 out-of-the-box capabilities without writing navigation code:
 
 <FeatureDeck
   :items="[
@@ -20,8 +20,7 @@ Once mounted on a robot, ONS2 provides 7 out-of-the-box capabilities without wri
     { num: '03', tag: 'Avoidance', title: 'Real-Time Obstacle Avoidance', summary: 'Automatically detours around pedestrians, boxes, and narrow doors with short-term blind-spot memory.', useCase: 'Busy office walkways and tight passages' },
     { num: '04', tag: 'Voice', title: 'Natural Language & Voice Commands', summary: 'Type or speak a target location in the console to plan and execute a 3D route.', useCase: 'Live demos and low-friction operator control' },
     { num: '05', tag: 'Skills', title: 'Plugin Skill Marketplace', summary: 'Modular skill ecosystem featuring VLM visual inspection, conversational chat, and license-plate detection — mix, match, and orchestrate on demand.', useCase: 'Anomaly inspection, interactive Q&A, campus vehicle checks, and custom workflows' },
-    { num: '06', tag: 'Teleop', title: 'Browser Monitoring & Teleop', summary: 'Open :18090 from a laptop/tablet for 3D view, camera feed, virtual joystick takeover, and E-Stop.', useCase: 'Field commissioning, narrow-door nudging, remote supervision' },
-    { num: '07', tag: 'OTA', title: 'LAN One-Click OTA Updates', summary: 'Signed online/offline upgrades and one-click rollback via :18099 while keeping maps and profiles.', useCase: 'Safe fleet upgrades without re-flashing boards' }
+    { num: '06', tag: 'Teleop', title: 'Browser Monitoring & Teleop', summary: 'Open :18090 from a laptop/tablet for 3D view, camera feed, virtual joystick takeover, and E-Stop.', useCase: 'Field commissioning, narrow-door nudging, remote supervision' }
   ]"
   :page-size="3"
 />
@@ -57,7 +56,7 @@ New to ONS2? Follow these 3 steps first:
 
 For wiring, preflight checks, offline details, troubleshooting, or custom chassis integration, use these references as needed:
 
-- **[Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)**: wiring, preflight checks, offline installation, visual tuning, mapped navigation, OTA, and troubleshooting.
+- **[Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)**: wiring, preflight checks, offline installation, visual tuning, mapped navigation, and troubleshooting.
 - **[Board OS Flashing Guide](/en/tutorials/board-system-flashing)**: use this first when the onboard computer does not yet have Ubuntu 24.04.
 - **[New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation)**: integrate third-party or custom bases through `/cmd_vel`.
 - **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)**: capture and export `.pcd` + `.bin` maps for fixed-site Mapped 3D Patrol.

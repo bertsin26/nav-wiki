@@ -67,13 +67,9 @@ const tracks = computed(() => [
   {
     num: '02',
     title: isZh.value ? '日常操控与运维' : 'Operate & Maintain',
-    desc: isZh.value ? '巡检打点、语音指令、遥控与在线 OTA。' : 'Patrol, voice commands, teleop, and OTA.',
+    desc: isZh.value ? '巡检打点、语音指令、遥控与日志诊断。' : 'Patrol, voice commands, teleop, and diagnostics.',
     links: [
       { label: isZh.value ? '导航使用教程' : 'Navigation Usage Guide', href: to('/tutorials/ons2-web-console'), primary: true },
-      {
-        label: isZh.value ? '在线签名 OTA 升级与一键回滚' : 'Signed OTA & Rollback',
-        href: to(isZh.value ? '/tutorials/ons2-deploy-guide#第-5-步后续更新与一键回滚' : '/tutorials/ons2-deploy-guide#step-5-ota-updates-and-rollback')
-      },
       {
         label: isZh.value ? '常见故障与排障速查表' : 'Troubleshooting Lookup',
         href: to(isZh.value ? '/tutorials/ons2-deploy-guide#常见问题速查' : '/tutorials/ons2-deploy-guide#troubleshooting-lookup')
@@ -154,7 +150,7 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
 
 <template>
   <div class="nw-home">
-    <!-- ==================== 1. BALANCED SPLIT HERO ==================== -->
+    <!-- 1. BALANCED SPLIT HERO -->
     <section class="nw-hero">
       <div class="nw-hero__left">
         <h1 class="nw-hero__title">Manifold Tech NAV WIKI</h1>
@@ -206,7 +202,7 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
       </div>
     </section>
 
-    <!-- ==================== 2. THREE-TRACK ROUTER ==================== -->
+    <!-- 2. THREE-TRACK ROUTER -->
     <section class="nw-section">
       <div class="nw-sec-head">
         <h2 class="nw-sec-title">{{ isZh ? '按场景选择入口' : 'Choose your track' }}</h2>
@@ -234,7 +230,7 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
       </div>
     </section>
 
-    <!-- ==================== 3. VISUAL HIGHLIGHTS (IMAGES) ==================== -->
+    <!-- 3. VISUAL HIGHLIGHTS (IMAGES) -->
     <section class="nw-section nw-section--last">
       <div class="nw-sec-head">
         <h2 class="nw-sec-title">{{ isZh ? '界面与实测一览' : 'Visual highlights' }}</h2>

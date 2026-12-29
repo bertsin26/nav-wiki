@@ -1,11 +1,11 @@
 ---
 title: 安装教程详细版
-description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地图启动 3D 导航与 OTA 升级。
+description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参与上传地图启动 3D 导航。
 ---
 
 # 安装教程详细版
 
-> 零 ROS 2 源码编译，按 **装机 → 调参 → 建图导航 → OTA** 四步完成整车交付（`v0.3.0`）。
+> 零 ROS 2 源码编译，按 **装前核对 → 装机 → 调参 → 建图导航** 四步完成整车交付（`v0.3.0`）。
 
 > 机载电脑尚未安装系统时，先按 [开发板系统烧录教程](/zh/tutorials/board-system-flashing) 刷成 Ubuntu 24.04，再回到本页继续。
 
@@ -20,7 +20,7 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 | 机载电脑 | **Odin1**：`Ubuntu 24.04` · 内存至少 **2 GB** · 存储空间至少 **15 GB**<br>**Odin1 Lite**：`Ubuntu 24.04` · 内存需 **4 GB 以上** · 存储空间至少 **15 GB** | Odin1 Lite 在机载电脑运行重定位，内存占用受重定位地图大小影响，地图越大所需内存越高；支持各类 `arm64`（aarch64）与 `amd64`（x86_64）Linux 机载电脑 |
 | 传感器连线与供电 | Odin1：蓝色 `USB 3.0`（`5000 Mbps`） · Odin1 Lite：千兆网口 | 传感器供电均为 `DC 12V 2A`；O1L 杜邦时间同步线默认悬空不接 |
 | 底盘控制 | 官方已提供适配：宇树系列（Go2、AS2、AS2W）、璇玑系列（SW01）、松灵系列（Scout Mini）、越疆 Lubot Mini；另支持通用 `/cmd_vel` 自定义底盘 | 其它底盘请按 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation) 安装 SDK 并接入 `/cmd_vel` |
-| 网络与端口 | 操作电脑与机载电脑同局域网，开放 SSH `22` | 控制台 `:18090` · OTA `:18099` |
+| 网络与端口 | 操作电脑与机载电脑同局域网，开放 SSH `22` | 控制台 `:18090` |
 
 ::: warning Odin1 Lite 的回环与重定位依赖上位机架构
 **Odin1 Lite（O1L）** 的回环与重定位算法在上位机（机载电脑）运行，因此依赖机载电脑架构，目前支持 **Odin NX**、**Orin AGX**、**Jetson Thor**、**瑞芯微 RK3588** 与**部分 x86 架构芯片**。O1 Lite 的重定位算法库下载脚本将更新到云端版本管理系统固定链接：[下载 O1 Lite 算法库脚本](https://version.manifoldtech.cn/download/odinalgodownloadscript?lang=zh)。
@@ -150,7 +150,7 @@ chmod +x ./odin-installer-*
     {
       tag: '安装进度（请勿断电）',
       title: '6 步全自动部署与防断电警示',
-      summary: '写入系统与容器镜像期间严禁断电或拔网线；完成后自动验收 :18090 与 :18099。',
+      summary: '写入系统与容器镜像期间严禁断电或拔网线；完成后自动验收 :18090。',
       image: '/images/ons2/installer-progress.webp',
       alt: '安装进度与请勿断电提示界面'
     }
@@ -186,7 +186,7 @@ chmod +x ./odin-installer-*
     { id: 2, x: 37, y: 71, title: '侧视图 + 低头倾角', body: '核对距地高与低头角（低头为正），避免自清除盒误触地面。' },
     { id: 3, x: 84, y: 18, title: '底盘与横移开关', body: '选 SW01 或 /cmd_vel；差速底盘关横移后自动锁定 max_vy = 0。' },
     { id: 4, x: 84, y: 58, title: '尺寸与安装偏移', body: '填入卷尺实测车长、车宽、车高及 Odin1 相对车中心坐标。' },
-    { id: 5, x: 91, y: 95, title: '保存并重启生效', body: '持久化写入 robot_profile.yaml，OTA 升级不丢失。' }
+    { id: 5, x: 91, y: 95, title: '保存并重启生效', body: '持久化写入 robot_profile.yaml，重启导航后生效。' }
   ]"
 />
 
@@ -213,25 +213,11 @@ chmod +x ./odin-installer-*
 
 > 下一步：换用非预适配底盘先看 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)；已适配底盘直接进入 [导航使用教程](/zh/tutorials/ons2-web-console)，需要固定场地有图巡检再看 [地图采集和导出教程](/zh/tutorials/ons2-map-guide)。
 
-## 第 5 步：后续更新与一键回滚
-
-访问 `http://<机载电脑IP>:18099` 运维台即可完成在线签名 OTA、离线包升级与一键回滚，`/opt/odin/data` 下的地图与配置自动保留：
-
-<WikiVideo
-  src="/videos/ons2/ons2-ota-update-walkthrough.mp4"
-  poster="/videos/ons2/ons2-ota-update-walkthrough-poster.webp"
-  title="第 5 步演示：在线 OTA 升级"
-  caption="在运维台执行运行时诊断、检查并验签更新包、查看升级任务日志并切换至 0.3.1。"
-  duration="0:53"
-/>
-
-<Figure src="/images/ons2/ota-console.webp" alt="ONS2 车载 OTA 运维台 (:18099)" caption="支持一键运行时诊断、Ed25519 验签升级、离线 .tar.zst 上传与异常自动回滚。" />
-
 ## 常见问题速查
 
 <SmartTable
   category-key="cat"
-  placeholder="搜索故障现象（如 USB、断电、差速或回滚）…"
+  placeholder="搜索故障现象（如 USB、断电、差速或重定位）…"
   :columns="[
     { key: 'cat', label: '分类' },
     { key: 'symptom', label: '现象' },
@@ -247,10 +233,9 @@ chmod +x ./odin-installer-*
     { cat: '硬件', symptom: 'Odin1 提示 USB 2.0 或掉线', fix: '直插主板蓝色 USB 3.0 接口并去掉 Hub，验收应显示 5000 Mbps。' },
     { cat: '调参', symptom: '差速底盘横向抖动', fix: '在 /robot-tuner 将横移设为「差速禁止」，自动锁定 max_vy = 0。' },
     { cat: '调参', symptom: '平地出现虚假障碍', fix: '侧视图核对低头倾角符号（低头为正）与自清除离地间隙。' },
-    { cat: 'OTA', symptom: '升级或回滚被拒', fix: '先在 :18090 停止巡检任务，待导航空闲后重试。' },
     { cat: '硬件', symptom: 'Odin1 Lite 插网线后搜不到设备', fix: '确认 DC 12V 2A 已通电、网口灯亮，机载直连网口已设同网段静态 IP（或开启本地 DHCP），先 ping 通传感器 IP。' },
     { cat: '导航', symptom: '有图模式一直重定位失败', fix: '将车移回原建图轨迹 1 米、朝向 ±10° 内且特征丰富的区域并缓慢微调朝向；核对 .pcd 与 .bin 来自同一场地。' },
     { cat: '底盘', symptom: '有规划路径但自定义底盘不动', fix: '在 /robot-tuner 确认底盘已选 /cmd_vel，检查底盘节点已订阅 geometry_msgs/Twist（前 X 左 Y 上 Z）且已解除急停。' },
-    { cat: '控制台', symptom: ':18090 无法打开', fix: '打开 :18099 运行「运行时诊断」，或在机载电脑执行 docker ps。' }
+    { cat: '控制台', symptom: ':18090 无法打开', fix: '在机载电脑执行 docker ps 检查容器状态。' }
   ]"
 />

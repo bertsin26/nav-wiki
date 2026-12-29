@@ -98,7 +98,7 @@ description: Visual guide to the :18090 browser console with a walkthrough video
 
 ## Related Docs
 
-- First-time install & OTA: [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)
+- First-time install: [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)
 - Custom / third-party chassis integration: [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation)
 - Next step — create `.pcd` & `.bin` maps for Mapped 3D Patrol: [Map Capture & Export Guide](/en/tutorials/ons2-map-guide)
 - 5-OS graphical wizard: [Installer & Image Downloads](/en/downloads/odin-installer)
