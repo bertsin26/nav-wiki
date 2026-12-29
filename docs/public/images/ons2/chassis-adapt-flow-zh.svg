@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 250" width="1160" height="250">
+  <defs>
+    <marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M1 1.8 L10.8 6 L1 10.2 L3 6 Z" fill="#3a3f45"/>
+    </marker>
+    <style>
+      .h  { font: 700 14.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #111827; }
+      .b  { font: 600 13px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1f2937; }
+      .s  { font: 400 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
+      .ss { font: 400 10.8px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #4b5563; }
+      .hi { font: 600 11px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #1d4ed8; }
+      .n  { font: 700 11.5px 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Helvetica Neue', Arial, sans-serif; fill: #ffffff; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1f2937; }
+      .card { fill: #ffffff; stroke: #9ca3ac; stroke-width: 1.3; }
+      .rec  { fill: #f8fafc; stroke: #1d4ed8; stroke-width: 1.8; }
+      .soft { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 1.5; }
+      .ln   { fill: none; stroke: #3a3f45; stroke-width: 1.7; }
+      .lna  { fill: none; stroke: #3a3f45; stroke-width: 1.7; marker-end: url(#arr); }
+      .dash { fill: none; stroke: #3a3f45; stroke-width: 1.45; stroke-dasharray: 5 4; marker-end: url(#arr); }
+    </style>
+  </defs>
+  <rect width="1160" height="250" fill="#ffffff"/>
+  <rect x="145" y="10" width="870" height="30" rx="15" fill="#dbeafe"/>
+  <text x="580" y="30" text-anchor="middle" class="hi">官方已适配底盘（宇树 Go2/AS2/AS2W、璇玑 SW01、松灵 Scout Mini、越疆 Lubot Mini）可直接跳至第 ③ 步</text>
+  <rect x="28" y="58" width="225" height="120" rx="3" class="card"/>
+  <circle cx="50" cy="82" r="13" fill="#1d4ed8"/>
+  <text x="50" y="86" text-anchor="middle" class="n">①</text>
+  <text x="71" y="87" class="h">安装厂商 SDK</text>
+  <line x1="42" y1="100" x2="239" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="44" y="120" class="s">宿主机安装底盘驱动 / SDK</text>
+  <text x="44" y="140" class="s">先用官方 Demo 验证：</text>
+  <text x="44" y="160" class="s">能低速动、能转向、能急停</text>
+  <rect x="330" y="58" width="225" height="120" rx="3" class="card"/>
+  <circle cx="352" cy="82" r="13" fill="#1d4ed8"/>
+  <text x="352" y="86" text-anchor="middle" class="n">②</text>
+  <text x="373" y="87" class="h">编写 /cmd_vel 桥接</text>
+  <line x1="344" y1="100" x2="541" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="346" y="120" class="s">复制 Python / C++ 模板</text>
+  <text x="346" y="140" class="s">填入厂商控制 API</text>
+  <text x="346" y="160" class="s">同 ROS_DOMAIN_ID 启动</text>
+  <rect x="632" y="58" width="225" height="120" rx="3" class="rec"/>
+  <circle cx="654" cy="82" r="13" fill="#1d4ed8"/>
+  <text x="654" y="86" text-anchor="middle" class="n">③</text>
+  <text x="675" y="87" class="h">/robot-tuner 标定</text>
+  <line x1="646" y1="100" x2="843" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="648" y="120" class="s">选通用 /cmd_vel，差速禁横移</text>
+  <text x="648" y="140" class="s">量尺寸与 Odin1 位姿</text>
+  <text x="648" y="160" class="s">保存并重启导航</text>
+  <rect x="934" y="58" width="225" height="120" rx="3" class="card"/>
+  <circle cx="956" cy="82" r="13" fill="#1d4ed8"/>
+  <text x="956" y="86" text-anchor="middle" class="n">④</text>
+  <text x="977" y="87" class="h">首次使用检查与首跑</text>
+  <line x1="948" y1="100" x2="1145" y2="100" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="950" y="120" class="s">5 项自动体检全绿</text>
+  <text x="950" y="140" class="s">遥控低速验方向与急停</text>
+  <text x="950" y="160" class="s">3D 无图先试走 1–2 m</text>
+  <line x1="263" y1="118" x2="318" y2="118" class="lna"/>
+  <line x1="565" y1="118" x2="620" y2="118" class="lna"/>
+  <line x1="867" y1="118" x2="922" y2="118" class="lna"/>
+  <path d="M1025 178 L1025 198 L744 198 L744 178" class="dash"/>
+  <text x="884" y="190" text-anchor="middle" class="ss">地面假障碍 → 调参页核对低头角与高度</text>
+  <path d="M1090 178 L1090 226 L442 226 L442 178" class="dash"/>
+  <text x="766" y="218" text-anchor="middle" class="ss">方向反了 → 桥接节点取反符号</text>
+</svg>

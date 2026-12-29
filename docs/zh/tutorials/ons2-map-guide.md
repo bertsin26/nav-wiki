@@ -81,5 +81,5 @@ description: 讲解如何用 Q9000 或 Odin1 / Odin1 Lite 采集建图数据，�
 
 - **地图构建完整图文教程（XAI / MindCloud Studio / `pcd_to_pgm.py` / GIMP）**：[Odin-Nav-Stack2 · map-tutorial.zh-CN.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.zh-CN.md)
 - **Q9000 + MindCloudX AI 场景一键转 Real2Sim 仿真**：[MT-Real2Sim-Tutorial · q9000-scanning-guide.zh-CN.md](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.zh-CN.md)
-- **自定义机器人底盘接入**：[Odin-Nav-Stack2 · 03_integrate_your_robot.zh-CN.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md)
-- **下一步日常操控**：[ONS2 控制台使用教程](/zh/tutorials/ons2-web-console)
+- **自定义机器人底盘接入**：[新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)（GitHub 参考：[03_integrate_your_robot.zh-CN.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md)）
+- **上传地图并启动日常操控**：[ONS2 控制台使用教程](/zh/tutorials/ons2-web-console)

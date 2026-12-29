@@ -81,5 +81,5 @@ This wiki covers the primary product workflow; for deep technical steps and full
 
 - **Full Map Building & Processing Guide (XAI / MindCloud Studio / `pcd_to_pgm.py` / GIMP)**: [Odin-Nav-Stack2 · map-tutorial.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)
 - **Q9000 + MindCloudX AI to MT-Real2Sim Scene Conversion**: [MT-Real2Sim-Tutorial · q9000-scanning-guide.md](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.md)
-- **Custom Robot Chassis Integration**: [Odin-Nav-Stack2 · 03_integrate_your_robot.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)
-- **Next step — daily operation**: [ONS2 Console Guide](/en/tutorials/ons2-web-console)
+- **Custom Robot Chassis Integration**: [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) (GitHub reference: [03_integrate_your_robot.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md))
+- **Upload maps & launch daily operation**: [ONS2 Console Guide](/en/tutorials/ons2-web-console)

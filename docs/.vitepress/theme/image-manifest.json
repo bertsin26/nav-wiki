@@ -475,6 +475,34 @@
       }
     ]
   },
+  "/images/ons2/robot-tuner-first-use-en.webp": {
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/images/ons2/robot-tuner-first-use-en-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/robot-tuner-first-use-en-960w.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/images/ons2/robot-tuner-first-use-zh.webp": {
+    "width": 1280,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/images/ons2/robot-tuner-first-use-zh-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/robot-tuner-first-use-zh-960w.webp",
+        "width": 960
+      }
+    ]
+  },
   "/images/ons2/robot-tuner-zh.webp": {
     "width": 1440,
     "height": 855,

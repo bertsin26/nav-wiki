@@ -29,7 +29,7 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
 | --- | --- | --- |
 | **感知传感器** | **Odin1**（USB 3.0）<br>**Odin1 Lite**（千兆网口） | 两者供电均为 **DC 12V / 2A**；Odin1 须直插主板蓝色 USB 3.0（5000 Mbps），Odin1 Lite 通过一分三航插网线接入（2-Pin 时间同步杜邦线默认悬空不接） |
 | **机载电脑** | **RK3576 / RK3588 开发板**<br>**Jetson Orin NX 载板**<br>**x86 NUC 迷你主机** | 要求 **Ubuntu 24.04**（`arm64` 或 `amd64`）、内存 ≥ 2 GB、可用存储 ≥ 15 GB |
-| **机器人底盘** | **SW01**、**宇树 Go2**、**AS2**、**AS2W**、**越疆 Lubot Mini**<br>**通用 `/cmd_vel` 底盘**（轮式 / 四足 / 自研） | 可视化调参页（`/robot-tuner`）一键切换底盘与横移约束；自定义底盘接入详见 [GitHub 机器人接入指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md)。**其它机器人型号欢迎在 [GitHub Issues](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/issues) 反馈给我们** |
+| **机器人底盘** | **宇树系列（Go2、AS2、AS2W）**、**璇玑系列（SW01）**、**松灵系列（Scout Mini）**、**越疆 Lubot Mini**<br>**通用 `/cmd_vel` 自定义底盘**（轮式 / 履带 / 四足） | 可视化调参页（`/robot-tuner`）一键切换底盘与横移约束；自定义底盘接入详见 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)。**其它机器人型号欢迎在 [GitHub Issues](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/issues) 反馈给我们** |
 
 ## 开箱物料清单
 
@@ -42,14 +42,15 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
 
 ## 新手完整路线图（从 0 到跑起来）
 
-顺着左侧 **ONS2 专栏** 从上往下读，6 步即可跑通整车：
+顺着左侧 **ONS2 专栏** 从上往下读，按 7 步即可跑通整车：
 
-1. **还没有 Ubuntu 24.04 系统？** → 先看 [开发板系统烧录教程](/zh/tutorials/board-system-flashing)（含 4 类开发板连电脑刷机接线图与步骤）。
-2. **下载安装向导** → 前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 获取 Windows / macOS / Linux 单文件图形工具。
-3. **接线、一键装机与调参** → 按 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide) 核对 Odin1 / Odin1 Lite 接线图、跑完 6 步一键装机，并在 `/robot-tuner` 拖滑块量好车体尺寸与传感器位姿（刚装完默认进入 **3D 无图模式**，无需先建图就能直接验车）。
-4. **制作与导出 3D 地图** → 按 [地图采集和导出教程](/zh/tutorials/ons2-map-guide) 使用 Q9000 或 Odin 设备采集数据，并通过 **MindCloudX AI（XAI）云平台**（推荐）或 MindCloud Studio 导出 `.pcd` + `.bin` 地图上传切换有图模式。
-5. **日常巡检、遥控与运维** → 按 [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) 打点巡检、语音下达指令、录包诊断；后续版本升级走 `:18099` 运维台即可。
-6. **更多进阶开发文档** → 自定义底盘、参数深调与语音模型部署可直接查阅 GitHub 上游文档：[机器人接入](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md) · [参数调优](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.zh-CN.md) · [语音模型部署](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/voice_model_deployment.md)。
+1. **开发板系统烧录教程** → 还没有 Ubuntu 24.04 系统时，先看 [开发板系统烧录教程](/zh/tutorials/board-system-flashing)（含 4 类开发板连电脑刷机接线图与步骤）。
+2. **ONS2 一键安装程序** → 前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 获取 Windows / macOS / Linux 单文件图形工具。
+3. **ONS2 从 0 部署使用教程** → 按 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide) 核对 Odin1 / Odin1 Lite 接线图、跑完 6 步一键装机，并在 `/robot-tuner` 拖滑块量好车体尺寸与传感器位姿。
+4. **新底盘适配指南（非预适配底盘必看）** → 第三方或自研底盘按 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation) 安装厂商 SDK、接入 `/cmd_vel` 并完成首次使用检查。
+5. **ONS2 控制台使用教程（默认 3D 无图首跑、遥控与巡检）** → 按 [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) 打点巡检、语音下达指令、录包诊断；后续版本升级走 `:18099` 运维台即可。
+6. **地图采集和导出教程（固定场地有图 3D 巡检）** → 按 [地图采集和导出教程](/zh/tutorials/ons2-map-guide) 使用 Q9000 或 Odin 设备采集数据，并通过 **MindCloudX AI（XAI）云平台**（推荐）或 MindCloud Studio 导出 `.pcd` + `.bin` 地图上传切换有图模式。
+7. **更多进阶开发文档（GitHub）** → 自定义底盘、参数深调与语音模型部署可直接查阅 GitHub 上游文档：[机器人接入](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md) · [参数调优](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.zh-CN.md) · [语音模型部署](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/voice_model_deployment.md)。
 
 ::: tip 新手首次上车安全提示
 首次接好自定义底盘测试时，建议先将轮子架空或在空旷平地用低速测试遥控前/后/左/右转向是否正确，确认右上角红色 **紧急停止** 按钮随时可一键刹停后再开启自动巡检。

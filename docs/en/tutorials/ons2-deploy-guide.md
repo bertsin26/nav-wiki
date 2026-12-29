@@ -19,7 +19,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 | --- | --- | --- |
 | Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
 | Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V / 2A`; leave O1L DuPont sync unconnected |
-| Chassis | SW01 (UDP `3601->3600`) or `/cmd_vel` | Switchable during install or in Robot Tuner |
+| Chassis | Officially supported: Unitree series (Go2, AS2, AS2W), Xuanji series (SW01), AgileX series (Scout Mini), Dobot Lubot Mini; plus generic `/cmd_vel` custom bases | For other bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
 
 ### Hardware Wiring (Odin1 / Odin1 Lite)
@@ -69,28 +69,28 @@ Pick your sensor section below and switch tabs for your onboard computer (both O
       tag: 'RK3576',
       title: 'RK3576 Board — Odin1 Lite Wiring',
       summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH1, supply DC 12V / 2A to the power branch, and leave the 2-pin time-sync DuPont cable unconnected by default.',
-      image: '/images/ons2/wiring/odin1lite-rk3576-en.svg',
+      image: '/images/ons2/wiring/odin1lite-rk3576-en.svg?v=2',
       alt: 'RK3576 board Odin1 Lite wiring diagram'
     },
     {
       tag: 'RK3588',
       title: 'RK3588 Board — Odin1 Lite Wiring',
       summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH2, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected by default.',
-      image: '/images/ons2/wiring/odin1lite-rk3588-en.svg',
+      image: '/images/ons2/wiring/odin1lite-rk3588-en.svg?v=2',
       alt: 'RK3588 board Odin1 Lite wiring diagram'
     },
     {
       tag: 'Orin NX',
       title: 'Jetson Orin NX Carrier — Odin1 Lite Wiring',
       summary: 'Connect the Ethernet branch of the 3-way aviation cable to the lower-right Ethernet cable, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
-      image: '/images/ons2/wiring/odin1lite-orin-nx-en.svg',
+      image: '/images/ons2/wiring/odin1lite-orin-nx-en.svg?v=2',
       alt: 'Jetson Orin NX carrier Odin1 Lite wiring diagram'
     },
     {
       tag: 'NUC',
       title: 'NUC Mini PC — Odin1 Lite Wiring',
       summary: 'Plug the Ethernet branch of the 3-way aviation cable directly into the rear LAN port, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
-      image: '/images/ons2/wiring/odin1lite-nuc-en.svg',
+      image: '/images/ons2/wiring/odin1lite-nuc-en.svg?v=2',
       alt: 'NUC mini PC Odin1 Lite wiring diagram'
     }
   ]"
@@ -172,25 +172,9 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
   ]"
 />
 
-### Adapting a New Chassis
-
-| Step | What to Do | Key Pitfalls to Avoid |
-| --- | --- | --- |
-| ① Connect control interface | In `/robot-tuner`, switch to **Generic `/cmd_vel`**, expand Advanced, and verify `cmd_vel topic` (default `/cmd_vel`) plus `ROS_DOMAIN_ID` (default `98`) | Your chassis bridge must subscribe to `geometry_msgs/Twist` (`+X` forward, `+Y` left, `+Z` CCW) and apply a **0.3–0.5 s** stale-command timeout that sends zero velocity |
-| ② Set kinematics & safe speed | For differential/tracked bases, click **Diff-drive** (locks `max_vy = 0`); enable strafe only for holonomic/quadruped bases that support it | Always start with the **Slow** speed tier and **Std/Wide** safety margin on the first run |
-| ③ Measure body & Odin1 pose | Enter tape-measured length/width/height plus Odin1 `X/Y/Z` offset and pitch (**tilted down is `+`**) | Check the side view so the teal self-clear box clears the floor by at least `5 cm` to prevent phantom floor obstacles, then click **Save & Restart Nav** |
-| ④ Run First-Use Check | Expand the **First-Use Check** panel in `/robot-tuner` to inspect live status | Complete the 6-point pre-drive checklist below before autonomous motion |
-
-#### 6-Point First-Run Checklist
-
-1. **Profile saved**: `/robot-tuner` shows Saved with zero red validation errors.
-2. **Bridge subscribed**: Your chassis bridge runs on the same `ROS_DOMAIN_ID`, and First-Use Check detects an external subscriber on `/cmd_vel` (or your custom topic).
-3. **Sensor online**: The 3D viewport shows live point cloud; pushing the robot by hand moves the pose smoothly in the matching direction.
-4. **Teleop direction check**: Preferably with wheels lifted or in an open area, open the **Teleop** tab and tap forward/back/left/right at low speed. Real motion must match screen directions; if reversed, invert signs in your chassis bridge before navigation.
-5. **E-Stop test**: While moving slowly, click the top-right red **E-Stop** (and physical E-Stop if present) and confirm immediate stop without auto-resuming.
-6. **Short mapless trial**: Keep default **Mapless 3D** mode and send a short `1–2 m` goal first to verify startup, obstacle avoidance, and clean stop before larger or mapped missions.
-
-> Need a starter ROS 2 Python `/cmd_vel` chassis bridge template? See the GitHub guide: [Integrate Your Own Robot](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md).
+::: tip Supported and custom chassis
+Officially supported: **Unitree Go2 / AS2 / AS2W, Xuanji SW01, AgileX Scout Mini, and Dobot Lubot Mini**. For any other third-party or custom base, go directly to 👉 **[New Chassis Adaptation Guide (with Python / C++ bridge templates, flow diagrams, and First-Use Check)](/en/tutorials/ons2-chassis-adaptation)**.
+:::
 
 ## Step 4: Starting 3D Navigation & Uploading Maps
 
@@ -209,7 +193,7 @@ Return to `http://<robot-ip>:18090` — **right after installation, ONS2 default
 
 <Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 3D Console" caption="See the ONS2 Console Guide for full controls." />
 
-> Next: [ONS2 Console Guide](/en/tutorials/ons2-web-console)
+> Next: using a custom chassis? Follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) first; otherwise head straight to the [ONS2 Console Guide](/en/tutorials/ons2-web-console), then the [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) when ready for mapped patrol.
 
 ## Step 5: OTA Updates & Rollback
 

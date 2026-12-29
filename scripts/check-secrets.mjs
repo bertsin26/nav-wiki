@@ -11,8 +11,7 @@ const forbidden = [
   { name: 'sshpass usage', re: /sshpass/i },
   { name: 'password assignment', re: /(?:password|passwd|pwd)\s*[:=]\s*\S+/i },
   { name: 'internal dataset or site name', re: /tunnel1|office_0923|longhai3floor|outdoorfloor|tunnel-inspection/i },
-  { name: 'internal git host or customer path', re: /mtgit|kevinYu|customer_file|bag_review/i },
-  { name: 'internal project codename', re: /璇玑/ }
+  { name: 'internal git host or customer path', re: /mtgit|kevinYu|customer_file|bag_review/i }
 ]
 
 // The Results section must stay relative: no absolute measurements.

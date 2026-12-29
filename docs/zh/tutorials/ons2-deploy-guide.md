@@ -19,7 +19,7 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
 | --- | --- | --- |
 | 机载电脑 | `Ubuntu 24.04` · 内存至少2GB · 存储空间至少15GB | 支持各类 `arm64`（aarch64）与 `amd64`（x86_64）Linux 机载电脑 |
 | 传感器连线与供电 | Odin1：蓝色 `USB 3.0`（`5000 Mbps`） · Odin1 Lite：千兆网口 | 传感器供电均为 `DC 12V / 2A`；O1L 杜邦时间同步线默认悬空不接 |
-| 底盘控制 | SW01（UDP `3601->3600`）或通用 `/cmd_vel` | 装机或调参页可随时切换 |
+| 底盘控制 | 官方已提供适配：宇树系列（Go2、AS2、AS2W）、璇玑系列（SW01）、松灵系列（Scout Mini）、越疆 Lubot Mini；另支持通用 `/cmd_vel` 自定义底盘 | 其它底盘请按 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation) 安装 SDK 并接入 `/cmd_vel` |
 | 网络与端口 | 操作电脑与机载电脑同局域网，开放 SSH `22` | 控制台 `:18090` · OTA `:18099` |
 
 ### 硬件接线示意（Odin1 / Odin1 Lite）
@@ -69,28 +69,28 @@ description: 4 步完成 ONS2 v0.3.0 一键装机、可视化调参、上传地�
       tag: 'RK3576',
       title: 'RK3576 开发板接 Odin1 Lite',
       summary: '一分三航插线的网线接入顶部千兆网口（ETH1），电源分支接 DC 12V / 2A 电源线，2-Pin 时间同步杜邦线默认悬空不接。',
-      image: '/images/ons2/wiring/odin1lite-rk3576-zh.svg',
+      image: '/images/ons2/wiring/odin1lite-rk3576-zh.svg?v=2',
       alt: 'RK3576 开发板接 Odin1 Lite 接线示意'
     },
     {
       tag: 'RK3588',
       title: 'RK3588 开发板接 Odin1 Lite',
       summary: '一分三航插线的网线接入顶部千兆网口（ETH2），电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
-      image: '/images/ons2/wiring/odin1lite-rk3588-zh.svg',
+      image: '/images/ons2/wiring/odin1lite-rk3588-zh.svg?v=2',
       alt: 'RK3588 开发板接 Odin1 Lite 接线示意'
     },
     {
       tag: 'Orin NX',
       title: 'Jetson Orin NX 载板接 Odin1 Lite',
       summary: '通过载板右下方网口线直连一分三航插线的网线，电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
-      image: '/images/ons2/wiring/odin1lite-orin-nx-zh.svg',
+      image: '/images/ons2/wiring/odin1lite-orin-nx-zh.svg?v=2',
       alt: 'Jetson Orin NX 载板接 Odin1 Lite 接线示意'
     },
     {
       tag: 'NUC',
       title: 'NUC 迷你主机接 Odin1 Lite',
       summary: '一分三航插线的网线直连后置 LAN 网口，电源分支接 DC 12V / 2A 电源线，时间同步杜邦线默认悬空不接。',
-      image: '/images/ons2/wiring/odin1lite-nuc-zh.svg',
+      image: '/images/ons2/wiring/odin1lite-nuc-zh.svg?v=2',
       alt: 'NUC 迷你主机接 Odin1 Lite 接线示意'
     }
   ]"
@@ -172,25 +172,9 @@ chmod +x ./odin-installer-*
   ]"
 />
 
-### 新底盘适配指南
-
-| 顺序 | 做什么 | 防踩坑要点 |
-| --- | --- | --- |
-| ① 对接控制接口 | 在 `/robot-tuner` 切换为 **通用 `/cmd_vel`**，展开高级参数核对 `cmd_vel topic`（默认 `/cmd_vel`）与 `ROS_DOMAIN_ID`（默认 `98`） | 底盘桥接节点必须订阅 `geometry_msgs/Twist`（`+X` 前、`+Y` 左、`+Z` 逆时针），并设置 **0.3–0.5 秒**指令超时，超时立即发零速 |
-| ② 设运动学与首测限速 | 差速/履带底盘点 **差速禁止**（锁定 `max_vy = 0`）；全向/四足按需开启横移 | 首测一律选 **保守** 速度档与 **标准/宽松** 安全余量 |
-| ③ 实测车身与 Odin1 位姿 | 填入卷尺实测长/宽/高，以及 Odin1 `X/Y/Z` 偏移和倾角（**低头为正**） | 看侧视图确认青色自清除盒离地至少 `5 cm`，避免地面假障碍；然后点 **保存并重启导航** |
-| ④ 运行首次使用检查 | 展开 `/robot-tuner` 的 **首次使用检查** 面板查看实时状态 | 自主运动前完成下方 6 项检查 |
-
-#### 换底盘首次上车 6 项检查
-
-1. **配置已落盘**：`/robot-tuner` 状态显示已保存，且没有红色校验错误。
-2. **接口与通信一致**：底盘桥接节点运行在同一个 `ROS_DOMAIN_ID`，首次使用检查能在 `/cmd_vel`（或自定义话题）检测到外部订阅者。
-3. **Odin1 点云与位姿在线**：3D 画面有点云；手推机器人时位姿按相同方向平滑移动。
-4. **低速点动验方向**：优先架空车轮或在空旷区打开 **遥控** 页，低速点前进/后退/左右，实车方向必须与画面一致；反向先在桥接节点修正符号。
-5. **验红色急停**：低速移动时点右上角红色 **急停**（以及物理急停，如有），确认立即刹停且不会自动恢复。
-6. **先无图短距试跑**：保持默认 **3D 无图模式**，先发 `1–2 m` 近点，确认能启动、避障并干净刹停，再做更大范围或有图任务。
-
-> 需要从零编写底盘 `/cmd_vel` 桥接节点示例（ROS 2 Python）？见 GitHub：[新机器人底盘接入指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)。
+::: tip 预适配底盘与自定义底盘
+官方已提供适配：**宇树 Go2 / AS2 / AS2W、璇玑 SW01、松灵 Scout Mini、越疆 Lubot Mini**。使用其它第三方或自研底盘时，请直接查看 👉 **[新底盘适配指南（含 Python / C++ 桥接模板、流程图与首次使用检查）](/zh/tutorials/ons2-chassis-adaptation)**。
+:::
 
 ## 第 4 步：启动 3D 导航与上传地图
 
@@ -209,7 +193,7 @@ chmod +x ./odin-installer-*
 
 <Figure src="/images/ons2/console-inspection-zh.webp" alt="ONS2 控制台 3D 巡检界面" caption="完整操作见 ONS2 控制台使用教程。" />
 
-> 下一步：[ONS2 控制台使用教程](/zh/tutorials/ons2-web-console)
+> 下一步：换用非预适配底盘先看 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)；已适配底盘直接进入 [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console)，需要固定场地有图巡检再看 [地图采集和导出教程](/zh/tutorials/ons2-map-guide)。
 
 ## 第 5 步：后续更新与一键回滚
 

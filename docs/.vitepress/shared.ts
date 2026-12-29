@@ -74,8 +74,9 @@ export const reports: WikiEntry[] = [
 
 /**
  * Dedicated ONS2 column ordered chronologically from first-time product
- * understanding to board flashing, installer download, deployment/mapping,
- * and daily Web Console operation while keeping existing page URLs stable.
+ * understanding to board flashing, installer download, deployment, chassis
+ * adaptation, daily Web Console operation, and mapped patrol while keeping
+ * existing page URLs stable.
  */
 export const ons2Column: WikiColumnItem[] = [
   {
@@ -123,14 +124,14 @@ export const ons2Column: WikiColumnItem[] = [
     }
   },
   {
-    path: 'tutorials/ons2-map-guide',
+    path: 'tutorials/ons2-chassis-adaptation',
     title: {
-      zh: '地图采集和导出教程',
-      en: 'Map Capture & Export Guide'
+      zh: '新底盘适配指南',
+      en: 'New Chassis Adaptation Guide'
     },
     summary: {
-      zh: '用 Q9000 或 Odin1 采集建图数据，通过 MindCloudX AI（XAI）云平台（推荐）或 MindCloud Studio 导出 .pcd 与 .bin 接入 ONS2。',
-      en: 'Capture mapping data with Q9000 or Odin1 and export .pcd + .bin maps via MindCloudX AI (recommended) or MindCloud Studio.'
+      zh: '第三方或自研底盘接入：安装厂商 SDK，复制 ROS 2 Python/C++ /cmd_vel 桥接模板，在 /robot-tuner 标定并完成首次使用检查。',
+      en: 'Integrate third-party or custom bases: install the vendor SDK, copy ROS 2 Python/C++ /cmd_vel bridge templates, calibrate in /robot-tuner, and run First-Use Check.'
     }
   },
   {
@@ -142,6 +143,17 @@ export const ons2Column: WikiColumnItem[] = [
     summary: {
       zh: '图文讲解巡检打点、自然语言指令、实时遥控、深浅色主题、机器人调参、工具与诊断。',
       en: 'Illustrated walkthrough of Patrol, Command, Teleop, Light/Dark themes, Robot Tuner, Tools, and Diagnostics.'
+    }
+  },
+  {
+    path: 'tutorials/ons2-map-guide',
+    title: {
+      zh: '地图采集和导出教程',
+      en: 'Map Capture & Export Guide'
+    },
+    summary: {
+      zh: '用 Q9000 或 Odin1 采集建图数据，通过 MindCloudX AI（XAI）云平台（推荐）或 MindCloud Studio 导出 .pcd 与 .bin 接入 ONS2。',
+      en: 'Capture mapping data with Q9000 or Odin1 and export .pcd + .bin maps via MindCloudX AI (recommended) or MindCloud Studio.'
     }
   }
 ]
@@ -176,7 +188,8 @@ export const entries: WikiEntry[] = [
 /**
  * The dedicated ONS2 column comes right after Overview in chronological order
  * so operators go from product overview -> OS flashing -> installer -> deploy
- * -> Web Console, followed by algorithm entries and evaluation reports.
+ * -> chassis adaptation -> Web Console -> mapped patrol, followed by algorithm
+ * entries and evaluation reports.
  */
 export function sidebar(locale: Locale) {
   return [
