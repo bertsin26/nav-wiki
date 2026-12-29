@@ -81,6 +81,11 @@ description: Visual guide to the :18090 browser console with a walkthrough video
   ]"
 />
 
+## Diagnostics & Patrol Troubleshooting
+
+- **Explicit pause reasons**: When the planner or safety gate automatically pauses a patrol, the console status directly shows the concrete reason and remediation hint — for example, area unscanned, target occupied, too close to target, target/body height mismatch, or localization/odometry loss — so the root cause can be checked immediately.
+- **Health Check profile verification**: A persistent Chassis Profile card at the top of **Diagnostics → Node Health** shows the active chassis type and dimensions, with amber/red warnings when default SW01 parameters are still in use, `robot_profile.yaml` changed without restarting the navigation stack, or no external node subscribes to `/cmd_vel` on a generic chassis.
+
 ## Quick Reference
 
 | Task | Where |

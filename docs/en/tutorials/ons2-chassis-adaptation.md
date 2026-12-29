@@ -11,7 +11,7 @@ description: "Integrate a third-party or custom chassis with ONS2: install the v
 
 | Chassis type | What to do |
 | --- | --- |
-| **Officially supported chassis** (no custom bridge needed) | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, and **Dobot Lubot Mini**. Select the matching chassis in the installer, then only verify body size and sensor pose in `/robot-tuner`. |
+| **Officially supported chassis** (no custom bridge needed) | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, and **Dobot Lubot Mini**. After deploying with the matching official adaptation package, only verify body size and sensor pose in `/robot-tuner`. |
 | **Other third-party / custom bases** (wheeled / tracked / quadruped) | Follow the 4 steps on this page to install the vendor SDK, write the `/cmd_vel` bridge node, and complete the first-drive checks. |
 
 <Figure src="/images/ons2/chassis-adapt-flow-en.svg" alt="Four-step new chassis adaptation workflow" caption="Adaptation flow: verify vendor low-level control first, bridge standard /cmd_vel, then tune visually and complete the first-drive safety checks." :priority="true" />
@@ -223,6 +223,13 @@ int main(int argc, char ** argv)
 
 :::
 
+You can also use the runnable standalone templates in the repository: [examples/generic_chassis_bridge](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/tree/main/examples/generic_chassis_bridge) (Python, C++, `CMakeLists.txt`, and full verification notes). Follow the README dry-run flow first to verify subscription, clamping, and the `0.4 s` zero-velocity watchdog before replacing the vendor SDK hook:
+
+```bash
+python3 examples/generic_chassis_bridge/python/cmd_vel_bridge.py --differential --dry-run
+ros2 run generic_cmd_vel_bridge cmd_vel_bridge --ros-args -p differential:=true -p dry_run:=true
+```
+
 After starting the bridge node, verify the subscription with these 3 lines:
 
 ```bash
@@ -242,6 +249,8 @@ ros2 topic info /cmd_vel -v  # Subscription count / list should include my_robot
 3. Tape-measure and enter body length/width/height plus Odin1 `X/Y/Z` offset and pitch relative to the body center (**tilted down is `+`**). In the side view, make sure the teal self-clear box clears the floor by at least **`5 cm`** to prevent phantom floor obstacles.
 
 4. Click **Save & Restart Nav**, then wait for the status line to show Saved with zero red validation errors.
+
+Once saved, `robot_profile.yaml` is the single source of truth: both the navigation launch scripts and `web_console` automatically load its `cmd_vel topic` / `ROS_DOMAIN_ID`; if the console is already running, restart it after changing the topic or domain.
 
 ## Step 4: Run First-Use Check & 6-Point Safe First Drive
 
@@ -275,6 +284,8 @@ ros2 topic info /cmd_vel -v  # Subscription count / list should include my_robot
 5. **E-Stop test**: While moving slowly, click the top-right red **E-Stop** (and physical E-Stop if present) and confirm immediate stop without auto-resuming.
 
 6. **Short mapless trial**: Keep default **Mapless 3D** mode and send a short `1–2 m` goal first to verify startup, obstacle avoidance, and clean stop before larger or mapped missions.
+
+For troubleshooting, open **More → Diagnostics** in the main console: the Chassis Profile card at the top of **Node Health** continuously checks whether the saved profile matches the running navigation stack and whether a generic chassis has an external `/cmd_vel` subscriber.
 
 ## Troubleshooting & Next Steps
 

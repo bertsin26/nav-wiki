@@ -11,7 +11,7 @@ description: "面向第三方或自研底盘的 ONS2 接入指南：安装厂商
 
 | 底盘类型 | 应该怎么做 |
 | --- | --- |
-| **官方已提供适配的底盘**（无需自写桥接） | **宇树系列（Go2、AS2、AS2W）**、**璇玑系列（SW01）**、**松灵系列（Scout Mini）**、**越疆 Lubot Mini**。按装机向导选择对应底盘后，只需在 `/robot-tuner` 核对车身与传感器位姿。 |
+| **官方已提供适配的底盘**（无需自写桥接） | **宇树系列（Go2、AS2、AS2W）**、**璇玑系列（SW01）**、**松灵系列（Scout Mini）**、**越疆 Lubot Mini**。使用对应官方适配包完成部署后，只需在 `/robot-tuner` 核对车身与传感器位姿。 |
 | **其它第三方 / 自研底盘**（轮式 / 履带 / 四足等） | 按本页 4 步完成厂商 SDK 安装、`/cmd_vel` 桥接节点编写与首跑检查。 |
 
 <Figure src="/images/ons2/chassis-adapt-flow-zh.svg" alt="新底盘适配四步流程图" caption="新底盘适配主线：先验厂商底层控制，再接标准 /cmd_vel，最后可视化标定并完成首跑检查。" :priority="true" />
@@ -223,6 +223,13 @@ int main(int argc, char ** argv)
 
 :::
 
+也可以直接使用仓库中可运行的独立模板：[examples/generic_chassis_bridge](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/tree/main/examples/generic_chassis_bridge)（含 Python、C++、`CMakeLists.txt` 与完整验证说明）。先按 README 用 dry-run 验证订阅、限幅与 `0.4 s` 超时零速保护，再替换厂商 SDK 钩子：
+
+```bash
+python3 examples/generic_chassis_bridge/python/cmd_vel_bridge.py --differential --dry-run
+ros2 run generic_cmd_vel_bridge cmd_vel_bridge --ros-args -p differential:=true -p dry_run:=true
+```
+
 启动桥接节点后，用下面 3 行确认它确实订阅了速度话题：
 
 ```bash
@@ -242,6 +249,8 @@ ros2 topic info /cmd_vel -v  # Subscription count / 订阅者列表中应出现 
 3. 卷尺实测并填入车长/宽/高及 Odin1 相对车身中心的 `X/Y/Z` 与倾角（**低头为正 `+`**），看侧视图确认青色自清除盒底边离地至少 **`5 cm`**（避免平地误报假障碍）。
 
 4. 点击 **保存并重启导航**，等待状态栏显示「已保存」且无红色参数冲突。
+
+保存后，`robot_profile.yaml` 是单一事实来源：导航栈启动脚本与 `web_console` 都会自动读取其中的 `速度话题` / `ROS_DOMAIN_ID`；如果控制台已在运行，修改话题或域后需重启控制台。
 
 ## 第 4 步：完成「首次使用检查」与 6 项安全首跑
 
@@ -275,6 +284,8 @@ ros2 topic info /cmd_vel -v  # Subscription count / 订阅者列表中应出现 
 5. **验红色急停**：低速移动时点右上角红色 **急停**（以及物理急停，如有），确认立即刹停且不会自动恢复。
 
 6. **先无图短距试跑**：保持默认 **3D 无图模式**，先发 `1–2 m` 近点，确认能启动、避障并干净刹停，再做更大范围或有图任务。
+
+排查时打开主控制台 **更多 → 诊断**：「节点健康」顶部的底盘参数卡片会持续核对磁盘配置与运行中的导航栈是否一致，并检查通用底盘 `/cmd_vel` 的外部订阅状态。
 
 ## 常见问题与下一步
 

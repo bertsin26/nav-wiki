@@ -476,8 +476,8 @@
     ]
   },
   "/images/ons2/robot-tuner-first-use-en.webp": {
-    "width": 1280,
-    "height": 960,
+    "width": 1440,
+    "height": 920,
     "variants": [
       {
         "src": "/images/ons2/robot-tuner-first-use-en-480w.webp",
@@ -490,8 +490,8 @@
     ]
   },
   "/images/ons2/robot-tuner-first-use-zh.webp": {
-    "width": 1280,
-    "height": 960,
+    "width": 1440,
+    "height": 920,
     "variants": [
       {
         "src": "/images/ons2/robot-tuner-first-use-zh-480w.webp",
