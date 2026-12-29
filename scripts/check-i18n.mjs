@@ -54,7 +54,7 @@ function headings(body) {
 
 function missingLinkTarget(link, file) {
   if (/^(https?:|mailto:|#)/.test(link)) return null
-  const clean = link.split('#')[0]
+  const clean = link.split('#')[0].split('?')[0]
   if (!clean) return null
 
   const bases = clean.startsWith('/')

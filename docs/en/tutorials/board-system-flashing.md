@@ -59,7 +59,7 @@ Flashing from a host requires Force Recovery Mode:
 3. Connect power, and release the button once the host detects the device.
 4. Run `lsusb` on the Ubuntu host and confirm an NVIDIA USB device is present before flashing.
 
-<Figure src="/images/ons2/wiring/flash-orin-nx-en.svg" alt="Jetson Orin NX carrier board PC flashing wiring diagram" caption="Jetson Orin NX carrier flashing wiring: connect the left Type-C port to the Ubuntu host and the right XT30 port to DC power." />
+<Figure src="/images/ons2/wiring/flash-orin-nx-en.svg?v=2" alt="Jetson Orin NX carrier board PC flashing wiring diagram" caption="Jetson Orin NX carrier flashing wiring: connect the left Type-C port to the Ubuntu host and the right XT30 port to DC power." />
 
 > **Flashing sequence**: 1) With power off, connect the left **USB-C flashing cable** → 2) Hold the middle-left **REC key** while connecting the right **XT30 power** → 3) Hold for ~3 s and release, then run `lsusb` on the host to verify the NVIDIA device before flashing.
 
@@ -157,14 +157,14 @@ In LOADER / MASKROM mode, the board only runs low-level boot code without Linux 
       tag: 'RK3588',
       title: 'RK3588 Board — PC Flashing Wiring',
       summary: 'Connect the right USB 2.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up (or tap RESET while holding) for LOADER mode, or MASKROM on PCB for force recovery.',
-      image: '/images/ons2/wiring/flash-rk3588-en.svg',
+      image: '/images/ons2/wiring/flash-rk3588-en.svg?v=2',
       alt: 'RK3588 board PC flashing wiring diagram'
     },
     {
       tag: 'RK3576',
       title: 'RK3576 Board — PC Flashing Wiring',
       summary: 'Connect the top USB 3.0 OTG Type-C port directly to the PC with DC 12V power; hold the 3rd side RECOVERY key on power-up (or tap RESET while holding) for LOADER mode (MASKROM key is on the back of the PCB).',
-      image: '/images/ons2/wiring/flash-rk3576-en.svg',
+      image: '/images/ons2/wiring/flash-rk3576-en.svg?v=2',
       alt: 'RK3576 board PC flashing wiring diagram'
     }
   ]"
@@ -262,7 +262,7 @@ The Ubuntu documentation reports a known issue in Ventoy 1.1.11 that prevents Ub
 2. Press the boot menu key at startup (usually `F12`) and choose the USB stick.
 3. Follow the installer, preferring a minimal install with third-party drivers.
 
-<Figure src="/images/ons2/wiring/flash-nuc-en.svg" alt="NUC mini PC Ubuntu 24.04 USB installation wiring diagram" caption="NUC mini PC USB installation wiring: connect rear DC power, HDMI display, Ethernet, and bootable USB stick, plus front keyboard/mouse." />
+<Figure src="/images/ons2/wiring/flash-nuc-en.svg?v=2" alt="NUC mini PC Ubuntu 24.04 USB installation wiring diagram" caption="NUC mini PC USB installation wiring: connect rear DC power, HDMI display, Ethernet, and bootable USB stick, plus front keyboard/mouse." />
 
 > **Installation sequence**: 1) Connect the **Ubuntu 24.04 boot USB**, **HDMI display**, keyboard/mouse, and **DC power** (Ethernet recommended) → 2) Press **F12** at boot to install from USB → 3) Remove the USB stick after installation, reboot, and enable SSH.
 
