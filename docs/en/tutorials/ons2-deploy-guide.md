@@ -28,7 +28,7 @@ Loop closure and relocalization for **Odin1 Lite (O1L)** run on the host (onboar
 
 ### Odin1 Lite Firmware Upgrade & Quick Health Check
 
-After plugging O1L into the onboard computer, open the Dashboard in your browser at `http://<device IP>:8080` (see the factory-default IP on the device label or manual) to verify and upgrade the firmware, and quickly confirm that point-cloud and odometry outputs are working.
+After plugging O1L into the onboard computer, open the Dashboard in your browser at `http://<device IP>:8080` (default `192.168.1.251`) to verify and upgrade the firmware, and quickly confirm that point-cloud and odometry outputs are working.
 ### Hardware Wiring (Odin1 / Odin1 Lite)
 
 Pick your sensor section below and switch tabs for your onboard computer (both Odin1 and Odin1 Lite require **DC 12V / 2A** power):
