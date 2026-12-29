@@ -12,7 +12,7 @@ description: Manifold Tech NAV WIKI 的三条分流路线与阅读方式。
 | 路线 | 适用场景 | 推荐入口 |
 | --- | --- | --- |
 | **01 装机部署** | 新机载电脑从 0 安装 ONS2 并调参 | [快速了解 ONS2](/zh/tutorials/ons2-overview) · [开发板系统烧录](/zh/tutorials/board-system-flashing) · [从 0 部署教程](/zh/tutorials/ons2-deploy-guide) · [地图采集和导出教程](/zh/tutorials/ons2-map-guide) · [一键安装程序](/zh/downloads/odin-installer) |
-| **02 操控运维** | 巡检打点、语音遥控、OTA 升级回滚 | [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) |
+| **02 操控运维** | 巡检打点、语音遥控、日志与诊断 | [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) |
 | **03 算法评测** | 查阅架构、3DGS 仿真与真机实测 | [Odin-Nav-Stack2（v0.2）](/zh/entries/odin-nav-stack2) · [SRU-Odin](/zh/entries/sru-odin) · [MT-Real2Sim](/zh/entries/mt-real2sim-tutorial) · [Lingbot-nav](/zh/reports/lingbot-navi) · [LightNav-0](/zh/reports/lightnav-0) · [Manifold4D](/zh/entries/manifold4d) |
 
 ## 维护约定

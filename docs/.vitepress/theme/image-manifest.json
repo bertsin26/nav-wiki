@@ -461,20 +461,6 @@
       }
     ]
   },
-  "/images/ons2/ota-console.webp": {
-    "width": 1440,
-    "height": 990,
-    "variants": [
-      {
-        "src": "/images/ons2/ota-console-480w.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/ons2/ota-console-960w.webp",
-        "width": 960
-      }
-    ]
-  },
   "/images/ons2/robot-tuner-en.webp": {
     "width": 1440,
     "height": 855,

@@ -66,13 +66,9 @@ const tracks = computed(() => [
   {
     num: '02',
     title: isZh.value ? '日常操控与运维' : 'Operate & Maintain',
-    desc: isZh.value ? '巡检打点、语音指令、遥控与在线 OTA。' : 'Patrol, voice commands, teleop, and OTA.',
+    desc: isZh.value ? '巡检打点、语音指令、遥控与日志诊断。' : 'Patrol, voice commands, teleop, and diagnostics.',
     links: [
       { label: isZh.value ? 'ONS2 控制台使用教程' : 'ONS2 Console Guide', href: to('/tutorials/ons2-web-console'), primary: true },
-      {
-        label: isZh.value ? '在线签名 OTA 升级与一键回滚' : 'Signed OTA & Rollback',
-        href: to(isZh.value ? '/tutorials/ons2-deploy-guide#第-5-步后续更新与一键回滚' : '/tutorials/ons2-deploy-guide#step-5-ota-updates-and-rollback')
-      },
       {
         label: isZh.value ? '常见故障与排障速查表' : 'Troubleshooting Lookup',
         href: to(isZh.value ? '/tutorials/ons2-deploy-guide#常见问题速查' : '/tutorials/ons2-deploy-guide#troubleshooting-lookup')

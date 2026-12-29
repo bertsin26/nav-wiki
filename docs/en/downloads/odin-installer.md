@@ -53,4 +53,4 @@ chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> Full 1:15 walkthrough video, post-install tuning, maps, and OTA updates: [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
+> Full 1:15 walkthrough video, post-install tuning, and maps: [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).

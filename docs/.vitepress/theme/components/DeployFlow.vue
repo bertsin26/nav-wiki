@@ -65,21 +65,6 @@ const stages = [
       surface: ':18090',
       href: '#step-4-starting-3d-navigation-uploading-maps'
     }
-  },
-  {
-    num: '05',
-    zh: {
-      title: '签名 OTA 与回滚',
-      desc: '支持在线签名升级、离线包升级与异常自动回滚',
-      surface: ':18099',
-      href: '#第-5-步-后续更新与一键回滚'
-    },
-    en: {
-      title: 'Signed OTA & Rollback',
-      desc: 'Signed online upgrades, offline .tar.zst & auto rollback',
-      surface: ':18099',
-      href: '#step-5-ota-updates-rollback'
-    }
   }
 ]
 
@@ -120,8 +105,8 @@ const items = computed(() =>
       <span class="deploy-flow__footer-tag"><code>/opt/odin/data/</code></span>
       <span class="deploy-flow__footer-text">{{
         isZh
-          ? '宿主机数据卷统一保存地图、路线与 robot_profile.yaml，重建与 OTA 不丢失'
-          : 'Host volume preserves maps, routes & robot_profile.yaml across OTA upgrades'
+          ? '宿主机数据卷统一保存地图、路线与 robot_profile.yaml，重建容器不丢失'
+          : 'Host volume preserves maps, routes & robot_profile.yaml across container rebuilds'
       }}</span>
     </div>
   </div>

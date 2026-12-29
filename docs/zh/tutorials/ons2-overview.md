@@ -5,13 +5,13 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
 
 # 快速了解 ONS2
 
-> **Odin-Nav-Stack2（ONS2）** 是为搭载 **Odin1 / Odin1 Lite** 的轮式或四足机器人打造的一套「开箱即用的自主导航大脑」——**零 ROS 2 源码编译**，通过浏览器即可完成装机、调参、3D 巡检、语音指令、远程遥控与在线升级（当前产品版 **v0.3.0**）。请持续关注 ManifoldTech 版本发布信息，及时使用最新版，获得更多功能支持。
+> **Odin-Nav-Stack2（ONS2）** 是为搭载 **Odin1 / Odin1 Lite** 的轮式或四足机器人打造的一套「开箱即用的自主导航大脑」——**零 ROS 2 源码编译**，通过浏览器即可完成装机、调参、3D 巡检、语音指令与远程遥控（当前产品版 **v0.3.0**）。请持续关注 ManifoldTech 版本发布信息，及时使用最新版，获得更多功能支持。
 
 <Figure src="/images/ons2/console-inspection-zh.webp" alt="ONS2 控制台 3D 点云与自主巡检实时画面" caption="打开浏览器即可直观操控：3D 点云实时定位、打点循环巡检、实时避障与一键急停。" :priority="true" />
 
 ## ONS2 能做什么
 
-拿到一台装好传感器的机器人后，ONS2 直接提供以下 7 项核心能力，无需自己写导航算法：
+拿到一台装好传感器的机器人后，ONS2 直接提供以下 6 项核心能力，无需自己写导航算法：
 
 <FeatureDeck
   :items="[
@@ -20,8 +20,7 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
     { num: '03', tag: '避障', title: '实时避障与局部规划', summary: '遇到临时行人、纸箱、窄门等障碍自动绕行或刹停，盲区障碍短时记忆。', useCase: '办公区行人避让、狭窄通道通行' },
     { num: '04', tag: '语音', title: '自然语言与语音指令', summary: '在控制台输入或说出目的地（如去某个点位），自动规划 3D 路线前往。', useCase: '展会演示、非专业人员零门槛下达任务' },
     { num: '05', tag: '技能生态', title: '插件化技能市场', summary: '开放式技能插件生态，涵盖 VLM 视觉巡检、智能对话聊天、车牌识别等能力，按需搭配自由编排。', useCase: '巡检异常识别、人机语音交互、园区车辆核查与定制化任务流' },
-    { num: '06', tag: '远程操控', title: '浏览器远程监控与遥控', summary: '电脑/平板打开网页（:18090）看 3D 点云、相机画面、虚拟摇杆接管与一键急停。', useCase: '现场试跑、窄门人工微调、远程值守' },
-    { num: '07', tag: '运维升级', title: '局域网一键 OTA 升级', summary: '通过运维页（:18099）在线验签升级或一键回滚，已有地图与参数自动保留。', useCase: '后续版本迭代，无需重新拆机刷镜像' }
+    { num: '06', tag: '远程操控', title: '浏览器远程监控与遥控', summary: '电脑/平板打开网页（:18090）看 3D 点云、相机画面、虚拟摇杆接管与一键急停。', useCase: '现场试跑、窄门人工微调、远程值守' }
   ]"
   :page-size="3"
 />
@@ -51,7 +50,7 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
 2. **ONS2 一键安装程序** → 前往 [ONS2 一键安装程序](/zh/downloads/odin-installer) 获取 Windows / macOS / Linux 单文件图形工具。
 3. **ONS2 从 0 部署使用教程** → 按 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide) 核对 Odin1 / Odin1 Lite 接线图、跑完 6 步一键装机，并在 `/robot-tuner` 拖滑块量好车体尺寸与传感器位姿。
 4. **新底盘适配指南（非预适配底盘必看）** → 第三方或自研底盘按 [新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation) 安装厂商 SDK、接入 `/cmd_vel` 并完成首次使用检查。
-5. **ONS2 控制台使用教程（默认 3D 无图首跑、遥控与巡检）** → 按 [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) 打点巡检、语音下达指令、录包诊断；后续版本升级走 `:18099` 运维台即可。
+5. **ONS2 控制台使用教程（默认 3D 无图首跑、遥控与巡检）** → 按 [ONS2 控制台使用教程](/zh/tutorials/ons2-web-console) 打点巡检、语音下达指令、录包诊断。
 6. **地图采集和导出教程（固定场地有图 3D 巡检）** → 按 [地图采集和导出教程](/zh/tutorials/ons2-map-guide) 使用 Q9000 或 Odin 设备采集数据，并通过 **MindCloudX AI（XAI）云平台**（推荐）或 MindCloud Studio 导出 `.pcd` + `.bin` 地图上传切换有图模式。
 7. **更多进阶开发文档（GitHub）** → 自定义底盘、参数深调与语音模型部署可直接查阅 GitHub 上游文档：[机器人接入](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.zh-CN.md) · [参数调优](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/02_parameter_tuning.zh-CN.md) · [语音模型部署](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/voice_model_deployment.md)。
 

@@ -53,4 +53,4 @@ chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> 完整的 1:15 实操视频、安装后调参、上传地图与 OTA 升级步骤见 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。
+> 完整的 1:15 实操视频、安装后调参与上传地图步骤见 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。

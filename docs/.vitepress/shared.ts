@@ -119,8 +119,8 @@ export const ons2Column: WikiColumnItem[] = [
       en: 'ONS2 Deployment & Setup Guide'
     },
     summary: {
-      zh: '图文详解硬件接线、一键装机、可视化调参、建图与启动 3D 导航，以及后续签名 OTA 升级回滚。',
-      en: 'Illustrated end-to-end guide covering hardware wiring, one-click setup, visual tuning, 3D mapping & launch, and signed OTA updates.'
+      zh: '图文详解硬件接线、一键装机、可视化调参，以及建图与启动 3D 导航。',
+      en: 'Illustrated end-to-end guide covering hardware wiring, one-click setup, visual tuning, and 3D mapping & launch.'
     }
   },
   {

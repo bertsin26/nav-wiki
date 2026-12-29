@@ -1,11 +1,11 @@
 ---
 title: ONS2 Deployment & Setup Guide
-description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning, 3D mapping, and signed OTA updates.
+description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning, and 3D mapping.
 ---
 
 # ONS2 Deployment & Setup Guide
 
-> Zero ROS 2 compilation. Follow 4 steps (**Install → Tune → Map & Navigate → OTA**) on ONS2 `v0.3.0`.
+> Zero ROS 2 compilation. Follow 4 steps (**Prerequisites → Install → Tune → Map & Navigate**) on ONS2 `v0.3.0`.
 
 > If the onboard computer has no system yet, follow the [Board OS Flashing Guide](/en/tutorials/board-system-flashing) to bring it to Ubuntu 24.04 first, then return to this page.
 
@@ -20,7 +20,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 | Onboard PC | `Ubuntu 24.04` · at least 2 GB RAM · at least 15 GB storage | Supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
 | Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V / 2A`; leave O1L DuPont sync unconnected |
 | Chassis | Officially supported: Unitree series (Go2, AS2, AS2W), Xuanji series (SW01), AgileX series (Scout Mini), Dobot Lubot Mini; plus generic `/cmd_vel` custom bases | For other bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) |
-| Network & Ports | Same LAN + SSH `22` | Console `:18090` · OTA `:18099` |
+| Network & Ports | Same LAN + SSH `22` | Console `:18090` |
 
 ::: warning Odin1 Lite loop closure and relocalization depend on the host architecture
 Loop closure and relocalization for **Odin1 Lite (O1L)** run on the host (onboard computer), so compatibility depends on the onboard-computer architecture. Currently supported are **Odin NX**, **Orin AGX**, **Jetson Thor**, **Rockchip RK3588**, and **some x86 processors**. The O1 Lite relocalization algorithm download script will be updated at the fixed cloud version management link: [Download O1 Lite algorithm script](https://version.manifoldtech.cn/download/odinalgodownloadscript?lang=en).
@@ -150,7 +150,7 @@ chmod +x ./odin-installer-*
     {
       tag: 'Install Progress',
       title: '6-Stage Install with Power-Loss Guard',
-      summary: 'Keep power and Ethernet connected until verification confirms :18090 and :18099 PASS.',
+      summary: 'Keep power and Ethernet connected until verification confirms :18090 PASS.',
       image: '/images/ons2/installer-progress.webp',
       alt: 'Installer progress screen'
     }
@@ -186,7 +186,7 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
     { id: 2, x: 37, y: 71, title: 'Side View + Pitch Ray', body: 'Verify clearance and downward pitch (+ = tilted down) so self-clear clears the floor.' },
     { id: 3, x: 84, y: 18, title: 'Chassis & Strafe', body: 'Pick SW01 or /cmd_vel; disabling strafe locks max_vy = 0 automatically.' },
     { id: 4, x: 84, y: 58, title: 'Size & Mount Offsets', body: 'Enter tape-measured body dimensions and Odin1 offset from robot center.' },
-    { id: 5, x: 91, y: 95, title: 'Save & Restart', body: 'Persists robot_profile.yaml under /opt/odin/data/config across OTA updates.' }
+    { id: 5, x: 91, y: 95, title: 'Save & Restart', body: 'Persists robot_profile.yaml under /opt/odin/data/config and applies after restarting navigation.' }
   ]"
 />
 
@@ -213,25 +213,11 @@ Return to `http://<robot-ip>:18090` — **right after installation, ONS2 default
 
 > Next: using a custom chassis? Follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) first; otherwise head straight to the [ONS2 Console Guide](/en/tutorials/ons2-web-console), then the [Map Capture & Export Guide](/en/tutorials/ons2-map-guide) when ready for mapped patrol.
 
-## Step 5: OTA Updates & Rollback
-
-Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads, and one-click rollback while keeping `/opt/odin/data` intact:
-
-<WikiVideo
-  src="/videos/ons2/ons2-ota-update-walkthrough-en.mp4"
-  poster="/videos/ons2/ons2-ota-update-walkthrough-en-poster.webp"
-  title="Step 5 walkthrough: signed OTA upgrade"
-  caption="Run runtime diagnostics, check and verify the signed release, follow the job log, and switch to 0.3.1."
-  duration="0:53"
-/>
-
-<Figure src="/images/ons2/ota-console.webp" alt="ONS2 Onboard OTA Console (:18099)" caption="Runtime diagnostics, Ed25519 signature verification, offline .tar.zst upload, and automatic rollback." />
-
 ## Troubleshooting Lookup
 
 <SmartTable
   category-key="cat"
-  placeholder="Search symptoms (e.g. USB, power, diff-drive, OTA)…"
+  placeholder="Search symptoms (e.g. USB, power, diff-drive, relocalization)…"
   :columns="[
     { key: 'cat', label: 'Area' },
     { key: 'symptom', label: 'Symptom' },
@@ -247,10 +233,9 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
     { cat: 'Hardware', symptom: 'Odin1 reports USB 2.0', fix: 'Use a native blue USB 3.0 port without hubs (target: 5000 Mbps).' },
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },
     { cat: 'Tuning', symptom: 'Phantom floor obstacles', fix: 'Check Odin1 pitch sign (+ = tilted down) and self-clear clearance.' },
-    { cat: 'OTA', symptom: 'Upgrade/rollback refused', fix: 'Stop active navigation in :18090 first, then retry on :18099.' },
     { cat: 'Hardware', symptom: 'Odin1 Lite not discovered over Ethernet', fix: 'Verify DC 12V / 2A power and NIC link LED, set a matching-subnet static IP (or local DHCP) on the direct NIC, and confirm ping succeeds.' },
     { cat: 'Nav', symptom: 'Relocalization fails in Mapped mode', fix: 'Move the robot within ~1 m / ±10° of the original mapping path in a feature-rich area and gently rotate; verify .pcd and .bin match.' },
     { cat: 'Chassis', symptom: 'Path planned but custom chassis does not move', fix: 'Confirm /cmd_vel is selected in /robot-tuner, check your base subscribes to geometry_msgs/Twist (X-forward, Y-left, Z-up), and release E-Stop.' },
-    { cat: 'Console', symptom: 'Cannot reach :18090', fix: 'Run Runtime Diagnostics on :18099 or inspect docker ps.' }
+    { cat: 'Console', symptom: 'Cannot reach :18090', fix: 'Inspect docker ps on the onboard computer to check container status.' }
   ]"
 />
