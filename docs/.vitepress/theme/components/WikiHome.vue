@@ -45,16 +45,6 @@ const previews: PreviewSlide[] = [
     },
     fit: 'contain',
     link: '/entries/mt-real2sim-tutorial'
-  },
-  {
-    id: 'lingbot',
-    tab: { zh: 'Lingbot-nav', en: 'LingBot-Navi' },
-    image: {
-      zh: '/images/lingbot-navi/arch.webp',
-      en: '/images/lingbot-navi/arch.webp'
-    },
-    fit: 'contain',
-    link: '/reports/lingbot-navi'
   }
 ]
 
