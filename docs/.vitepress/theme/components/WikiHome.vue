@@ -95,6 +95,7 @@ const tracks = computed(() => [
     desc: isZh.value ? '深入导航栈架构、仿真与前沿真机复现。' : 'Stack internals, 3DGS sim & real-robot tests.',
     links: [
       { label: isZh.value ? 'Odin-Nav-Stack2（v0.2）架构' : 'Odin-Nav-Stack2 (v0.2)', href: to('/entries/odin-nav-stack2'), primary: true },
+      { label: 'SRU-Odin', href: to('/entries/sru-odin') },
       { label: 'MT-Real2Sim-Tutorial', href: to('/entries/mt-real2sim-tutorial') },
       { label: isZh.value ? 'Lingbot-nav / LightNav-0 评测报告' : 'LingBot-Navi & LightNav-0 Reports', href: to('/reports/lingbot-navi') },
       { label: 'Manifold4D', href: to('/entries/manifold4d') }

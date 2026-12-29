@@ -12,6 +12,7 @@ interface Category {
 const categories: Category[] = [
   { id: 'ons2', repo: 'ManifoldTechLtd/Odin-Nav-Stack2', zh: 'ONS2 导航栈', en: 'ONS2 navigation stack' },
   { id: 'real2sim', repo: 'ManifoldTechLtd/MT-Real2Sim-Tutorial', zh: 'MT-Real2Sim 仿真', en: 'MT-Real2Sim simulator' },
+  { id: 'sru-odin', repo: 'ManifoldTechLtd/SRU-Odin', zh: 'SRU-Odin', en: 'SRU-Odin' },
   { id: 'manifold4d', repo: 'ManifoldTechLtd/Manifold4D', zh: 'Manifold4D', en: 'Manifold4D' },
   { id: 'wiki', repo: 'bertsin26/nav-wiki', zh: '站点与文档', en: 'Site and docs' }
 ]

@@ -129,9 +129,16 @@ chmod +x ./odin-installer-*
     {
       tag: '装前体检',
       title: '连接机载电脑并确认 ARM64 / x64 架构',
-      summary: '扫描局域网填入 SSH 凭据，确认蓝色架构指引卡片与绿色体检项后选择底盘与镜像包。',
+      summary: '扫描局域网填入 SSH 凭据，确认蓝色架构指引卡片与绿色体检项。',
       image: '/images/ons2/installer-connect.webp',
       alt: '装前体检界面'
+    },
+    {
+      tag: '安装来源与底盘配置（支持离线镜像包）',
+      title: '在线拉取或离线流式推送导航栈镜像',
+      summary: '机载电脑无法访问外网时，可选择离线安装包并直接拖入已下载的 .tar.zst 镜像。',
+      image: '/images/ons2/installer-offline-source.webp',
+      alt: '安装来源与底盘配置中的离线安装包选项'
     },
     {
       tag: '安装进度（请勿断电）',
@@ -142,6 +149,10 @@ chmod +x ./odin-installer-*
     }
   ]"
 />
+
+::: tip 机载电脑无法联网？
+请先在操作电脑上从 [ONS2 一键安装程序](/zh/downloads/odin-installer) 页面下载匹配架构的 `.tar.zst` 离线镜像包，再在向导中选择离线安装。
+:::
 
 ::: warning 安装期间请勿断电
 步骤 3 顶部会常驻黄色「请勿断电」提示，请保持供电与网络畅通直至验收通过。

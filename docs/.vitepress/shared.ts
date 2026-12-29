@@ -168,6 +168,14 @@ export const entries: WikiEntry[] = [
     }
   },
   {
+    slug: 'sru-odin',
+    title: { zh: 'SRU-Odin', en: 'SRU-Odin' },
+    summary: {
+      zh: '单 Odin1 替代 ZED-X 深度与 DLIO 里程计，将 ETH RSL SRU 端到端无地图强化学习导航部署到 Unitree Go2。',
+      en: 'One Odin1 replaces ZED-X depth and DLIO odometry to deploy ETH RSL SRU end-to-end mapless RL navigation on Unitree Go2.'
+    }
+  },
+  {
     slug: 'mt-real2sim-tutorial',
     title: { zh: 'MT-Real2Sim-Tutorial', en: 'MT-Real2Sim-Tutorial' },
     summary: {

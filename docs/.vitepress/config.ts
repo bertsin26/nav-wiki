@@ -163,6 +163,7 @@ export default defineConfig({
             text: '算法与评测',
             items: [
               { text: 'Odin-Nav-Stack2（v0.2）', link: '/zh/entries/odin-nav-stack2' },
+              { text: 'SRU-Odin', link: '/zh/entries/sru-odin' },
               { text: 'MT-Real2Sim-Tutorial', link: '/zh/entries/mt-real2sim-tutorial' },
               { text: 'Lingbot-nav 评测', link: '/zh/reports/lingbot-navi' },
               { text: 'LightNav-0 评测', link: '/zh/reports/lightnav-0' },
@@ -196,6 +197,7 @@ export default defineConfig({
             text: 'Research',
             items: [
               { text: 'Odin-Nav-Stack2 (v0.2)', link: '/en/entries/odin-nav-stack2' },
+              { text: 'SRU-Odin', link: '/en/entries/sru-odin' },
               { text: 'MT-Real2Sim-Tutorial', link: '/en/entries/mt-real2sim-tutorial' },
               { text: 'LingBot-Navi Report', link: '/en/reports/lingbot-navi' },
               { text: 'LightNav-0 Report', link: '/en/reports/lightnav-0' },

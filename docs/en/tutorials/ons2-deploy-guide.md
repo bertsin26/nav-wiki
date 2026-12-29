@@ -129,9 +129,16 @@ chmod +x ./odin-installer-*
     {
       tag: 'Preflight',
       title: 'Connect via SSH & Confirm ARM64 / x64',
-      summary: 'Scan LAN, review green preflight checks and blue arch banner, then pick chassis & image.',
+      summary: 'Scan LAN, review green preflight checks and the blue architecture banner.',
       image: '/images/ons2/installer-connect.webp',
       alt: 'Installer preflight screen'
+    },
+    {
+      tag: 'Install Source & Chassis (Offline Image Supported)',
+      title: 'Pull Online or Stream an Offline Image',
+      summary: 'If the onboard computer has no internet access, choose offline install and drop in the downloaded .tar.zst image.',
+      image: '/images/ons2/installer-offline-source.webp',
+      alt: 'Offline image option in Install Source and Chassis'
     },
     {
       tag: 'Install Progress',
@@ -142,6 +149,10 @@ chmod +x ./odin-installer-*
     }
   ]"
 />
+
+::: tip Onboard computer offline?
+First download the matching `.tar.zst` offline image onto your operator PC from the [ONS2 One-Click Installer](/en/downloads/odin-installer) page, then choose offline installation in the wizard.
+:::
 
 ::: warning Do Not Power Off During Installation
 Step 3 displays a persistent power-off warning while container layers are written. Keep power and network stable until Step 4 completes.

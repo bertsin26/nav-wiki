@@ -433,6 +433,20 @@
       }
     ]
   },
+  "/images/ons2/installer-offline-source.webp": {
+    "width": 1024,
+    "height": 310,
+    "variants": [
+      {
+        "src": "/images/ons2/installer-offline-source-480w.webp",
+        "width": 480
+      },
+      {
+        "src": "/images/ons2/installer-offline-source-960w.webp",
+        "width": 960
+      }
+    ]
+  },
   "/images/ons2/installer-progress.webp": {
     "width": 1440,
     "height": 968,

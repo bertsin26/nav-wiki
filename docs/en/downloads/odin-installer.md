@@ -1,44 +1,47 @@
 ---
 title: ONS2 One-Click Installer
-description: Single-file graphical installer for Windows, macOS, and Linux with interface preview.
+description: Single-file graphical installer for Windows, macOS, and Linux, plus offline image package instructions.
 ---
 
 # ONS2 One-Click Installer
 
 > Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
 
-## Download for Your Platform
+<Figure
+  src="/images/ons2/installer-topology-en.svg"
+  alt="ONS2 one-click installer online and offline deployment topology"
+  caption="The operator PC deploys to the onboard computer over LAN SSH; online mode pulls the image on the target, while offline mode streams it directly from the host."
+  :n="1"
+  :priority="true"
+/>
+
+## Download One-Click Installer Wizard
 
 <InstallerDownloads />
 
-## Walkthrough Video & Interface Preview
+## Download Offline Navigation Stack Image (For Offline Onboard Computers)
 
-<WikiVideo
-  src="/videos/ons2/ons2-installer-walkthrough-en.mp4"
-  poster="/videos/ons2/ons2-installer-walkthrough-en-poster.webp"
-  title="ONS2 One-Click Installer walkthrough"
-  caption="Discover the onboard computer, run preflight checks, install in one click, and verify hardware acceptance."
-  duration="1:13"
+When the wizard reaches **Install Source & Chassis**, the default online installation requires the Linux onboard computer to access the internet and pull the navigation stack image itself. If the onboard computer cannot access the internet, download the matching `.tar.zst` image onto your **operator PC** first, then select **Offline Image (No Internet Required on Target)** in the wizard.
+
+| Target architecture | Typical devices | Offline image package |
+| --- | --- | --- |
+| `arm64` | Jetson Orin / RK3588 / RK3576 / Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
+| `amd64` | x86 NUC / Industrial PC | `odin-stack-0.3.0-amd64.tar.zst` |
+
+::: tip Download portal
+Open the [Manifold Tech version management and download portal](https://version.manifoldtech.cn/download/od?lang=en), then download the `.tar.zst` package for the matching architecture from the ONS2 navigation stack image area. Direct offline archive links will be updated on this page shortly.
+:::
+
+<Figure
+  src="/images/ons2/installer-offline-source.webp"
+  alt="Offline image option in Install Source and Chassis"
+  caption="After selecting the offline image option, drag or choose the downloaded navigation stack archive."
+  :n="2"
 />
 
-<StepCarousel
-  :steps="[
-    {
-      tag: 'Preflight',
-      title: 'Auto-detects Architecture, Memory, Disk & Odin1 USB 3.0',
-      summary: 'Clear blue arch banner distinguishes arm64 vs amd64 and auto-installs Docker if missing.',
-      image: '/images/ons2/installer-connect.webp',
-      alt: 'Installer preflight screen'
-    },
-    {
-      tag: 'Install Progress',
-      title: 'Live Stage Progress, Logs & Power-Off Guard',
-      summary: 'Tracks all 6 stages and verifies :18090 Web Console and :18099 OTA Agent automatically.',
-      image: '/images/ons2/installer-progress.webp',
-      alt: 'Installer progress screen'
-    }
-  ]"
-/>
+1. In **Install Source & Chassis**, switch to **Offline Image (No Internet Required on Target)**;
+2. Drag or select the downloaded `.tar.zst` file (or paste its full local path to skip copying and speed up transfer);
+3. Click Start — the wizard streams the image over LAN SSH directly to the onboard computer and completes the deployment.
 
 ## How to Run
 
@@ -50,4 +53,4 @@ chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> Next steps (visual tuning, maps & OTA): [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
+> Full 1:15 walkthrough video, post-install tuning, maps, and OTA updates: [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).

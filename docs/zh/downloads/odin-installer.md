@@ -1,44 +1,47 @@
 ---
 title: ONS2一键安装程序
-description: Windows / macOS / Linux 五端单文件图形安装向导下载与界面预览。
+description: Windows / macOS / Linux 五端单文件图形安装向导下载与离线镜像包说明。
 ---
 
 # ONS2一键安装程序
 
 > 在操作电脑（Windows / macOS / Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` / `amd64`）。
 
-## 下载对应平台安装包
+<Figure
+  src="/images/ons2/installer-topology-zh.svg"
+  alt="ONS2 一键安装向导在线与离线部署拓扑"
+  caption="操作电脑通过局域网 SSH 部署机载电脑；在线模式由目标机拉取镜像，离线模式由主机直接流式推送镜像包。"
+  :n="1"
+  :priority="true"
+/>
+
+## 下载一键安装向导
 
 <InstallerDownloads />
 
-## 实操视频与界面预览
+## 下载离线导航栈镜像包（机载电脑无外网时使用）
 
-<WikiVideo
-  src="/videos/ons2/ons2-installer-walkthrough.mp4"
-  poster="/videos/ons2/ons2-installer-walkthrough-poster.webp"
-  title="ONS2 一键安装程序操作演示"
-  caption="扫描发现机载电脑、完成前置体检、一键部署并执行硬件验收与一键诊断。"
-  duration="1:15"
+运行安装向导到 **「安装来源与底盘配置」** 时，默认在线安装要求 Linux 机载电脑可以访问互联网并自行拉取导航栈镜像。如果机载电脑不能访问外网，请先在 **操作电脑** 上下载与目标架构匹配的 `.tar.zst` 镜像包，再在向导中选择 **「离线安装包（机载电脑免外网）」**。
+
+| 机载电脑架构 | 典型设备 | 离线镜像包 |
+| --- | --- | --- |
+| `arm64` | Jetson Orin / RK3588 / RK3576 / Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
+| `amd64` | x86 NUC / Industrial PC（工控机） | `odin-stack-0.3.0-amd64.tar.zst` |
+
+::: tip 下载入口
+请先打开 [留形科技版本管理与下载中心](https://version.manifoldtech.cn/download/od?lang=zh)，进入 ONS2 导航栈镜像包区域下载对应架构的 `.tar.zst`；离线镜像包的直链稍后也会同步更新到本页。
+:::
+
+<Figure
+  src="/images/ons2/installer-offline-source.webp"
+  alt="安装来源与底盘配置中的离线安装包选项"
+  caption="选择离线安装包后，可直接拖入或选择已下载的导航栈镜像。"
+  :n="2"
 />
 
-<StepCarousel
-  :steps="[
-    {
-      tag: '装前体检',
-      title: '自动识别架构、内存、磁盘与 Odin1 USB 3.0 速率',
-      summary: '蓝色架构卡片明确提示应选 arm64 还是 amd64 镜像包，缺 Docker 时自动补装。',
-      image: '/images/ons2/installer-connect.webp',
-      alt: '装前体检与架构识别'
-    },
-    {
-      tag: '安装进度（请勿断电）',
-      title: '实时流式进度、终端日志与防断电警示',
-      summary: '6 阶段状态清晰可见；安装完成后自动开放 :18090 控制台与 :18099 OTA 运维台。',
-      image: '/images/ons2/installer-progress.webp',
-      alt: '安装进度与防断电提示'
-    }
-  ]"
-/>
+1. 在 **「安装来源与底盘配置」** 中切换到 **「离线安装包（机载电脑免外网）」**；
+2. 拖入或选择已下载的 `.tar.zst` 文件（也可以直接填写本机离线包完整路径，免拷贝、传输更快）；
+3. 点击开始安装，向导会通过局域网 SSH 将镜像流式推送至机载电脑并完成部署。
 
 ## 运行方法
 
@@ -50,4 +53,4 @@ chmod +x ./odin-installer-*
 ./odin-installer-*
 ```
 
-> 装完后的调参、上传地图与 OTA 升级步骤见 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。
+> 完整的 1:15 实操视频、安装后调参、上传地图与 OTA 升级步骤见 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide)。
