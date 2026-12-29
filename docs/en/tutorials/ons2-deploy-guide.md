@@ -172,6 +172,26 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
   ]"
 />
 
+### Adapting a New Chassis
+
+| Step | What to Do | Key Pitfalls to Avoid |
+| --- | --- | --- |
+| ① Connect control interface | In `/robot-tuner`, switch to **Generic `/cmd_vel`**, expand Advanced, and verify `cmd_vel topic` (default `/cmd_vel`) plus `ROS_DOMAIN_ID` (default `98`) | Your chassis bridge must subscribe to `geometry_msgs/Twist` (`+X` forward, `+Y` left, `+Z` CCW) and apply a **0.3–0.5 s** stale-command timeout that sends zero velocity |
+| ② Set kinematics & safe speed | For differential/tracked bases, click **Diff-drive** (locks `max_vy = 0`); enable strafe only for holonomic/quadruped bases that support it | Always start with the **Slow** speed tier and **Std/Wide** safety margin on the first run |
+| ③ Measure body & Odin1 pose | Enter tape-measured length/width/height plus Odin1 `X/Y/Z` offset and pitch (**tilted down is `+`**) | Check the side view so the teal self-clear box clears the floor by at least `5 cm` to prevent phantom floor obstacles, then click **Save & Restart Nav** |
+| ④ Run First-Use Check | Expand the **First-Use Check** panel in `/robot-tuner` to inspect live status | Complete the 6-point pre-drive checklist below before autonomous motion |
+
+#### 6-Point First-Run Checklist
+
+1. **Profile saved**: `/robot-tuner` shows Saved with zero red validation errors.
+2. **Bridge subscribed**: Your chassis bridge runs on the same `ROS_DOMAIN_ID`, and First-Use Check detects an external subscriber on `/cmd_vel` (or your custom topic).
+3. **Sensor online**: The 3D viewport shows live point cloud; pushing the robot by hand moves the pose smoothly in the matching direction.
+4. **Teleop direction check**: Preferably with wheels lifted or in an open area, open the **Teleop** tab and tap forward/back/left/right at low speed. Real motion must match screen directions; if reversed, invert signs in your chassis bridge before navigation.
+5. **E-Stop test**: While moving slowly, click the top-right red **E-Stop** (and physical E-Stop if present) and confirm immediate stop without auto-resuming.
+6. **Short mapless trial**: Keep default **Mapless 3D** mode and send a short `1–2 m` goal first to verify startup, obstacle avoidance, and clean stop before larger or mapped missions.
+
+> Need a starter ROS 2 Python `/cmd_vel` chassis bridge template? See the GitHub guide: [Integrate Your Own Robot](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md).
+
 ## Step 4: Starting 3D Navigation & Uploading Maps
 
 Return to `http://<robot-ip>:18090` — **right after installation, ONS2 defaults to Mapless 3D Mode** so you can verify navigation and obstacle avoidance immediately without building a map first. Once you capture and export a `.pcd` + `.bin` map, upload it here and switch to **Mapped 3D Patrol**:
@@ -218,7 +238,9 @@ Open `http://<robot-ip>:18099` for signed online OTA, offline `.tar.zst` uploads
   :rows="[
     { cat: 'Install', symptom: 'LAN scan finds no host', fix: 'Verify same subnet and SSH port 22, or type the robot IP manually.' },
     { cat: 'Install', symptom: 'Architecture mismatch', fix: 'Follow the blue banner: pick arm64 for arm64 (aarch64) hosts, amd64 for amd64 (x86_64) hosts.' },
-    { cat: 'Install', symptom: 'Kernel Docker support failed (missing overlay / cgroup)', fix: 'Try sudo modprobe overlay first. If the module is missing and zcat /proc/config.gz | grep OVERLAY_FS shows is not set, the vendor kernel omitted Docker support. Do NOT run apt install linux-generic on ARM/Rockchip boards (x86 only) — flash a Docker-enabled Ubuntu 24.04 image, or rebuild boot.img from the board SDK with CONFIG_OVERLAY_FS=y, CONFIG_VETH=y, CONFIG_MEMCG=y, CONFIG_CGROUP_PIDS=y, CONFIG_IP_NF_FILTER=y and flash only boot (./upgrade_tool di -b boot.img && ./upgrade_tool rd).' },
+    { cat: 'Install', symptom: 'Kernel Docker support failed (missing overlay / cgroup)', fix: 'Try sudo modprobe overlay first. If the module is missing and zcat /proc/config.gz | grep OVERLAY_FS shows is not set, the vendor kernel omitted Docker support. Do NOT run apt install linux-generic on ARM/Rockchip boards (x86 only) — flash a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild boot.img from the board SDK with CONFIG_OVERLAY_FS=y, CONFIG_VETH=y, CONFIG_MEMCG=y, CONFIG_CGROUP_PIDS=y, CONFIG_IP_NF_FILTER=y, CONFIG_BPF_SYSCALL=y, CONFIG_CGROUP_BPF=y and flash only boot (./upgrade_tool di -b boot.img && ./upgrade_tool rd). If the vendor does not provide a Docker+BPF image, open https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md and follow the AI-assisted kernel rebuild guide.' },
+    { cat: 'Install', symptom: 'Starting odin-stack reports bpf_prog_query(BPF_CGROUP_DEVICE) failed', fix: 'Ubuntu 24.04 uses cgroup v2 by default, so runc needs CONFIG_BPF_SYSCALL=y and CONFIG_CGROUP_BPF=y. Run zcat /proc/config.gz | grep -E \'BPF_SYSCALL|CGROUP_BPF\' on the board; if either is missing, flash a Docker+BPF-enabled image or enable them with the board SDK and flash only boot.img; if no vendor image exists, open https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md and let an AI assistant rebuild and verify the kernel.' },
+    { cat: 'Install', symptom: 'Step 2/6 fails basic package installation (rc=100 / gnupg version conflict)', fix: 'Some factory board images use apt-mark hold to pin gnupg, curl, iptables, and other base packages. On the board, run sudo apt-mark unhold gnupg gnupg-utils gpg gpg-agent gpgsm gpgv dirmngr keyboxd curl ca-certificates iptables zstd while keeping factory GPU/NPU package holds, then rerun the installer.' },
     { cat: 'Install', symptom: 'Power lost mid-install', fix: 'Reboot and re-run the wizard; steps are idempotent.' },
     { cat: 'Hardware', symptom: 'Odin1 reports USB 2.0', fix: 'Use a native blue USB 3.0 port without hubs (target: 5000 Mbps).' },
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },

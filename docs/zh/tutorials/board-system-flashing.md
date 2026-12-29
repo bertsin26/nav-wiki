@@ -379,13 +379,14 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
    free -h
    ```
 
-4. 确认内核具备 Docker 所需的 `overlay` 文件系统与 `cgroup` 支持（避免装机体检被拦）：
+4. 确认内核具备 Docker 所需的 `overlay` 文件系统、`cgroup` 与 cgroup v2 BPF 支持（避免装机体检被拦）：
 
    ```bash
    grep -E 'overlay|cgroup' /proc/filesystems || modprobe -n overlay
+   zcat /proc/config.gz 2>/dev/null | grep -E 'CONFIG_(OVERLAY_FS|BPF_SYSCALL|CGROUP_BPF)='
    ```
 
-   若没有任何 `overlay` 输出，先执行 `sudo modprobe overlay`；若提示找不到模块，说明当前厂商出厂内核裁剪掉了 `CONFIG_OVERLAY_FS`，需更换支持 Docker 的固件或重编带 `CONFIG_OVERLAY_FS=y` 的 `boot.img`（详见下方常见问题）。
+   若 `overlay` 缺失，或 `CONFIG_BPF_SYSCALL` / `CONFIG_CGROUP_BPF` 未显示 `=y`，请更换支持 Docker+BPF 的固件，或重刷匹配的 `boot.img`（详见下方常见问题）。若厂商没有现成镜像，按 [GitHub · AI 辅助内核重编指南（Prompt 模板与 5 条防翻车红线）](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 让 AI 助手完成重编与验证。
 
 5. 以上检查通过后，即可前往 [ONS2 从 0 部署使用教程](/zh/tutorials/ons2-deploy-guide) 完成装机。
 
@@ -397,7 +398,7 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
 | 进入烧录模式后风扇停转 / 屏幕无显示 | 正常现象：LOADER / MASKROM 底层模式不驱动风扇与显示，直接执行 `lsusb` 看到 `2207:350b`（RK3588）或 `2207:350e`（RK3576）即可继续烧录 |
 | Linux 主机打不开 `RKDevTool.exe` | `RKDevTool` 是 Windows 工具；Linux 主机无需装驱动，直接下载使用瑞芯微 `upgrade_tool` 命令行工具即可 |
 | Armbian TF 卡插开发板不开机 | 板载 eMMC 中预装的旧版 U-Boot 与 Armbian 冲突；请先进入烧录模式执行擦除 Flash（`EraseAll` / `upgrade_tool ef`）后再插 TF 卡启动 |
-| 装机报错「内核缺少 overlay 文件系统支持」 | 先在板子执行 `sudo modprobe overlay`；若报错模块不存在且 `zcat /proc/config.gz \| grep OVERLAY_FS` 显示 `is not set`，说明该厂商内核裁剪了 Docker 支持。**ARM/瑞芯微板卡切勿执行 `apt install linux-generic`**，需改刷带 Docker 支持的 Ubuntu 24.04 固件（或 Armbian），或用板卡 SDK 开启 `CONFIG_OVERLAY_FS=y`、`CONFIG_VETH=y`、`CONFIG_MEMCG=y`、`CONFIG_CGROUP_PIDS=y`、`CONFIG_IP_NF_FILTER=y` 重编 `boot.img` 后单刷引导分区（`./upgrade_tool di -b boot.img && ./upgrade_tool rd`） |
+| 装机报错「内核缺少 overlay / cgroup BPF 支持」 | 先在板子执行 `sudo modprobe overlay`，再用 `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF` 核对。若 `CONFIG_OVERLAY_FS`、`CONFIG_BPF_SYSCALL` 或 `CONFIG_CGROUP_BPF` 不是 `=y`，说明该厂商内核裁剪了 Docker / `BPF_CGROUP_DEVICE` 支持。**ARM/瑞芯微板卡切勿执行 `apt install linux-generic`**，需改刷带 Docker+BPF 支持的 Ubuntu 24.04 固件，或用板卡 SDK 开启 `CONFIG_OVERLAY_FS=y`、`CONFIG_VETH=y`、`CONFIG_MEMCG=y`、`CONFIG_CGROUP_PIDS=y`、`CONFIG_IP_NF_FILTER=y`、`CONFIG_BPF_SYSCALL=y`、`CONFIG_CGROUP_BPF=y` 重编 `boot.img` 后单刷引导分区（`./upgrade_tool di -b boot.img && ./upgrade_tool rd`）。无现成镜像时按 [AI 辅助内核重编指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 操作 |
 | 烧录中途断电或中断 | 重新进入烧录模式后重刷；确认电源与数据线连接稳定 |
 | 刷完无法启动 | 核对镜像与板型、存储介质是否匹配；瑞芯微板卡检查启动拨码开关是否恢复正常启动设置；x86 检查 UEFI 启动顺序 |
 | 系统不是 Ubuntu 24.04 | Jetson 误用了 JetPack 6.x；树莓派误用了 Raspberry Pi OS；按板型重新选择镜像后重刷 |

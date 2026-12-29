@@ -379,13 +379,14 @@ Log in (or run via `adb shell`) and verify:
    free -h
    ```
 
-4. Confirm the kernel supports Docker (`overlay` filesystem and `cgroup`) before running the installer:
+4. Confirm the kernel supports Docker (`overlay` filesystem, `cgroup`, and cgroup v2 BPF) before running the installer:
 
    ```bash
    grep -E 'overlay|cgroup' /proc/filesystems || modprobe -n overlay
+   zcat /proc/config.gz 2>/dev/null | grep -E 'CONFIG_(OVERLAY_FS|BPF_SYSCALL|CGROUP_BPF)='
    ```
 
-   If `overlay` is absent, try `sudo modprobe overlay`; if the module does not exist, the vendor kernel omitted `CONFIG_OVERLAY_FS` and you must switch to a Docker-enabled image or flash a rebuilt `boot.img` (see Troubleshooting below).
+   If `overlay` is absent, or `CONFIG_BPF_SYSCALL` / `CONFIG_CGROUP_BPF` is not `=y`, switch to a Docker+BPF-enabled image or flash a matching `boot.img` (see Troubleshooting below). If the vendor does not provide one, follow the [GitHub · AI-assisted kernel rebuild guide (copy-paste prompt + 5 guardrails)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) and let an AI assistant rebuild and verify the kernel.
 
 5. Once these checks pass, continue with the [ONS2 Deployment & Setup Guide](/en/tutorials/ons2-deploy-guide).
 
@@ -397,7 +398,7 @@ Log in (or run via `adb shell`) and verify:
 | Cooling fan stops / screen stays black in flash mode | Expected behavior: LOADER / MASKROM mode runs low-level boot code without fan or display output; confirm `2207:350b` (RK3588) or `2207:350e` (RK3576) in `lsusb` and proceed |
 | `RKDevTool.exe` will not run on Linux | `RKDevTool` is Windows-only; on Linux no driver is needed — download and run Rockchip's `upgrade_tool` CLI instead |
 | Board fails to boot from an Armbian TF card | Older factory U-Boot on onboard eMMC conflicts with Armbian; enter flash mode and erase eMMC (`EraseAll` / `upgrade_tool ef`) first |
-| Installer fails: kernel missing `overlay` filesystem | Run `sudo modprobe overlay`; if the module is missing and `zcat /proc/config.gz \| grep OVERLAY_FS` shows `is not set`, the vendor kernel stripped Docker support. **Do NOT run `apt install linux-generic` on Rockchip/ARM vendor-kernel boards** — switch to a Docker-enabled Ubuntu 24.04 image (or Armbian), or rebuild `boot.img` from the board SDK with `CONFIG_OVERLAY_FS=y`, `CONFIG_VETH=y`, `CONFIG_MEMCG=y`, `CONFIG_CGROUP_PIDS=y`, `CONFIG_IP_NF_FILTER=y` and flash only the boot partition (`./upgrade_tool di -b boot.img && ./upgrade_tool rd`) |
+| Installer fails: kernel missing `overlay` / cgroup BPF support | Run `sudo modprobe overlay`, then check `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF`. If `CONFIG_OVERLAY_FS`, `CONFIG_BPF_SYSCALL`, or `CONFIG_CGROUP_BPF` is not `=y`, the vendor kernel stripped Docker / `BPF_CGROUP_DEVICE` support. **Do NOT run `apt install linux-generic` on Rockchip/ARM vendor-kernel boards** — switch to a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild `boot.img` from the board SDK with `CONFIG_OVERLAY_FS=y`, `CONFIG_VETH=y`, `CONFIG_MEMCG=y`, `CONFIG_CGROUP_PIDS=y`, `CONFIG_IP_NF_FILTER=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_CGROUP_BPF=y` and flash only the boot partition (`./upgrade_tool di -b boot.img && ./upgrade_tool rd`). If no ready-made image exists, follow the [AI-assisted kernel rebuild guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) |
 | Flashing interrupted by power loss | Re-enter flash mode and flash again; check power and cable stability |
 | Device does not boot after flashing | Confirm the image matches the board and storage medium; on Rockchip boards check that boot switches are restored to normal; on x86 check the UEFI boot order |
 | System is not Ubuntu 24.04 | JetPack 6.x was used on Jetson, or Raspberry Pi OS was used on Raspberry Pi; pick the correct image and flash again |

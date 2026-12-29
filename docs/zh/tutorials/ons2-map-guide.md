@@ -13,14 +13,20 @@ description: 讲解如何用 Q9000 或 Odin1 / Odin1 Lite 采集建图数据，�
 
 建图由 **「采集设备」** 与 **「后处理软件」** 两部分组成，彼此解耦——两类设备采集的工程均可导入任一款软件处理出图：
 
-| 环节 | 选项 | 说明与适用场景 |
-| --- | --- | --- |
-| **采集设备（二选一）** | **Q9000 扫描仪** | 推荐用于办公楼、工厂、园区等大场地与高精度建图，产出 `.lx` 工程 |
-| **采集设备（二选一）** | **Odin1 / Odin1 Lite** | 直接使用机器人上的 Odin 传感器采集数据；*（注：单独用 Odin 设备在网页端直接建图的功能正在开发中，后续更新代码后会补充说明）* |
-| **后处理软件（二选一）** | **MindCloudX AI（XAI）云平台（更推荐）** | 网页端（<https://mindcloudx.ai/>），云端解算无需本地独显，每天登录送 300 积分，直接下载 `.pcd` + `.bin`（同项目还可再出 3DGS / Mesh 供仿真使用） |
-| **后处理软件（二选一）** | **MindCloud Studio（本地离线备选）** | 桌面软件，适合无外网或数据不出本地的保密现场（建议配独立显卡） |
+<div class="map-choice-table">
 
-> 需要对照每一步网页界面截图？请查阅 GitHub 完整图文版：**[地图构建与处理指南（含 XAI 与 MindCloud Studio 逐屏截图）](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.zh-CN.md)**。
+| 环节 | 选项 | 说明与适用场景 | 实物 / 界面示意 |
+| --- | --- | --- | --- |
+| **采集设备（二选一）** | **Q9000 扫描仪** | 推荐用于办公楼、工厂、园区等大场地与高精度建图，产出 `.lx` 工程 | <img src="/images/ons2/Q9000.webp" alt="Q9000 扫描仪" class="map-choice-img" /> |
+| **采集设备（二选一）** | **Odin1 / Odin1 Lite** | 直接使用机器人上的 Odin 传感器采集数据；*（注：单独用 Odin 设备在网页端直接建图的功能正在开发中，后续更新代码后会补充说明）* | <div class="map-choice-pair"><figure><img src="/images/ons2/O1.webp" alt="Odin1" /><figcaption>Odin1</figcaption></figure><figure><img src="/images/ons2/O1l.webp" alt="Odin1 Lite" /><figcaption>Odin1 Lite</figcaption></figure></div> |
+| **后处理软件（二选一）** | **MindCloudX AI（XAI）云平台（更推荐）** | 网页端（<https://mindcloudx.ai/>），云端解算无需本地独显，每天登录送 300 积分，直接下载 `.pcd` + `.bin`（同项目还可再出 3DGS / Mesh 供仿真使用） | <img src="/images/ons2/XAI.webp" alt="MindCloudX AI 网页界面" class="map-choice-img map-choice-img--ui" /> |
+| **后处理软件（二选一）** | **MindCloud Studio（本地离线备选）** | 桌面软件，适合无外网或数据不出本地的保密现场（建议配独立显卡） | <img src="/images/ons2/Studio.webp" alt="MindCloud Studio 桌面软件界面" class="map-choice-img map-choice-img--ui" /> |
+
+</div>
+
+<div class="map-github-callout">
+  <strong>需要对照每一步网页界面截图？请查阅 GitHub 完整图文版：<a href="https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.zh-CN.md" target="_blank" rel="noopener">地图构建与处理指南（含 XAI 与 MindCloud Studio 逐屏截图）</a>。</strong>
+</div>
 
 ## 第 1 步：采集原始建图数据（Q9000 或 Odin1 / Odin1 Lite）
 

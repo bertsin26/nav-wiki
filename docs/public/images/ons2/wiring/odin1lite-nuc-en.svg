@@ -92,7 +92,7 @@
   <line x1="616" y1="273" x2="656" y2="273" class="ins-arr"/>
   <text x="606" y="269" text-anchor="end" class="d-port">2. DC 12V / 2A Power</text>
   <text x="606" y="285" text-anchor="end" class="d-lbl-sub">DC Male (XT30 / Type-C)</text>
-  <path d="M688 273 L772 246" class="cbl-line"/>
+  <path d="M688 273 L732 273 Q746 273 756 261 L772 246" class="cbl-line"/>
 
   <!-- Branch 3: 2-Pin DuPont Time Sync (real yellow/black wires, leave unconnected!) -->
   <g transform="translate(604, 326)">

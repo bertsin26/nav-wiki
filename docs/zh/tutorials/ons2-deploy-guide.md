@@ -172,6 +172,26 @@ chmod +x ./odin-installer-*
   ]"
 />
 
+### 新底盘适配指南
+
+| 顺序 | 做什么 | 防踩坑要点 |
+| --- | --- | --- |
+| ① 对接控制接口 | 在 `/robot-tuner` 切换为 **通用 `/cmd_vel`**，展开高级参数核对 `cmd_vel topic`（默认 `/cmd_vel`）与 `ROS_DOMAIN_ID`（默认 `98`） | 底盘桥接节点必须订阅 `geometry_msgs/Twist`（`+X` 前、`+Y` 左、`+Z` 逆时针），并设置 **0.3–0.5 秒**指令超时，超时立即发零速 |
+| ② 设运动学与首测限速 | 差速/履带底盘点 **差速禁止**（锁定 `max_vy = 0`）；全向/四足按需开启横移 | 首测一律选 **保守** 速度档与 **标准/宽松** 安全余量 |
+| ③ 实测车身与 Odin1 位姿 | 填入卷尺实测长/宽/高，以及 Odin1 `X/Y/Z` 偏移和倾角（**低头为正**） | 看侧视图确认青色自清除盒离地至少 `5 cm`，避免地面假障碍；然后点 **保存并重启导航** |
+| ④ 运行首次使用检查 | 展开 `/robot-tuner` 的 **首次使用检查** 面板查看实时状态 | 自主运动前完成下方 6 项检查 |
+
+#### 换底盘首次上车 6 项检查
+
+1. **配置已落盘**：`/robot-tuner` 状态显示已保存，且没有红色校验错误。
+2. **接口与通信一致**：底盘桥接节点运行在同一个 `ROS_DOMAIN_ID`，首次使用检查能在 `/cmd_vel`（或自定义话题）检测到外部订阅者。
+3. **Odin1 点云与位姿在线**：3D 画面有点云；手推机器人时位姿按相同方向平滑移动。
+4. **低速点动验方向**：优先架空车轮或在空旷区打开 **遥控** 页，低速点前进/后退/左右，实车方向必须与画面一致；反向先在桥接节点修正符号。
+5. **验红色急停**：低速移动时点右上角红色 **急停**（以及物理急停，如有），确认立即刹停且不会自动恢复。
+6. **先无图短距试跑**：保持默认 **3D 无图模式**，先发 `1–2 m` 近点，确认能启动、避障并干净刹停，再做更大范围或有图任务。
+
+> 需要从零编写底盘 `/cmd_vel` 桥接节点示例（ROS 2 Python）？见 GitHub：[新机器人底盘接入指南](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md)。
+
 ## 第 4 步：启动 3D 导航与上传地图
 
 回到 `http://<机载电脑IP>:18090` 巡检页——**刚安装下载完成时，系统默认处于「3D 无图模式」**，无需先建图即可直接验证导航与避障；等后续采集并导出地图（`.pcd` + `.bin`）后，再回到此页面上传并切换为「有图 3D 巡检」模式：
@@ -218,7 +238,9 @@ chmod +x ./odin-installer-*
   :rows="[
     { cat: '安装', symptom: '扫网未发现设备', fix: '确认同局域网且 SSH 22 开放，或直接手填机载电脑 IP。' },
     { cat: '安装', symptom: '提示架构不匹配', fix: '按体检页蓝色指引选择：arm64 (aarch64) 设备用 arm64 镜像包，amd64 (x86_64) 设备用 amd64 镜像包。' },
-    { cat: '安装', symptom: '内核 Docker 支持失败（缺少 overlay 文件系统 / cgroup）', fix: '先执行 sudo modprobe overlay；若提示找不到模块且 zcat /proc/config.gz | grep OVERLAY_FS 为 is not set，说明厂商出厂内核裁剪了 Docker。ARM/瑞芯微板卡切勿执行 apt install linux-generic（仅 x86 适用），须更换带 Docker 支持的 Ubuntu 24.04 镜像，或用板卡 SDK 开启 CONFIG_OVERLAY_FS=y、CONFIG_VETH=y、CONFIG_MEMCG=y、CONFIG_CGROUP_PIDS=y、CONFIG_IP_NF_FILTER=y 重编 boot.img 后单刷引导分区（./upgrade_tool di -b boot.img && ./upgrade_tool rd）。' },
+    { cat: '安装', symptom: '内核 Docker 支持失败（缺少 overlay 文件系统 / cgroup）', fix: '先执行 sudo modprobe overlay；若提示找不到模块且 zcat /proc/config.gz | grep OVERLAY_FS 为 is not set，说明厂商出厂内核裁剪了 Docker。ARM/瑞芯微板卡切勿执行 apt install linux-generic（仅 x86 适用），须更换带 Docker+BPF 支持的 Ubuntu 24.04 镜像，或用板卡 SDK 开启 CONFIG_OVERLAY_FS=y、CONFIG_VETH=y、CONFIG_MEMCG=y、CONFIG_CGROUP_PIDS=y、CONFIG_IP_NF_FILTER=y、CONFIG_BPF_SYSCALL=y、CONFIG_CGROUP_BPF=y 重编 boot.img 后单刷引导分区（./upgrade_tool di -b boot.img && ./upgrade_tool rd）。若厂商没有 Docker+BPF 镜像，打开 https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md 按 AI 辅助内核重编指南执行。' },
+    { cat: '安装', symptom: '启动 odin-stack 报 bpf_prog_query(BPF_CGROUP_DEVICE) failed', fix: 'Ubuntu 24.04 默认使用 cgroup v2，runc 启动容器需要内核开启 CONFIG_BPF_SYSCALL=y 与 CONFIG_CGROUP_BPF=y。执行 zcat /proc/config.gz | grep -E \'BPF_SYSCALL|CGROUP_BPF\' 核对；若未开启，请改刷支持完整 Docker+BPF 的固件，或按板卡 SDK 开启后单刷 boot.img；厂商无现成镜像时，打开 https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md 按指南让 AI 助手重编并验证。' },
+    { cat: '安装', symptom: '步骤 2/6 报基础环境安装失败（rc=100 / gnupg 版本冲突）', fix: '部分板卡原厂系统默认用 apt-mark hold 锁定了 gnupg/curl/iptables 等基础包。在板子执行 sudo apt-mark unhold gnupg gnupg-utils gpg gpg-agent gpgsm gpgv dirmngr keyboxd curl ca-certificates iptables zstd（保留 GPU/NPU 原厂包锁定）后重新运行安装向导。' },
     { cat: '安装', symptom: '安装中途意外断电', fix: '通电后重新运行安装程序即可，流程幂等会自动清理残余容器。' },
     { cat: '硬件', symptom: 'Odin1 提示 USB 2.0 或掉线', fix: '直插主板蓝色 USB 3.0 接口并去掉 Hub，验收应显示 5000 Mbps。' },
     { cat: '调参', symptom: '差速底盘横向抖动', fix: '在 /robot-tuner 将横移设为「差速禁止」，自动锁定 max_vy = 0。' },

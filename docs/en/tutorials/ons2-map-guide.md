@@ -13,14 +13,20 @@ description: How to capture mapping data with Q9000 or Odin1 / Odin1 Lite and ex
 
 Map creation consists of two independent choices — **capture hardware** and **post-processing software**. Data from either device can be processed by either tool:
 
-| Stage | Option | Notes & Best Fit |
-| --- | --- | --- |
-| **Capture Device (Choose One)** | **Q9000 Scanner** | Recommended for large indoor/outdoor sites and high precision; outputs `.lx` projects |
-| **Capture Device (Choose One)** | **Odin1 / Odin1 Lite** | Capture directly using the onboard Odin sensor *(note: a standalone web-based Odin mapping mode is currently in development and will be documented once merged)* |
-| **Processing Software (Choose One)** | **MindCloudX AI (XAI) Cloud (Recommended)** | Browser-based (<https://mindcloudx.ai/>), no local GPU required, 300 free daily login credits, direct `.pcd` + `.bin` download (can also export 3DGS / Mesh for simulation) |
-| **Processing Software (Choose One)** | **MindCloud Studio (Local Offline Option)** | Desktop application for air-gapped or local-only sites (discrete GPU recommended) |
+<div class="map-choice-table">
 
-> Want click-by-click screenshots of the XAI and MindCloud Studio UI? See the full illustrated GitHub guide: **[Map Building & Processing Guide (Q9000 & Odin1)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)**.
+| Stage | Option | Notes & Best Fit | Preview |
+| --- | --- | --- | --- |
+| **Capture Device (Choose One)** | **Q9000 Scanner** | Recommended for large indoor/outdoor sites and high precision; outputs `.lx` projects | <img src="/images/ons2/Q9000.webp" alt="Q9000 scanner" class="map-choice-img" /> |
+| **Capture Device (Choose One)** | **Odin1 / Odin1 Lite** | Capture directly using the onboard Odin sensor *(note: a standalone web-based Odin mapping mode is currently in development and will be documented once merged)* | <div class="map-choice-pair"><figure><img src="/images/ons2/O1.webp" alt="Odin1 sensor" /><figcaption>Odin1</figcaption></figure><figure><img src="/images/ons2/O1l.webp" alt="Odin1 Lite sensor" /><figcaption>Odin1 Lite</figcaption></figure></div> |
+| **Processing Software (Choose One)** | **MindCloudX AI (XAI) Cloud (Recommended)** | Browser-based (<https://mindcloudx.ai/>), no local GPU required, 300 free daily login credits, direct `.pcd` + `.bin` download (can also export 3DGS / Mesh for simulation) | <img src="/images/ons2/XAI.webp" alt="MindCloudX AI web interface" class="map-choice-img map-choice-img--ui" /> |
+| **Processing Software (Choose One)** | **MindCloud Studio (Local Offline Option)** | Desktop application for air-gapped or local-only sites (discrete GPU recommended) | <img src="/images/ons2/Studio.webp" alt="MindCloud Studio desktop interface" class="map-choice-img map-choice-img--ui" /> |
+
+</div>
+
+<div class="map-github-callout">
+  <strong>Want click-by-click screenshots of the XAI and MindCloud Studio UI? See the full illustrated GitHub guide: <a href="https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md" target="_blank" rel="noopener">Map Building &amp; Processing Guide (Q9000 &amp; Odin1)</a>.</strong>
+</div>
 
 ## Step 1: Capture Raw Mapping Data (Q9000 or Odin1 / Odin1 Lite)
 
