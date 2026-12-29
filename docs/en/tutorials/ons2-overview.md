@@ -5,7 +5,7 @@ description: 3-minute overview of what ONS2 (v0.3.0) can do, supported sensors/b
 
 # ONS2 Quick Overview
 
-> **About ONS2**: ONS2 equips wheeled or quadruped robots carrying **Odin1 / Odin1 Lite** with a ready-to-run autonomous 3D navigation brain — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, remote teleop, and signed OTA updates (current product release **v0.3.0**).
+> **Odin-Nav-Stack2 (ONS2)** is a ready-to-run autonomous 3D navigation brain built for wheeled or quadruped robots carrying **Odin1 / Odin1 Lite** — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, remote teleop, and signed OTA updates (current product release **v0.3.0**). Stay tuned to ManifoldTech release announcements and keep updated to the latest version for more features and support.
 
 <Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 Console 3D point cloud and live autonomous patrol view" caption="Operate directly from any browser: live 3D point-cloud localization, waypoint loop patrol, obstacle avoidance, and one-click E-Stop." :priority="true" />
 
@@ -13,15 +13,18 @@ description: 3-minute overview of what ONS2 (v0.3.0) can do, supported sensors/b
 
 Once mounted on a robot, ONS2 provides 7 out-of-the-box capabilities without writing navigation code:
 
-| Capability | What it does | Typical use |
-| --- | --- | --- |
-| **3D Mapping & Relocalization** | Localizes accurately in a pre-built 3D point-cloud map, or runs map-free 3D navigation | Long-term indoor/campus patrol or quick on-site trials |
-| **Multi-Point Loop Patrol** | Click waypoints directly on the 3D point cloud in the browser for continuous loop patrol | Scheduled server-room inspection, corridor loops, multi-stop tasks |
-| **Real-Time Obstacle Avoidance** | Automatically detours around pedestrians, boxes, and narrow doors with short-term blind-spot memory | Shared human-robot offices and tight passages |
-| **Natural Language & Voice Commands** | Type or speak a target location in the console to plan and execute a 3D route | Live demos and low-friction operator control |
-| **Plugin Skill Marketplace** | Modular skill ecosystem featuring **VLM visual inspection, conversational chat, and license-plate detection** — mix, match, and orchestrate on demand | Anomaly inspection, interactive Q&A, campus vehicle checks, and custom workflows |
-| **Browser Monitoring & Teleop** | Open `:18090` from a laptop/tablet for 3D view, camera feed, virtual joystick takeover, and E-Stop | Field commissioning, narrow-door nudging, remote supervision |
-| **LAN One-Click OTA Updates** | Signed online/offline upgrades and one-click rollback via `:18099` while keeping maps and profiles | Safe fleet upgrades without re-flashing boards |
+<FeatureDeck
+  :items="[
+    { num: '01', tag: 'Localization', title: '3D Mapping & Relocalization', summary: 'Localizes accurately in a pre-built 3D point-cloud map, or runs map-free 3D navigation.', useCase: 'Long-term indoor/campus patrol or quick on-site trials' },
+    { num: '02', tag: 'Patrol', title: 'Multi-Point Loop Patrol', summary: 'Click waypoints directly on the 3D point cloud in the browser for continuous loop patrol.', useCase: 'Scheduled server-room inspection, corridor loops, multi-stop tasks' },
+    { num: '03', tag: 'Avoidance', title: 'Real-Time Obstacle Avoidance', summary: 'Automatically detours around pedestrians, boxes, and narrow doors with short-term blind-spot memory.', useCase: 'Shared human-robot offices and tight passages' },
+    { num: '04', tag: 'Voice', title: 'Natural Language & Voice Commands', summary: 'Type or speak a target location in the console to plan and execute a 3D route.', useCase: 'Live demos and low-friction operator control' },
+    { num: '05', tag: 'Skills', title: 'Plugin Skill Marketplace', summary: 'Modular skill ecosystem featuring VLM visual inspection, conversational chat, and license-plate detection — mix, match, and orchestrate on demand.', useCase: 'Anomaly inspection, interactive Q&A, campus vehicle checks, and custom workflows' },
+    { num: '06', tag: 'Teleop', title: 'Browser Monitoring & Teleop', summary: 'Open :18090 from a laptop/tablet for 3D view, camera feed, virtual joystick takeover, and E-Stop.', useCase: 'Field commissioning, narrow-door nudging, remote supervision' },
+    { num: '07', tag: 'OTA', title: 'LAN One-Click OTA Updates', summary: 'Signed online/offline upgrades and one-click rollback via :18099 while keeping maps and profiles.', useCase: 'Safe fleet upgrades without re-flashing boards' }
+  ]"
+  :page-size="3"
+/>
 
 ## Supported Sensors, Boards & Chassis
 
@@ -40,7 +43,7 @@ Verify you have these items ready before starting installation:
 - **Chassis & LAN**: Your robot chassis + a shared local network (router or direct Ethernet) with SSH port `22` reachable on the onboard computer.
 - **Operator PC**: Any Windows / macOS / Linux computer to run the one-click installer and access the browser console.
 
-## Step-by-Step Onboarding Roadmap
+## Reading Roadmap
 
 Follow the **ONS2** sidebar from top to bottom to go from unboxing to autonomous navigation in 7 steps:
 

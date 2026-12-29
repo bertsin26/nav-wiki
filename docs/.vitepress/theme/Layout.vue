@@ -5,6 +5,7 @@ import { computed, onBeforeUnmount, onMounted, watch, nextTick } from 'vue'
 import type { WikiMeta } from '../shared'
 import BrandLogo from './components/BrandLogo.vue'
 import ToasterHost from './components/ToasterHost.vue'
+import ImageLightbox from './components/ImageLightbox.vue'
 import { showToast } from './components/toastBus'
 
 const { lang, theme } = useData()
@@ -78,6 +79,7 @@ watch([lang, () => route.path], async () => {
       <AskAi />
       <FeedbackButton />
       <ToasterHost />
+      <ImageLightbox />
     </template>
   </DefaultTheme.Layout>
 </template>

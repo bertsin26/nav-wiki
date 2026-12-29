@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { withBase } from 'vitepress'
 import manifest from '../image-manifest.json'
 
 type ImageMeta = {
@@ -17,8 +17,6 @@ const props = defineProps<{
   priority?: boolean
 }>()
 
-const { lang } = useData()
-const isZh = computed(() => lang.value.startsWith('zh'))
 const resolvedSrc = computed(() => withBase(props.src))
 const meta = computed<ImageMeta | undefined>(
   () => (manifest as Record<string, ImageMeta>)[props.src]
@@ -42,6 +40,8 @@ const srcset = computed(() => {
       :width="meta?.width"
       :height="meta?.height"
       :alt="alt"
+      :data-full-src="resolvedSrc"
+      :data-caption="caption"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"
       decoding="async"
@@ -49,9 +49,6 @@ const srcset = computed(() => {
     <figcaption>
       <span v-if="n" class="wiki-figure__n">Figure {{ n }}</span>
       <span class="wiki-figure__caption">{{ caption }}</span>
-      <a class="wiki-figure__open" :href="resolvedSrc" target="_blank" rel="noopener noreferrer">
-        {{ isZh ? '查看原图 ↗' : 'Open full-size image ↗' }}
-      </a>
     </figcaption>
   </figure>
 </template>

@@ -131,6 +131,8 @@ const currentStep = computed(() => props.steps[selected.value] ?? props.steps[0]
               :width="resolveMeta(step.image)?.width"
               :height="resolveMeta(step.image)?.height"
               :alt="step.alt"
+              :data-full-src="withBase(step.image)"
+              :data-caption="step.title + ' — ' + step.summary"
               :loading="idx === 0 ? 'eager' : 'lazy'"
               decoding="async"
             />

@@ -14,7 +14,7 @@ description: "面向第三方或自研底盘的 ONS2 接入指南：安装厂商
 | **官方已提供适配的底盘**（无需自写桥接） | **宇树系列（Go2、AS2、AS2W）**、**璇玑系列（SW01）**、**松灵系列（Scout Mini）**、**越疆 Lubot Mini**。使用对应官方适配包完成部署后，只需在 `/robot-tuner` 核对车身与传感器位姿。 |
 | **其它第三方 / 自研底盘**（轮式 / 履带 / 四足等） | 按本页 4 步完成厂商 SDK 安装、`/cmd_vel` 桥接节点编写与首跑检查。 |
 
-<Figure src="/images/ons2/chassis-adapt-flow-zh.svg?v=2" alt="新底盘适配四步流程图" caption="新底盘适配主线：先验厂商底层控制，再接标准 /cmd_vel，最后可视化标定并完成首跑检查。" :priority="true" />
+<Figure src="/images/ons2/chassis-adapt-flow-zh.svg?v=3" alt="新底盘适配四步流程图" caption="新底盘适配主线：先验厂商底层控制，再接标准 /cmd_vel，最后可视化标定并完成首跑检查。" :priority="true" />
 
 ## 第 1 步：安装机器人厂商 SDK 并验证底盘可动
 

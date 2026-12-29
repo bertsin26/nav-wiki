@@ -13,6 +13,7 @@ import WikiHome from './components/WikiHome.vue'
 import StepCarousel from './components/StepCarousel.vue'
 import HotspotImage from './components/HotspotImage.vue'
 import SmartTable from './components/SmartTable.vue'
+import FeatureDeck from './components/FeatureDeck.vue'
 import './style.css'
 import './redesign.css'
 
@@ -30,6 +31,7 @@ export default {
     app.component('StepCarousel', StepCarousel)
     app.component('HotspotImage', HotspotImage)
     app.component('SmartTable', SmartTable)
+    app.component('FeatureDeck', FeatureDeck)
     app.component('AskAi', AskAi)
     app.component('FeedbackButton', FeedbackButton)
   }
