@@ -28,6 +28,8 @@
     'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
   --vp-font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Mono',
     monospace;
+  --vp-code-font-size: 15px;
+  --vp-custom-block-font-size: 16.5px;
 
   --vp-home-hero-name-color: var(--vp-c-text-1);
   --vp-home-hero-name-background: transparent;
@@ -234,18 +236,18 @@
 }
 
 .VPSidebar .nav .VPSidebarItem .text {
-  padding: 5px 10px;
-  font-size: 14px;
+  padding: 6px 10px;
+  font-size: 15.5px;
   font-weight: 400;
-  line-height: 21px;
+  line-height: 23px;
   color: var(--vp-c-text-2);
 }
 
 .VPSidebar .nav .VPSidebarItem.level-0:not(.is-link) > .item > .text {
   padding: 4px 10px 6px;
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 700;
-  line-height: 24px;
+  line-height: 25px;
   letter-spacing: 0.01em;
   color: var(--vp-c-text-1);
 }
@@ -328,23 +330,40 @@
  * Document typography
  * ------------------------------------------------------------------ */
 
+.vp-doc {
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
 .vp-doc h1 {
   margin: 0 0 24px;
   font-size: 32px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.02em;
   color: var(--vp-c-text-1);
+}
+
+@media (min-width: 768px) {
+  .vp-doc h1 {
+    font-size: 34px;
+  }
 }
 
 .vp-doc h2 {
   margin: 40px 0 16px;
   padding: 20px 0 0;
-  font-size: 23px;
+  font-size: 26px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.32;
   letter-spacing: -0.01em;
   border-top: 1px solid var(--vp-c-divider);
+}
+
+@media (min-width: 768px) {
+  .vp-doc h2 {
+    font-size: 27px;
+  }
 }
 
 .VPDoc .vp-doc h2 .header-anchor {
@@ -353,20 +372,48 @@
 
 .vp-doc h3 {
   margin: 32px 0 12px;
-  font-size: 18px;
+  font-size: 20.5px;
   font-weight: 600;
+  line-height: 1.38;
 }
 
 .vp-doc h4 {
   margin: 24px 0 8px;
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.vp-doc h5 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.vp-doc h6 {
+  font-size: 16.5px;
   font-weight: 600;
 }
 
 .vp-doc p,
-.vp-doc li {
-  font-size: 16px;
+.vp-doc li,
+.vp-doc summary,
+.vp-doc blockquote,
+.vp-doc blockquote > p,
+.vp-doc table,
+.vp-doc th,
+.vp-doc td,
+.vp-doc figcaption {
+  font-size: 16.5px;
   line-height: 1.75;
+}
+
+.vp-doc .custom-block {
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.vp-doc .custom-block p {
+  line-height: 1.65;
 }
 
 .vp-doc a {
@@ -380,7 +427,7 @@
 
 .vp-doc :not(pre, h1, h2, h3, h4, h5, h6) > code {
   padding: 2px 6px;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--vp-c-text-1);
   border-radius: var(--w-radius-icon);
 }
@@ -445,7 +492,7 @@
 .VPDocAsideOutline .content {
   padding-left: 12px;
   padding-bottom: 84px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 400;
   border-left: 1px solid var(--vp-c-divider);
 }
@@ -458,7 +505,7 @@
 
 .VPDocAsideOutline .outline-title {
   margin-bottom: 10px;
-  font-size: 13.5px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: 0.02em;
@@ -471,8 +518,8 @@
 
 .VPDocOutlineItem .outline-link {
   display: block;
-  padding: 3.5px 0;
-  font-size: 13px;
+  padding: 4px 0;
+  font-size: 14.5px;
   font-weight: 500;
   line-height: 1.45;
   color: var(--vp-c-text-1);
@@ -496,8 +543,8 @@
 }
 
 .VPDocOutlineItem.nested .outline-link {
-  padding: 2.5px 0;
-  font-size: 12px;
+  padding: 3px 0;
+  font-size: 14.5px;
   font-weight: 400;
   line-height: 1.42;
   color: var(--vp-c-text-2);
@@ -524,7 +571,7 @@
   align-items: center;
   gap: 10px;
   padding: 14px 18px;
-  font-size: 16px;
+  font-size: 16.5px;
   color: var(--vp-c-text-1);
   cursor: pointer;
   list-style: none;
@@ -560,7 +607,7 @@
   display: inline-block;
   padding: 3px 8px;
   font-family: var(--vp-font-family-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--vp-c-text-1);
   background-color: var(--vp-c-bg-soft);
   border-radius: var(--w-radius-icon);
@@ -678,7 +725,8 @@
   align-items: baseline;
   gap: 8px 12px;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 16.5px;
+  line-height: 1.55;
   color: var(--w-caption-color);
 }
 
@@ -1849,10 +1897,10 @@
 
 .map-choice-pair figcaption {
   margin-top: 4px;
-  font-size: 11.5px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--vp-c-text-2);
-  line-height: 1.2;
+  line-height: 1.35;
 }
 
 @media (max-width: 720px) {
@@ -1892,7 +1940,7 @@
 @media (min-width: 768px) {
   :root {
     --vp-nav-height: 70px;
-    --vp-layout-max-width: 1680px;
+    --vp-layout-max-width: 1860px;
   }
 
   .VPNavBarTitle .title {
@@ -1903,6 +1951,10 @@
   .VPNavBar.has-sidebar .VPNavBarTitle .title {
     column-gap: 10px;
     font-size: 15.5px;
+  }
+
+  .VPNavBar.has-sidebar .wrapper > .container > .title {
+    width: 320px;
   }
 
   .brand-logo {
@@ -1952,28 +2004,38 @@
   }
 }
 
+@media (min-width: 960px) {
+  .VPSidebar {
+    width: 320px !important;
+  }
+
+  .VPDoc.has-sidebar .content {
+    margin-left: 0;
+  }
+}
+
 @media (min-width: 1280px) {
   .VPDoc {
-    padding-right: 24px;
-    padding-left: 24px;
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
   .VPDoc .aside {
-    max-width: 224px;
-    padding-left: 24px;
+    max-width: 254px;
+    padding-left: 20px;
   }
 
   .VPDoc .aside-container {
-    width: 200px;
+    width: 232px;
   }
 
   .VPDoc .content {
-    padding-right: 24px;
-    padding-left: 24px;
+    padding-right: 20px;
+    padding-left: 20px;
   }
 
   .VPDoc.has-aside .content-container {
-    max-width: 940px !important;
+    max-width: 980px !important;
   }
 }
 

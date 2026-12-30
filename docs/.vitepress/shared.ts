@@ -47,31 +47,6 @@ export const guides: WikiGuide[] = [
   }
 ]
 
-export const reports: WikiEntry[] = [
-  {
-    slug: 'lingbot-navi',
-    title: {
-      zh: 'Lingbot-nav',
-      en: 'LingBot-Navi'
-    },
-    summary: {
-      zh: '在 16 GB 的 RTX 5080 上完整复现 LingBot-Navi：建图、找物、重定位、航线规划、探索与局部规划。',
-      en: 'A full LingBot-Navi reproduction on a 16 GB RTX 5080: mapping, finding, relocalization, route planning, exploration and local planning.'
-    }
-  },
-  {
-    slug: 'lightnav-0',
-    title: {
-      zh: 'LightNav-0',
-      en: 'LightNav-0'
-    },
-    summary: {
-      zh: '在 Go2 上复现 LightNav-0 语言导航与目标跟踪：英文可见目标时导航可靠，跟踪只是纯跟随。',
-      en: 'LightNav-0 language navigation and target tracking on Go2: reliable in English with a visible target; tracking is a pure follower.'
-    }
-  }
-]
-
 /**
  * Dedicated ONS2 column ordered chronologically from first-time product
  * understanding to board flashing, installer download, deployment, chassis
@@ -208,7 +183,7 @@ export const entries: WikiEntry[] = [
  * The dedicated ONS2 column comes right after Overview in chronological order
  * so operators go from product overview -> downloads -> quick start -> detailed install
  * -> Web Console -> OS flashing -> chassis adaptation -> mapped patrol, followed by algorithm
- * entries and evaluation reports.
+ * entries.
  */
 export function sidebar(locale: Locale) {
   return [
@@ -228,13 +203,6 @@ export function sidebar(locale: Locale) {
       items: entries.map((entry) => ({
         text: entry.title[locale],
         link: `/${locale}/entries/${entry.slug}`
-      }))
-    },
-    {
-      text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
-      items: reports.map((report) => ({
-        text: report.title[locale],
-        link: `/${locale}/reports/${report.slug}`
       }))
     },
     {

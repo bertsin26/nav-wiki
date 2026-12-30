@@ -640,18 +640,18 @@
 .nw-table { width: 100%; margin: 0 !important; border-collapse: collapse; display: table !important; }
 .nw-table thead tr { background: var(--nw-surface-2) !important; }
 .nw-table__th {
-  padding: 9px 12px !important; font-size: 12.2px; font-weight: 700; color: var(--vp-c-text-2);
+  padding: 10px 14px !important; font-size: 16.5px; font-weight: 700; color: var(--vp-c-text-2);
   text-align: left; cursor: pointer; user-select: none; white-space: nowrap;
   border: 0 !important; border-bottom: 1px solid var(--nw-border) !important;
 }
-.nw-table__sort { margin-left: 4px; font-size: 10.5px; opacity: 0.45; }
+.nw-table__sort { margin-left: 4px; font-size: 12px; opacity: 0.45; }
 .nw-table td {
-  padding: 9px 12px !important; font-size: 13px; line-height: 1.5; color: var(--vp-c-text-1);
+  padding: 10px 14px !important; font-size: 16.5px; line-height: 1.55; color: var(--vp-c-text-1);
   border: 0 !important; border-bottom: 1px solid var(--nw-border) !important; vertical-align: top;
 }
 .nw-table tbody tr:last-child td { border-bottom: 0 !important; }
 .nw-table tbody tr:hover { background: var(--nw-surface-2) !important; }
-.nw-table td.is-mono { font-family: var(--vp-font-family-mono); font-size: 12.2px; white-space: nowrap; }
+.nw-table td.is-mono { font-family: var(--vp-font-family-mono); font-size: 15px; white-space: nowrap; }
 .nw-table__empty { text-align: center; padding: 20px !important; color: var(--vp-c-text-3) !important; }
 
 /* WikiVideo — Flat */

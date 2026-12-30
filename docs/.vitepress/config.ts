@@ -165,8 +165,6 @@ export default defineConfig({
               { text: 'Odin-Nav-Stack2（v0.2）', link: '/zh/entries/odin-nav-stack2' },
               { text: 'MT-Real2Sim-Tutorial', link: '/zh/entries/mt-real2sim-tutorial' },
               { text: 'SRU-Odin', link: '/zh/entries/sru-odin' },
-              { text: 'Lingbot-nav 评测', link: '/zh/reports/lingbot-navi' },
-              { text: 'LightNav-0 评测', link: '/zh/reports/lightnav-0' },
               { text: 'Manifold4D', link: '/zh/entries/manifold4d' }
             ]
           }
@@ -199,8 +197,6 @@ export default defineConfig({
               { text: 'Odin-Nav-Stack2 (v0.2)', link: '/en/entries/odin-nav-stack2' },
               { text: 'MT-Real2Sim-Tutorial', link: '/en/entries/mt-real2sim-tutorial' },
               { text: 'SRU-Odin', link: '/en/entries/sru-odin' },
-              { text: 'LingBot-Navi Report', link: '/en/reports/lingbot-navi' },
-              { text: 'LightNav-0 Report', link: '/en/reports/lightnav-0' },
               { text: 'Manifold4D', link: '/en/entries/manifold4d' }
             ]
           }
