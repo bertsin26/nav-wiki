@@ -5,7 +5,7 @@ description: A beginner-friendly ONS2 quick-start page covering installer downlo
 
 # Install Navigation Program
 
-> Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
+> Run from your laptop (Windows, macOS, or Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` or `amd64`) over LAN SSH.
 
 <Figure
   src="/images/ons2/installer-topology-en.svg?v=4"

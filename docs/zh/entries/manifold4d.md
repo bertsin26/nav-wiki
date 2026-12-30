@@ -6,7 +6,7 @@ upstream_repo: https://github.com/ManifoldTechLtd/Manifold4D
 upstream_branch: main
 upstream_commit: 97ad319
 upstream_commit_date: "2026-12-19"
-license: Apache-2.0（代码）/ 非商业研究（权重）
+license: Apache-2.0（代码）、非商业研究（权重）
 status: verified
 last_synced: "2026-12-23"
 tags:
@@ -33,7 +33,7 @@ tags:
   ]"
 />
 
-## 这是什么 / 解决什么问题
+## 项目介绍
 
 一句话：Manifold4D（已被 **ICLR 2027** 接收）是一套单目视频重拍（Video Re-shooting）推理框架——输入一段普通单目动态视频和任意目标相机轨迹，就能沿新视角重新生成几何一致的 4D（三维空间加时间）动态视频。
 

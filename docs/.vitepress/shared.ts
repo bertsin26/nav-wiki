@@ -47,6 +47,8 @@ export const guides: WikiGuide[] = [
   }
 ]
 
+export const reports: WikiEntry[] = []
+
 /**
  * Dedicated ONS2 column ordered chronologically from first-time product
  * understanding to board flashing, installer download, deployment, chassis
@@ -183,7 +185,7 @@ export const entries: WikiEntry[] = [
  * The dedicated ONS2 column comes right after Overview in chronological order
  * so operators go from product overview -> downloads -> quick start -> detailed install
  * -> Web Console -> OS flashing -> chassis adaptation -> mapped patrol, followed by algorithm
- * entries.
+ * entries and evaluation reports.
  */
 export function sidebar(locale: Locale) {
   return [
@@ -205,6 +207,17 @@ export function sidebar(locale: Locale) {
         link: `/${locale}/entries/${entry.slug}`
       }))
     },
+    ...(reports.length
+      ? [
+          {
+            text: locale === 'zh' ? '评测报告' : 'Evaluation reports',
+            items: reports.map((report) => ({
+              text: report.title[locale],
+              link: `/${locale}/reports/${report.slug}`
+            }))
+          }
+        ]
+      : []),
     {
       text: locale === 'zh' ? '阅读与写作指南' : 'Reading & writing guide',
       items: guides.map((guide) => ({

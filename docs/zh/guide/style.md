@@ -20,7 +20,7 @@ title: 条目模板与写作规范
 | `upstream_commit` | 参考 commit 短哈希 |
 | `upstream_commit_date` | 该 commit 的日期 |
 | `license` | 上游许可证 |
-| `status` | `verified` / `partial` / `in-progress` |
+| `status` | `verified`、`partial`、`in-progress` |
 | `last_synced` | 条目与上游对齐的日期 |
 | `tags` | 标签数组 |
 
@@ -28,7 +28,7 @@ title: 条目模板与写作规范
 
 | # | 中文 | English |
 | --- | --- | --- |
-| 1 | 这是什么 / 解决什么问题 | What it is / what problem it solves |
+| 1 | 项目介绍 | Project Overview |
 | 2 | 上游来源 | Upstream source |
 | 3 | 算法与流程分解 | How it works, step by step |
 | 4 | 复现环境 | Environment to reproduce |
@@ -44,7 +44,7 @@ title: 条目模板与写作规范
 
 - 每节第一句给结论，别把结论埋在段落末尾。
 - 命令放代码块，能直接复制。
-- 适配点用表格，三列：改了什么 / 为什么 / 在哪。
+- 适配点用表格，三列：改了什么、为什么、在哪。
 - 效果只写相对值，例如"单次规划从跑不进控制周期，降到稳定跑在控制周期内"。
 - 语言直白，能用日常词就不用论文词；缩写第一次出现时给全称。
 

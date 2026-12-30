@@ -45,9 +45,9 @@ tags:
   :priority="true"
 />
 
-## 这是什么 / 解决什么问题
+## 项目介绍
 
-一句话：MT-Real2Sim `v0.2.1` 是基于 Isaac Sim 6.2（RT2 实时光追 + NuRec 3DGS 三维高斯泼溅）与 ROS 2 Jazzy（Robot Operating System 2，机器人操作系统 2）的 Real2Sim 具身智能仿真器——**一行命令一键安装，网页端一键启停**，在同一套 1:1 实景扫描核心上同时跑通 **ONS2（Odin-Nav-Stack2）移动导航** 与 **Fast-RUA（视觉语言工具调用桌面操作框架）机械臂操作**。
+一句话：MT-Real2Sim `v0.2.1` 是基于 Isaac Sim 6.2（RT2 实时光追 + NuRec 3DGS 三维高斯泼溅）与 ROS 2 Jazzy 的 Real2Sim 具身智能仿真器——**一行命令一键安装，网页端一键启停**，在同一套 1:1 实景扫描核心上同时跑通 **ONS2（Odin-Nav-Stack2）移动导航** 与 **Fast-RUA（视觉语言工具调用桌面操作框架）机械臂操作**。
 
 它解决四个核心痛点：
 
@@ -64,10 +64,10 @@ tags:
 | 版本 | `v0.2.1` |
 | 分支 | `master` |
 | 参考 commit | `d9aec8e`（2026-12-23，公开可见） |
-| 许可证 | 代码 `Apache-2.0`；扫描场景与 RM 相关资产 `CC BY-NC-SA 4.0`（双轨隔离） |
+| 许可证 | 代码 `Apache-2.0`；扫描场景与 RM 相关资产 `CC BY-NC-SA 4.0` |
 | 项目主页 | [MT-Real2Sim Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/?lang=zh) |
 
-本条目按 2026-12-23 公开 `master` 分支 `d9aec8e`（`v0.2.1`）整理；历史 `v2` 分支（Isaac Sim 5.1 + ROS 1 Noetic）仍保留在上游供参考。
+本条目按 2026-12-23 公开 `master` 分支 `d9aec8e`（`v0.2.1`）整理。
 
 ## 算法与流程分解
 
@@ -76,7 +76,7 @@ tags:
 <div class="steps">
 
 1. **实景扫描一键建场**：用留形科技 Q9000 采集真实空间并经 MindCloudX AI 导出 `3dgs.ply`、`mesh.ply`、`cloud.pcd`，在网页端批量转换（或运行 `tools/convert_q9000_scene.py`），自动生成带 3DGS 视觉与不可见碰撞层的 `<name>_gaussroot.usdz`、2D PGM（Portable Gray Map，灰度占据栅格地图）和场景配置。
-2. **路线一 · 移动导航（ONS2）**：Isaac Sim 6.2 加载场景与机器人（Unitree Go2、RoboMaster 哨兵车、`kinematic_car`、`Spot`），通过 `SensorSuite` 输出 RTX LiDAR、RGB-D（彩色与深度图像）和 IMU（Inertial Measurement Unit，惯性测量单元），经 `TCP :9090`（msgpack）接入 ROS 2 Jazzy 容器。
+2. **路线一 · 移动导航（ONS2）**：Isaac Sim 6.2 加载场景与机器人（Unitree Go2、RoboMaster 哨兵车、`kinematic_car`、`Spot`），通过 `SensorSuite` 输出 RTX LiDAR、RGB-D（彩色与深度图像）和 IMU（惯性测量单元），经 `TCP :9090`（msgpack）接入 ROS 2 Jazzy 容器。
 3. **与真机一致的 ROS 2 桥接**：`sim_bridge_ros2` 按 `frame_layout: odin` 发布 `/odin1/cloud_slam`（彩色点云）、`/odin1/depth`、`/odin1/image/compressed`、`/odin1/odometry`、`/odin1/imu`、`/clock` 与 TF，并接收 `/cmd_vel`。可直接驱动 ONS2 多航点巡检，也能在 `teleop` 模式零 ONS2 依赖接入自研 SLAM、规划或强化学习（Reinforcement Learning，RL）算法。
 4. **路线二 · 桌面操作（Fast-RUA）**：同一 Isaac Sim 6.2 底座上运行 Franka 机械臂与扫描实景桌面 `real_table`，`r2s2r/rua/arm_sim.py`（`:18400`）提供单/双 Odin1 视角（`single_odin` / `odin_plus_wrist`）和可选深度模式（`mesh_depth` / `lidar_depth`）。
 5. **自然语言闭环与录制**：组合 SAM3（Segment Anything Model 3，`:18300`）分割、本地视觉语言模型（Vision-Language Model，VLM，`:18080`，`Fast-RUA-4B-SFT`）与持久 Python Harness（`find`/`measure`/`goto`/`arc`/`gripper`/`look`），逐轮完成抓放、分拣与多步任务，并由 `OdinRecorder` 落盘帧级观测、回放与基准汇总。

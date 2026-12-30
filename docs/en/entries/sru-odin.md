@@ -38,7 +38,7 @@ tags:
   ]"
 />
 
-## What it is / what problem it solves
+## Project Overview
 
 In one sentence: **SRU × Odin** ports ETH RSL's SRU (*Spatially-Enhanced Recurrent Memory for Long-Range Mapless Navigation via End-to-End Reinforcement Learning*) end-to-end mapless RL navigation policy to a real quadruped, using a Unitree Go2 as the reference robot and a single **Odin1** spatial-memory sensor.
 

@@ -20,7 +20,7 @@ Both languages use exactly the same keys; only the values are localised.
 | `upstream_commit` | Short hash of the reference commit |
 | `upstream_commit_date` | Date of that commit |
 | `license` | Upstream licence |
-| `status` | `verified` / `partial` / `in-progress` |
+| `status` | `verified`, `partial`, or `in-progress` |
 | `last_synced` | Date this entry was aligned with upstream |
 | `tags` | Array of tags |
 
@@ -28,7 +28,7 @@ Both languages use exactly the same keys; only the values are localised.
 
 | # | 中文 | English |
 | --- | --- | --- |
-| 1 | 这是什么 / 解决什么问题 | What it is / what problem it solves |
+| 1 | 项目介绍 | Project Overview |
 | 2 | 上游来源 | Upstream source |
 | 3 | 算法与流程分解 | How it works, step by step |
 | 4 | 复现环境 | Environment to reproduce |
@@ -44,7 +44,7 @@ In the page body, use `<EntryMeta />` for the metadata card, wrap ordered lists 
 
 - Give the conclusion in the first sentence of each section; do not bury it at the end.
 - Put commands in code blocks so they can be copied.
-- Use a three-column table for adaptations: what changed / why / where.
+- Use a three-column table for adaptations: what changed, why, and where.
 - Results stay relative, for example "a single planning computation went from missing the control period to fitting inside it comfortably".
 - Write plainly. If an everyday word works, do not reach for a paper word; spell out an abbreviation the first time.
 

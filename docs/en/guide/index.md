@@ -5,7 +5,7 @@ description: Three audience tracks in Manifold Tech NAV WIKI.
 
 # How to read this wiki
 
-This wiki is organized into **3 tracks**, with full-text search in the top bar (`⌘K / Ctrl+K`).
+This wiki is organized into **3 tracks**, with full-text search in the top bar (`⌘K` or `Ctrl+K`).
 
 ## 3 Audience Tracks
 

@@ -15,8 +15,8 @@ When the wizard reaches **Install Source & Chassis**, the default online install
 
 | Target architecture | Typical devices | Offline image package |
 | --- | --- | --- |
-| `arm64` | Jetson Orin / RK3588 / RK3576 / Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
-| `amd64` | x86 NUC / Industrial PC | `odin-stack-0.3.0-amd64.tar.zst` |
+| `arm64` | Jetson Orin, RK3588, RK3576, or Raspberry Pi | `odin-stack-0.3.0-arm64.tar.zst` |
+| `amd64` | x86 NUC or industrial PC | `odin-stack-0.3.0-amd64.tar.zst` |
 
 ::: tip Download portal
 Open the [Manifold Tech version management and download portal](https://version.manifoldtech.cn/download/ons2?lang=en), then download the `.tar.zst` package for the matching architecture from the ONS2 navigation stack image area. Direct offline archive links will be updated on this page shortly.

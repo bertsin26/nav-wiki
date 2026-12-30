@@ -253,10 +253,11 @@
 }
 
 .VPSidebar .nav .VPSidebarItem.level-0.is-link > .item .text {
-  padding: 6px 10px;
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 23px;
+  padding: 4px 10px 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.01em;
   color: var(--vp-c-text-1);
 }
 
@@ -271,6 +272,11 @@
 .VPSidebar .nav .VPSidebarItem.level-0.is-active > .item .link > .text {
   font-weight: 600;
   color: var(--vp-c-text-1);
+}
+
+.VPSidebar .nav .VPSidebarItem.level-0.is-link > .item > .link:hover .text,
+.VPSidebar .nav .VPSidebarItem.level-0.is-link.is-active > .item .link > .text {
+  font-weight: 700;
 }
 
 .VPSidebar .nav .VPSidebarItem.level-1.is-active > .item .link > .text,

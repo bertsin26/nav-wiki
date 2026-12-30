@@ -5,7 +5,7 @@ description: 3-minute overview of what ONS2 (v0.3.0) can do, supported sensors/b
 
 # ONS2 Quick Overview
 
-> **Odin-Nav-Stack2 (ONS2)** is a ready-to-run autonomous 3D navigation brain built for wheeled or quadruped robots carrying **Odin1 / Odin1 Lite** — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, and remote teleop (current product release **v0.3.0**). Stay tuned to ManifoldTech release announcements and keep updated to the latest version for more features and support.
+> **Odin-Nav-Stack2 (ONS2)** is a ready-to-run autonomous 3D navigation brain built for wheeled or quadruped robots carrying **Odin1 or Odin1 Lite** — **zero ROS 2 source compilation**, with browser-based installation, tuning, 3D patrol, voice commands, and remote teleop (current product release **v0.3.0**). Stay tuned to ManifoldTech release announcements and keep updated to the latest version for more features and support.
 
 <Figure src="/images/ons2/console-inspection-en.webp" alt="ONS2 Console 3D point cloud and live autonomous patrol view" caption="Operate directly from any browser: live 3D point-cloud localization, waypoint loop patrol, obstacle avoidance, and one-click E-Stop." :priority="true" />
 
@@ -29,18 +29,18 @@ Once mounted on a robot, ONS2 provides 6 out-of-the-box capabilities without wri
 
 | Layer | Supported hardware | Key integration notes |
 | --- | --- | --- |
-| **Sensor** | **Odin1** (USB 3.0)<br>**Odin1 Lite** (Gigabit Ethernet) | Both require **DC 12V / 2A** power. Plug Odin1 into a motherboard blue USB 3.0 port (5000 Mbps); connect Odin1 Lite via the 3-way aviation Ethernet cable (leave the 2-pin time-sync DuPont cable unconnected by default). |
-| **Onboard Computer** | **RK3576 / RK3588 Boards**<br>**Jetson Orin NX Carrier**<br>**x86 NUC Mini PC** | **Odin1**: `Ubuntu 24.04`, at least **2 GB RAM**, and at least **15 GB** free storage.<br>**Odin1 Lite**: `Ubuntu 24.04`, **4 GB RAM or more**, and at least **15 GB** free storage; Lite runs relocalization on the onboard computer, so larger maps require more memory. |
-| **Robot Chassis** | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, **Dobot Lubot Mini**<br>**Generic `/cmd_vel` custom bases** (wheeled / tracked / quadruped) | Switch chassis and strafe limits directly in `/robot-tuner`; see the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) for custom bases. **Need another robot model? Let us know via [GitHub Issues](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/issues).** |
+| **Sensor** | **Odin1** (USB 3.0)<br>**Odin1 Lite** (Gigabit Ethernet) | Both require **DC 12V 2A** power. Plug Odin1 into a motherboard blue USB 3.0 port (5000 Mbps); connect Odin1 Lite via the 3-way aviation Ethernet cable (leave the 2-pin time-sync DuPont cable unconnected by default). |
+| **Onboard Computer** | **RK3576 and RK3588 Boards**<br>**Jetson Orin NX Carrier**<br>**x86 NUC Mini PC** | **Odin1**: `Ubuntu 24.04`, at least **2 GB RAM**, and at least **15 GB** free storage.<br>**Odin1 Lite**: `Ubuntu 24.04`, **4 GB RAM or more**, and at least **15 GB** free storage; Lite runs relocalization on the onboard computer, so larger maps require more memory. |
+| **Robot Chassis** | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, **Dobot Lubot Mini**<br>**Generic `/cmd_vel` custom bases** (wheeled, tracked, or quadruped) | Switch chassis and strafe limits directly in `/robot-tuner`; see the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) for custom bases. **Need another robot model? Let us know via [GitHub Issues](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/issues).** |
 
 ## Before You Start: Hardware Checklist
 
 Verify you have these items ready before starting installation:
 
 - **Onboard compute**: 1 onboard computer with Ubuntu 24.04 installed (or ready to flash) + its regulated DC power supply.
-- **Sensor & cables**: 1 Odin1 (locking USB 3.0 data cable + aviation-to-DC 12V / 2A power cable) or Odin1 Lite (3-way aviation cable + DC 12V / 2A power cable).
+- **Sensor & cables**: 1 Odin1 (locking USB 3.0 data cable + aviation-to-DC 12V 2A power cable) or Odin1 Lite (3-way aviation cable + DC 12V 2A power cable).
 - **Chassis & LAN**: Your robot chassis + a shared local network (router or direct Ethernet) with SSH port `22` reachable on the onboard computer.
-- **Operator PC**: Any Windows / macOS / Linux computer to run the one-click installer and access the browser console.
+- **Operator PC**: Any Windows, macOS, or Linux computer to run the one-click installer and access the browser console.
 
 ## Reading Roadmap
 
