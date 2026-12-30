@@ -38,7 +38,7 @@ tags:
   ]"
 />
 
-## 这是什么 / 解决什么问题
+## 项目介绍
 
 一句话：**SRU × Odin** 把 ETH RSL 的 SRU（*Spatially-Enhanced Recurrent Memory for Long-Range Mapless Navigation via End-to-End Reinforcement Learning*）端到端无地图强化学习导航策略移植到真实四足机器人，参考平台是 Unitree Go2，感知端只使用一个 **Odin1** 空间记忆传感器。
 

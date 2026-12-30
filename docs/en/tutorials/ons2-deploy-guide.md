@@ -18,7 +18,7 @@ description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning,
 | Check | Requirement | Note |
 | --- | --- | --- |
 | Onboard PC | **Odin1**: `Ubuntu 24.04` · at least **2 GB RAM** · at least **15 GB storage**<br>**Odin1 Lite**: `Ubuntu 24.04` · **4 GB RAM or more** · at least **15 GB storage** | Odin1 Lite runs relocalization on the onboard computer, so memory use grows with relocalization map size; supports any `arm64` (aarch64) or `amd64` (x86_64) Linux onboard computer |
-| Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V / 2A`; leave O1L DuPont sync unconnected |
+| Sensor Link & Power | Odin1: blue `USB 3.0` (`5000 Mbps`) · Odin1 Lite: Gigabit LAN | Both sensors require `DC 12V 2A`; leave O1L DuPont sync unconnected |
 | Chassis | Officially supported: Unitree series (Go2, AS2, AS2W), Xuanji series (SW01), AgileX series (Scout Mini), Dobot Lubot Mini; plus generic `/cmd_vel` custom bases | For other bases, follow the [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) |
 | Network & Ports | Same LAN + SSH `22` | Console `:18090` |
 
@@ -29,74 +29,74 @@ Loop closure and relocalization for **Odin1 Lite (O1L)** run on the host (onboar
 ### Odin1 Lite Firmware Upgrade & Quick Health Check
 
 After plugging O1L into the onboard computer, open the Dashboard in your browser at `http://<device IP>:8080` (default `192.168.1.251`) to verify and upgrade the firmware, and quickly confirm that point-cloud and odometry outputs are working.
-### Hardware Wiring (Odin1 / Odin1 Lite)
+### Hardware Wiring (Odin1 or Odin1 Lite)
 
-Pick your sensor section below and switch tabs for your onboard computer (both Odin1 and Odin1 Lite require **DC 12V / 2A** power):
+Pick your sensor section below and switch tabs for your onboard computer (both Odin1 and Odin1 Lite require **DC 12V 2A** power):
 
-#### Connecting Odin1 (USB 3.0 Data + DC 12V / 2A Power)
+#### Connecting Odin1 (USB 3.0 Data + DC 12V 2A Power)
 
 <StepCarousel
   :steps="[
     {
       tag: 'RK3576',
       title: 'RK3576 Board — Odin1 Wiring',
-      summary: 'Plug the USB 3.0 data cable into any of the 3 top USB 3.0 ports, and power Odin1 via the DC 12V / 2A aviation power cable.',
+      summary: 'Plug the USB 3.0 data cable into any of the 3 top USB 3.0 ports, and power Odin1 via the DC 12V 2A aviation power cable.',
       image: '/images/ons2/wiring/odin1-rk3576-en.svg',
       alt: 'RK3576 board Odin1 wiring diagram'
     },
     {
       tag: 'RK3588',
       title: 'RK3588 Board — Odin1 Wiring',
-      summary: 'Always use the lower USB 3.0 slot of the right dual-stacked USB-A port (never the upper USB 2.0), and power Odin1 via DC 12V / 2A.',
+      summary: 'Always use the lower USB 3.0 slot of the right dual-stacked USB-A port (never the upper USB 2.0), and power Odin1 via DC 12V 2A.',
       image: '/images/ons2/wiring/odin1-rk3588-en.svg',
       alt: 'RK3588 board Odin1 wiring diagram'
     },
     {
       tag: 'Orin NX',
       title: 'Jetson Orin NX Carrier — Odin1 Wiring',
-      summary: 'Connect Odin1 to the left Type-C port via a 5Gbps USB 3.0 hub, power the carrier via the right XT30 port, and power Odin1 via DC 12V / 2A.',
+      summary: 'Connect Odin1 to the left Type-C port via a 5Gbps USB 3.0 hub, power the carrier via the right XT30 port, and power Odin1 via DC 12V 2A.',
       image: '/images/ons2/wiring/odin1-orin-nx-en.svg',
       alt: 'Jetson Orin NX carrier Odin1 wiring diagram'
     },
     {
       tag: 'NUC',
       title: 'NUC Mini PC — Odin1 Wiring',
-      summary: 'Connect Odin1 directly to a rear USB 3.0 port (front panel adds 3×USB + Type-C), and power Odin1 via DC 12V / 2A.',
+      summary: 'Connect Odin1 directly to a rear USB 3.0 port (front panel adds 3×USB + Type-C), and power Odin1 via DC 12V 2A.',
       image: '/images/ons2/wiring/odin1-nuc-en.svg',
       alt: 'NUC mini PC Odin1 wiring diagram'
     }
   ]"
 />
 
-#### Connecting Odin1 Lite (Ethernet Data + DC 12V / 2A Power)
+#### Connecting Odin1 Lite (Ethernet Data + DC 12V 2A Power)
 
 <StepCarousel
   :steps="[
     {
       tag: 'RK3576',
       title: 'RK3576 Board — Odin1 Lite Wiring',
-      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH1, supply DC 12V / 2A to the power branch, and leave the 2-pin time-sync DuPont cable unconnected by default.',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH1, supply DC 12V 2A to the power branch, and leave the 2-pin time-sync DuPont cable unconnected by default.',
       image: '/images/ons2/wiring/odin1lite-rk3576-en.svg?v=2',
       alt: 'RK3576 board Odin1 Lite wiring diagram'
     },
     {
       tag: 'RK3588',
       title: 'RK3588 Board — Odin1 Lite Wiring',
-      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH2, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected by default.',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable into ETH2, supply DC 12V 2A to the power branch, and leave the time-sync DuPont cable unconnected by default.',
       image: '/images/ons2/wiring/odin1lite-rk3588-en.svg?v=2',
       alt: 'RK3588 board Odin1 Lite wiring diagram'
     },
     {
       tag: 'Orin NX',
       title: 'Jetson Orin NX Carrier — Odin1 Lite Wiring',
-      summary: 'Connect the Ethernet branch of the 3-way aviation cable to the lower-right Ethernet cable, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
+      summary: 'Connect the Ethernet branch of the 3-way aviation cable to the lower-right Ethernet cable, supply DC 12V 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
       image: '/images/ons2/wiring/odin1lite-orin-nx-en.svg?v=2',
       alt: 'Jetson Orin NX carrier Odin1 Lite wiring diagram'
     },
     {
       tag: 'NUC',
       title: 'NUC Mini PC — Odin1 Lite Wiring',
-      summary: 'Plug the Ethernet branch of the 3-way aviation cable directly into the rear LAN port, supply DC 12V / 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
+      summary: 'Plug the Ethernet branch of the 3-way aviation cable directly into the rear LAN port, supply DC 12V 2A to the power branch, and leave the time-sync DuPont cable unconnected.',
       image: '/images/ons2/wiring/odin1lite-nuc-en.svg?v=2',
       alt: 'NUC mini PC Odin1 Lite wiring diagram'
     }
@@ -104,7 +104,7 @@ Pick your sensor section below and switch tabs for your onboard computer (both O
 />
 
 ::: tip Odin1 Lite Ethernet Network Setup
-- **Via router / switch (DHCP available)**: Connect both the onboard computer and Odin1 Lite to the same LAN and leave `device_ip` blank so the driver auto-discovers the sensor via broadcast.
+- **Via router or switch (DHCP available)**: Connect both the onboard computer and Odin1 Lite to the same LAN and leave `device_ip` blank so the driver auto-discovers the sensor via broadcast.
 - **Direct Ethernet to the onboard computer (no router)**: Assign a static IP on the same subnet to that NIC (or run a local DHCP server such as `udhcpd` on that interface to lease an IP to the sensor), then verify reachability with `ping <sensor-ip>` before launching the driver.
 - **Multi-robot isolation**: When multiple ROS 2 robots share a LAN, keep Odin1 Lite on a dedicated Ethernet interface and set a unique `ROS_DOMAIN_ID` per robot.
 :::
@@ -116,7 +116,7 @@ Download the single-file wizard from [Installer & Image Downloads](/en/downloads
 ### Launching the Installer
 
 - **Windows**: Double-click the downloaded `.exe` and your browser will open the wizard automatically (if SmartScreen appears, click **More info → Run anyway**).
-- **macOS / Linux**: Open a terminal in the download folder, make the binary executable, and run it:
+- **macOS or Linux**: Open a terminal in the download folder, make the binary executable, and run it:
 
 ```bash
 chmod +x ./odin-installer-*
@@ -135,7 +135,7 @@ chmod +x ./odin-installer-*
   :steps="[
     {
       tag: 'Preflight',
-      title: 'Connect via SSH & Confirm ARM64 / x64',
+      title: 'Connect via SSH & Confirm ARM64 or x64',
       summary: 'Scan LAN, review green preflight checks and the blue architecture banner.',
       image: '/images/ons2/installer-connect.webp',
       alt: 'Installer preflight screen'
@@ -191,7 +191,7 @@ Open `http://<robot-ip>:18090/robot-tuner` (or **More → Robot Tuner**). Every 
 />
 
 ::: tip Supported and custom chassis
-Officially supported: **Unitree Go2 / AS2 / AS2W, Xuanji SW01, AgileX Scout Mini, and Dobot Lubot Mini**. For any other third-party or custom base, go directly to 👉 **[New Chassis Adaptation Guide (with Python / C++ bridge templates, flow diagrams, and First-Use Check)](/en/tutorials/ons2-chassis-adaptation)**.
+Officially supported: **Unitree Go2, AS2, AS2W, Xuanji SW01, AgileX Scout Mini, and Dobot Lubot Mini**. For any other third-party or custom base, go directly to 👉 **[New Chassis Adaptation Guide (with Python or C++ bridge templates, flow diagrams, and First-Use Check)](/en/tutorials/ons2-chassis-adaptation)**.
 :::
 
 ## Step 4: Starting 3D Navigation & Uploading Maps
@@ -200,12 +200,12 @@ Return to `http://<robot-ip>:18090` — **right after installation, ONS2 default
 
 | Mode | Best For | Action |
 | --- | --- | --- |
-| **Mapless 3D (Fresh Install Default)** | First-run check / unmapped sites | Keep default **Mapless 3D** → click **Start Navigation** |
+| **Mapless 3D (Fresh Install Default)** | First-run check or unmapped sites | Keep default **Mapless 3D** → click **Start Navigation** |
 | **Mapped 3D Patrol (Switch After Mapping)** | Fixed sites & repeatable patrol routes | Upload `.pcd` + `.bin` → select site → **Start Navigation** |
 
 ### How to Create Your First 3D Map (`.pcd` + `.bin`)
 
-- **Two capture devices**: Capture raw mapping data with either a **Q9000 scanner** (recommended for large sites) or **Odin1 / Odin1 Lite** *(a web-based standalone Odin mapping mode is currently in development)*.
+- **Two capture devices**: Capture raw mapping data with either a **Q9000 scanner** (recommended for large sites) or **Odin1 or Odin1 Lite** *(a web-based standalone Odin mapping mode is currently in development)*.
 - **Two post-processing tools**: Projects from either device can be processed with **[MindCloudX AI (XAI)](https://mindcloudx.ai/)** (**recommended**, browser-based with no local GPU and 300 free daily credits, direct `.pcd` + `.bin` download) or **MindCloud Studio** (local offline alternative).
 - **Full guide & relocalization tip**: When starting Mapped mode, park within **~1 m and ±10°** of the original scan path in a feature-rich area. See **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)** (and the [full illustrated GitHub guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)).
 
@@ -226,15 +226,15 @@ Return to `http://<robot-ip>:18090` — **right after installation, ONS2 default
   :rows="[
     { cat: 'Install', symptom: 'LAN scan finds no host', fix: 'Verify same subnet and SSH port 22, or type the robot IP manually.' },
     { cat: 'Install', symptom: 'Architecture mismatch', fix: 'Follow the blue banner: pick arm64 for arm64 (aarch64) hosts, amd64 for amd64 (x86_64) hosts.' },
-    { cat: 'Install', symptom: 'Kernel Docker support failed (missing overlay / cgroup)', fix: 'Try sudo modprobe overlay first. If the module is missing and zcat /proc/config.gz | grep OVERLAY_FS shows is not set, the vendor kernel omitted Docker support. Do NOT run apt install linux-generic on ARM/Rockchip boards (x86 only) — flash a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild boot.img from the board SDK with CONFIG_OVERLAY_FS=y, CONFIG_VETH=y, CONFIG_MEMCG=y, CONFIG_CGROUP_PIDS=y, CONFIG_IP_NF_FILTER=y, CONFIG_BPF_SYSCALL=y, CONFIG_CGROUP_BPF=y and flash only boot (./upgrade_tool di -b boot.img && ./upgrade_tool rd). If the vendor does not provide a Docker+BPF image, open https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md and follow the AI-assisted kernel rebuild guide.' },
+    { cat: 'Install', symptom: 'Kernel Docker support failed (missing overlay or cgroup)', fix: 'Try sudo modprobe overlay first. If the module is missing and zcat /proc/config.gz | grep OVERLAY_FS shows is not set, the vendor kernel omitted Docker support. Do NOT run apt install linux-generic on ARM/Rockchip boards (x86 only) — flash a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild boot.img from the board SDK with CONFIG_OVERLAY_FS=y, CONFIG_VETH=y, CONFIG_MEMCG=y, CONFIG_CGROUP_PIDS=y, CONFIG_IP_NF_FILTER=y, CONFIG_BPF_SYSCALL=y, CONFIG_CGROUP_BPF=y and flash only boot (./upgrade_tool di -b boot.img && ./upgrade_tool rd). If the vendor does not provide a Docker+BPF image, open https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md and follow the AI-assisted kernel rebuild guide.' },
     { cat: 'Install', symptom: 'Starting odin-stack reports bpf_prog_query(BPF_CGROUP_DEVICE) failed', fix: 'Ubuntu 24.04 uses cgroup v2 by default, so runc needs CONFIG_BPF_SYSCALL=y and CONFIG_CGROUP_BPF=y. Run zcat /proc/config.gz | grep -E \'BPF_SYSCALL|CGROUP_BPF\' on the board; if either is missing, flash a Docker+BPF-enabled image or enable them with the board SDK and flash only boot.img; if no vendor image exists, open https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md and let an AI assistant rebuild and verify the kernel.' },
-    { cat: 'Install', symptom: 'Step 2/6 fails basic package installation (rc=100 / gnupg version conflict)', fix: 'Some factory board images use apt-mark hold to pin gnupg, curl, iptables, and other base packages. On the board, run sudo apt-mark unhold gnupg gnupg-utils gpg gpg-agent gpgsm gpgv dirmngr keyboxd curl ca-certificates iptables zstd while keeping factory GPU/NPU package holds, then rerun the installer.' },
+    { cat: 'Install', symptom: 'Step 2/6 fails basic package installation (rc=100 or gnupg version conflict)', fix: 'Some factory board images use apt-mark hold to pin gnupg, curl, iptables, and other base packages. On the board, run sudo apt-mark unhold gnupg gnupg-utils gpg gpg-agent gpgsm gpgv dirmngr keyboxd curl ca-certificates iptables zstd while keeping factory GPU/NPU package holds, then rerun the installer.' },
     { cat: 'Install', symptom: 'Power lost mid-install', fix: 'Reboot and re-run the wizard; steps are idempotent.' },
     { cat: 'Hardware', symptom: 'Odin1 reports USB 2.0', fix: 'Use a native blue USB 3.0 port without hubs (target: 5000 Mbps).' },
     { cat: 'Tuning', symptom: 'Differential chassis jitters', fix: 'Disable strafe in /robot-tuner to automatically lock max_vy = 0.' },
     { cat: 'Tuning', symptom: 'Phantom floor obstacles', fix: 'Check Odin1 pitch sign (+ = tilted down) and self-clear clearance.' },
-    { cat: 'Hardware', symptom: 'Odin1 Lite not discovered over Ethernet', fix: 'Verify DC 12V / 2A power and NIC link LED, set a matching-subnet static IP (or local DHCP) on the direct NIC, and confirm ping succeeds.' },
-    { cat: 'Nav', symptom: 'Relocalization fails in Mapped mode', fix: 'Move the robot within ~1 m / ±10° of the original mapping path in a feature-rich area and gently rotate; verify .pcd and .bin match.' },
+    { cat: 'Hardware', symptom: 'Odin1 Lite not discovered over Ethernet', fix: 'Verify DC 12V 2A power and NIC link LED, set a matching-subnet static IP (or local DHCP) on the direct NIC, and confirm ping succeeds.' },
+    { cat: 'Nav', symptom: 'Relocalization fails in Mapped mode', fix: 'Move the robot within ~1 m and ±10° of the original mapping path in a feature-rich area and gently rotate; verify .pcd and .bin match.' },
     { cat: 'Chassis', symptom: 'Path planned but custom chassis does not move', fix: 'Confirm /cmd_vel is selected in /robot-tuner, check your base subscribes to geometry_msgs/Twist (X-forward, Y-left, Z-up), and release E-Stop.' },
     { cat: 'Console', symptom: 'Cannot reach :18090', fix: 'Inspect docker ps on the onboard computer to check container status.' }
   ]"

@@ -13,9 +13,9 @@ ONS2 requires an onboard computer running `Ubuntu 24.04` with at least 2 GB of m
 
 | Board | Target system | Flashing method | Host-side tool |
 | --- | --- | --- | --- |
-| NVIDIA Jetson Orin | JetPack 7.2 (Jetson Linux r39.2, Ubuntu 24.04 root file system) | Recovery mode plus host flashing | Jetson ISO / SDK Manager / `flash.sh` |
-| Rockchip RK3588 / RK3576 | Board-matched Ubuntu 24.04 image (`update-*.img` or Armbian `.img`) | USB OTG to eMMC / card reader to TF card | `RKDevTool` (Windows) / `upgrade_tool` (Linux) / `balenaEtcher` |
-| x86 industrial PCs and mini PCs | Official Ubuntu 24.04 LTS image | Bootable USB installer | Rufus / balenaEtcher / `dd` |
+| NVIDIA Jetson Orin | JetPack 7.2 (Jetson Linux r39.2, Ubuntu 24.04 root file system) | Recovery mode plus host flashing | Jetson ISO, SDK Manager, or `flash.sh` |
+| Rockchip RK3588 and RK3576 | Board-matched Ubuntu 24.04 image (`update-*.img` or Armbian `.img`) | USB OTG to eMMC or card reader to TF card | `RKDevTool` (Windows), `upgrade_tool` (Linux), or `balenaEtcher` |
+| x86 industrial PCs and mini PCs | Official Ubuntu 24.04 LTS image | Bootable USB installer | Rufus, balenaEtcher, or `dd` |
 | Raspberry Pi and other ARM boards | Ubuntu 24.04 arm64 image | Write to boot media | Raspberry Pi Imager |
 
 General preparation:
@@ -106,7 +106,7 @@ JetPack 7.2 and later installations on the Jetson Orin Nano Developer Kit requir
 
 The default power mode on JetPack 6.2 and above is typically 25W. To enable maximum performance, open the power mode menu in the Ubuntu desktop top bar and choose **MAXN SUPER**.
 
-## Rockchip RK3588 / RK3576 Series
+## Rockchip RK3588 and RK3576 Series
 
 Rockchip images are supplied by the board vendor, and the required tool depends on both your host OS (Windows vs. Linux) and the image format. Follow the 4 steps below in order to avoid the most common pitfalls.
 
@@ -118,7 +118,7 @@ Rockchip images are supplied by the board vendor, and the required tool depends 
 | Image format | Typical filename | Target medium & tool |
 | --- | --- | --- |
 | **Rockchip unified firmware** | `update-<soc>-<board>-ubuntu2404-*.img` | Flash to onboard **eMMC** over USB (`RKDevTool` Upgrade Firmware on Windows, or `upgrade_tool uf` on Linux) |
-| **Raw disk image (e.g., Armbian)** | `Armbian-*-noble-*.img` (GPT partition table) | Write to a **TF boot card** via a PC card reader (`balenaEtcher` / `dd`), or write to eMMC at address `0x0` over USB (requires matching `MiniLoaderAll*.bin`) |
+| **Raw disk image (e.g., Armbian)** | `Armbian-*-noble-*.img` (GPT partition table) | Write to a **TF boot card** via a PC card reader (`balenaEtcher` or `dd`), or write to eMMC at address `0x0` over USB (requires matching `MiniLoaderAll*.bin`) |
 
 ::: warning Put the TF card in the right place
 - **When flashing onboard eMMC over USB**: **Remove any TF card from the board first** so it cannot hijack boot order after reboot.
@@ -147,8 +147,8 @@ Connect the board's **USB OTG Type-C port** directly to your PC with a data-capa
 - **From power-off (recommended)**: Unplug DC 12V → hold the **RECOVERY** button (use **MASKROM** for unbricking) → plug in DC 12V → hold for ~3 s until detected, then release.
 - **While powered on**: With USB OTG and DC 12V connected → hold **RECOVERY** (or **MASKROM**) continuously → briefly press **RESET** → hold for 2–3 s until detected, then release.
 
-::: tip Cooling fan stopping / blank screen in flash mode is normal
-In LOADER / MASKROM mode, the board only runs low-level boot code without Linux PWM fan control or HDMI output. **The cooling fan stopping and screen staying blank is completely expected** — verify detection with `lsusb` below.
+::: tip Cooling fan stopping or blank screen in flash mode is normal
+In LOADER or MASKROM mode, the board only runs low-level boot code without Linux PWM fan control or HDMI output. **The cooling fan stopping and screen staying blank is completely expected** — verify detection with `lsusb` below.
 :::
 
 <StepCarousel
@@ -170,7 +170,7 @@ In LOADER / MASKROM mode, the board only runs low-level boot code without Linux 
   ]"
 />
 
-> **Flashing sequence**: 1) Remove any TF card on the board (for eMMC flashing) and hold **RECOVERY** (use **MASKROM** if bricked) → 2) Connect the **OTG USB-C data cable** and apply **DC 12V power** (or briefly press **RESET** if already powered) → 3) Release once the host detects a **LOADER / MASKROM device**, then flash.
+> **Flashing sequence**: 1) Remove any TF card on the board (for eMMC flashing) and hold **RECOVERY** (use **MASKROM** if bricked) → 2) Connect the **OTG USB-C data cable** and apply **DC 12V power** (or briefly press **RESET** if already powered) → 3) Release once the host detects a **LOADER or MASKROM device**, then flash.
 
 **How to verify flash mode succeeded:**
 
@@ -178,8 +178,8 @@ In LOADER / MASKROM mode, the board only runs low-level boot code without Linux 
 
   | `lsusb` ID | Meaning | Next action |
   | --- | --- | --- |
-  | `2207:0006` | Board booted into **normal / ADB mode** (NOT flash mode) | Hold `RECOVERY` + briefly press `RESET` (or power-cycle while holding) |
-  | `2207:350b` (RK3588) / `2207:350e` (RK3576) | **In LOADER / MASKROM flash mode** | Run `sudo ./upgrade_tool ld` and confirm `Mode=Loader` or `Mode=Maskrom` |
+  | `2207:0006` | Board booted into **normal or ADB mode** (NOT flash mode) | Hold `RECOVERY` + briefly press `RESET` (or power-cycle while holding) |
+  | `2207:350b` (RK3588) or `2207:350e` (RK3576) | **In LOADER or MASKROM flash mode** | Run `sudo ./upgrade_tool ld` and confirm `Mode=Loader` or `Mode=Maskrom` |
   | No `2207:*` device | Charge-only cable, wrong port, or missing DC 12V power | Swap to a data USB cable on the OTG port and verify DC 12V power |
 
 - **Windows host**: Check the bottom status bar in `RKDevTool`:
@@ -223,7 +223,7 @@ In LOADER / MASKROM mode, the board only runs low-level boot code without Linux 
 
 #### Option C · Creating a TF Boot Card (Raw `.img` such as Armbian only)
 
-1. Insert a TF card (≥ 16 GB) into a **PC USB card reader** and write the extracted `.img` using **balenaEtcher** (Windows / macOS / Linux) or `dd` on Linux.
+1. Insert a TF card (≥ 16 GB) into a **PC USB card reader** and write the extracted `.img` using **balenaEtcher** (Windows, macOS, or Linux) or `dd` on Linux.
 2. **Important (clear conflicting eMMC U-Boot)**: If the onboard eMMC still contains factory Android or an older Linux image, its U-Boot may conflict with Armbian on the TF card and prevent booting. Enter flash mode and erase the eMMC first:
    - **Windows**: `RKDevTool → Advanced Function → EraseAll`;
    - **Linux**: `sudo ./upgrade_tool ef /path/to/MiniLoaderAll.bin`.
@@ -239,7 +239,7 @@ Download the Ubuntu 24.04 LTS image from the Ubuntu website and prepare a USB st
 | --- | --- | --- |
 | Windows | Rufus | Set Partitioning scheme to GPT and Target system to UEFI (non CSM); confirm **Write in ISO Image mode** when the ISOHybrid dialog appears |
 | macOS | balenaEtcher | Flash from file → Select target → Flash! |
-| Linux | Disks / Startup Disk Creator | Select the USB stick in Disks → Drive Options → Restore Disk Image… |
+| Linux | Disks or Startup Disk Creator | Select the USB stick in Disks → Drive Options → Restore Disk Image… |
 | Linux command line | `dd` | Confirm the device name before writing |
 
 Command-line example:
@@ -347,7 +347,7 @@ On a busy LAN where the installer discovers many hosts, use one of the two metho
     adb shell "id <user>"
     ```
 
-  - **Default password / resetting over USB**: Linux does not expose plaintext passwords; check the board manual for factory credentials (on many boards the default password matches the username, or uses what you set during first boot). If unknown on a Rockchip board, reset it directly over USB `adb`:
+  - **Default password and resetting over USB**: Linux does not expose plaintext passwords; check the board manual for factory credentials (on many boards the default password matches the username, or uses what you set during first boot). If unknown on a Rockchip board, reset it directly over USB `adb`:
 
     ```bash
     adb shell "passwd <user>"
@@ -386,7 +386,7 @@ Log in (or run via `adb shell`) and verify:
    zcat /proc/config.gz 2>/dev/null | grep -E 'CONFIG_(OVERLAY_FS|BPF_SYSCALL|CGROUP_BPF)='
    ```
 
-   If `overlay` is absent, or `CONFIG_BPF_SYSCALL` / `CONFIG_CGROUP_BPF` is not `=y`, switch to a Docker+BPF-enabled image or flash a matching `boot.img` (see Troubleshooting below). If the vendor does not provide one, follow the [GitHub · AI-assisted kernel rebuild guide (copy-paste prompt + 5 guardrails)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) and let an AI assistant rebuild and verify the kernel.
+   If `overlay` is absent, or `CONFIG_BPF_SYSCALL` or `CONFIG_CGROUP_BPF` is not `=y`, switch to a Docker+BPF-enabled image or flash a matching `boot.img` (see Troubleshooting below). If the vendor does not provide one, follow the [GitHub · AI-assisted kernel rebuild guide (copy-paste prompt + 5 guardrails)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) and let an AI assistant rebuild and verify the kernel.
 
 5. Once these checks pass, continue with the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
 
@@ -395,10 +395,10 @@ Log in (or run via `adb shell`) and verify:
 | Symptom | What to check |
 | --- | --- |
 | Host does not detect the device | Swap the cable and USB port; confirm the device is in recovery, Loader, or Maskrom mode; confirm the driver is installed on Windows; check `lsusb` on Linux (`2207:0006` on Rockchip means normal boot mode — repeat `RECOVERY` + `RESET`) |
-| Cooling fan stops / screen stays black in flash mode | Expected behavior: LOADER / MASKROM mode runs low-level boot code without fan or display output; confirm `2207:350b` (RK3588) or `2207:350e` (RK3576) in `lsusb` and proceed |
+| Cooling fan stops or screen stays black in flash mode | Expected behavior: LOADER or MASKROM mode runs low-level boot code without fan or display output; confirm `2207:350b` (RK3588) or `2207:350e` (RK3576) in `lsusb` and proceed |
 | `RKDevTool.exe` will not run on Linux | `RKDevTool` is Windows-only; on Linux no driver is needed — download and run Rockchip's `upgrade_tool` CLI instead |
-| Board fails to boot from an Armbian TF card | Older factory U-Boot on onboard eMMC conflicts with Armbian; enter flash mode and erase eMMC (`EraseAll` / `upgrade_tool ef`) first |
-| Installer fails: kernel missing `overlay` / cgroup BPF support | Run `sudo modprobe overlay`, then check `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF`. If `CONFIG_OVERLAY_FS`, `CONFIG_BPF_SYSCALL`, or `CONFIG_CGROUP_BPF` is not `=y`, the vendor kernel stripped Docker / `BPF_CGROUP_DEVICE` support. **Do NOT run `apt install linux-generic` on Rockchip/ARM vendor-kernel boards** — switch to a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild `boot.img` from the board SDK with `CONFIG_OVERLAY_FS=y`, `CONFIG_VETH=y`, `CONFIG_MEMCG=y`, `CONFIG_CGROUP_PIDS=y`, `CONFIG_IP_NF_FILTER=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_CGROUP_BPF=y` and flash only the boot partition (`./upgrade_tool di -b boot.img && ./upgrade_tool rd`). If no ready-made image exists, follow the [AI-assisted kernel rebuild guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) |
+| Board fails to boot from an Armbian TF card | Older factory U-Boot on onboard eMMC conflicts with Armbian; enter flash mode and erase eMMC (`EraseAll` or `upgrade_tool ef`) first |
+| Installer fails: kernel missing `overlay` or cgroup BPF support | Run `sudo modprobe overlay`, then check `zcat /proc/config.gz \| grep -e OVERLAY_FS -e BPF_SYSCALL -e CGROUP_BPF`. If `CONFIG_OVERLAY_FS`, `CONFIG_BPF_SYSCALL`, or `CONFIG_CGROUP_BPF` is not `=y`, the vendor kernel stripped Docker or `BPF_CGROUP_DEVICE` support. **Do NOT run `apt install linux-generic` on Rockchip/ARM vendor-kernel boards** — switch to a Docker+BPF-enabled Ubuntu 24.04 image, or rebuild `boot.img` from the board SDK with `CONFIG_OVERLAY_FS=y`, `CONFIG_VETH=y`, `CONFIG_MEMCG=y`, `CONFIG_CGROUP_PIDS=y`, `CONFIG_IP_NF_FILTER=y`, `CONFIG_BPF_SYSCALL=y`, `CONFIG_CGROUP_BPF=y` and flash only the boot partition (`./upgrade_tool di -b boot.img && ./upgrade_tool rd`). If no ready-made image exists, follow the [AI-assisted kernel rebuild guide](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) |
 | Flashing interrupted by power loss | Re-enter flash mode and flash again; check power and cable stability |
 | Device does not boot after flashing | Confirm the image matches the board and storage medium; on Rockchip boards check that boot switches are restored to normal; on x86 check the UEFI boot order |
 | System is not Ubuntu 24.04 | JetPack 6.x was used on Jetson, or Raspberry Pi OS was used on Raspberry Pi; pick the correct image and flash again |

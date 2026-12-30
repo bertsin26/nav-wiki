@@ -12,7 +12,7 @@ description: "Integrate a third-party or custom chassis with ONS2: install the v
 | Chassis type | What to do |
 | --- | --- |
 | **Officially supported chassis** (no custom bridge needed) | **Unitree series (Go2, AS2, AS2W)**, **Xuanji series (SW01)**, **AgileX series (Scout Mini)**, and **Dobot Lubot Mini**. After deploying with the matching official adaptation package, only verify body size and sensor pose in `/robot-tuner`. |
-| **Other third-party / custom bases** (wheeled / tracked / quadruped) | Follow the 4 steps on this page to install the vendor SDK, write the `/cmd_vel` bridge node, and complete the first-drive checks. |
+| **Other third-party or custom bases** (wheeled, tracked, or quadruped) | Follow the 4 steps on this page to install the vendor SDK, write the `/cmd_vel` bridge node, and complete the first-drive checks. |
 
 <Figure src="/images/ons2/chassis-adapt-flow-en.svg?v=3" alt="Four-step new chassis adaptation workflow" caption="Adaptation flow: verify vendor low-level control first, bridge standard /cmd_vel, then tune visually and complete the first-drive safety checks." :priority="true" />
 
@@ -20,21 +20,21 @@ description: "Integrate a third-party or custom chassis with ONS2: install the v
 
 <Figure src="/images/ons2/chassis-bridge-arch-en.svg?v=2" alt="ONS2 container, host bridge node, and robot chassis control architecture" caption="The ONS2 container emits standard /cmd_vel only; vendor SDKs and the chassis bridge run on the host. Coordinate convention: +X forward, +Y left, +Z counter-clockwise." />
 
-- **Architecture split**: The ONS2 container runs with `--network=host` and handles perception, localization, planning, obstacle avoidance, and the web console. **Do not install the vendor SDK inside the container** — install the chassis SDK / driver directly on the onboard computer host.
+- **Architecture split**: The ONS2 container runs with `--network=host` and handles perception, localization, planning, obstacle avoidance, and the web console. **Do not install the vendor SDK inside the container** — install the chassis SDK or driver directly on the onboard computer host.
 
-- **Verify low-level control first**: Use the robot vendor's own demo (CAN / serial / Ethernet / RPC) to confirm three things — **the base can move slowly forward, turn in place, and stop immediately on zero velocity** — before continuing.
+- **Verify low-level control first**: Use the robot vendor's own demo (CAN, serial, Ethernet, or RPC) to confirm three things — **the base can move slowly forward, turn in place, and stop immediately on zero velocity** — before continuing.
 
-## Step 2: Write the /cmd_vel Bridge Node (Python / C++ Templates)
+## Step 2: Write the /cmd_vel Bridge Node (Python or C++ Templates)
 
 | Item | Convention |
 | --- | --- |
 | `linear.x` | Forward is `+`, in `m/s` |
-| `linear.y` | Left is `+`, in `m/s`; force to `0` for differential / tracked bases |
+| `linear.y` | Left is `+`, in `m/s`; force to `0` for differential or tracked bases |
 | `angular.z` | Counter-clockwise left turn is `+`, in `rad/s` |
 | Timeout protection | Send zero velocity after `0.3–0.5 s` without fresh commands |
 | `ROS_DOMAIN_ID` | ONS2 defaults to `98`; the bridge node must use the same domain |
 
-After installing the vendor SDK, copy either template below and replace the placeholder in `send_to_robot` / `sendToRobot` with your robot's velocity-control and stop APIs.
+After installing the vendor SDK, copy either template below and replace the placeholder in `send_to_robot` or `sendToRobot` with your robot's velocity-control and stop APIs.
 
 ::: code-group
 
@@ -250,7 +250,7 @@ ros2 topic info /cmd_vel -v  # Subscription count / list should include my_robot
 
 4. Click **Save & Restart Nav**, then wait for the status line to show Saved with zero red validation errors.
 
-Once saved, `robot_profile.yaml` is the single source of truth: both the navigation launch scripts and `web_console` automatically load its `cmd_vel topic` / `ROS_DOMAIN_ID`; if the console is already running, restart it after changing the topic or domain.
+Once saved, `robot_profile.yaml` is the single source of truth: both the navigation launch scripts and `web_console` automatically load its `cmd_vel topic` and `ROS_DOMAIN_ID`; if the console is already running, restart it after changing the topic or domain.
 
 ## Step 4: Run First-Use Check & 6-Point Safe First Drive
 

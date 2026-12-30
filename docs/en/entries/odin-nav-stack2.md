@@ -37,7 +37,7 @@ tags:
   ]"
 />
 
-## What it is / what problem it solves
+## Project Overview
 
 In one sentence: ONS2 is an autonomous patrol navigation stack that runs on the Odin1 spatial sensing module and chains perception, global planning, local avoidance, chassis control and mission management into one pipeline.
 

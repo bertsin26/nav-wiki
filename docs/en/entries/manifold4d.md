@@ -6,7 +6,7 @@ upstream_repo: https://github.com/ManifoldTechLtd/Manifold4D
 upstream_branch: main
 upstream_commit: 97ad319
 upstream_commit_date: "2026-12-19"
-license: Apache-2.0 (code) / Non-commercial research (weights)
+license: Apache-2.0 (code), Non-commercial research (weights)
 status: verified
 last_synced: "2026-12-23"
 tags:
@@ -33,7 +33,7 @@ tags:
   ]"
 />
 
-## What it is / what problem it solves
+## Project Overview
 
 In one sentence: **Manifold4D** (accepted to **ICLR 2027**) is a monocular video re-shooting inference framework that takes a single dynamic video and any target camera trajectory to re-render the 4D (3D space + time) scene from the new viewpoint.
 

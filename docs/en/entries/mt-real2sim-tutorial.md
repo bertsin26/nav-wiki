@@ -45,9 +45,9 @@ tags:
   :priority="true"
 />
 
-## What it is / what problem it solves
+## Project Overview
 
-In one sentence: MT-Real2Sim `v0.2.1` is an **Isaac Sim 6.2** (RT2 Ray Tracing + NuRec 3D Gaussian Splatting, 3DGS) and **ROS 2 Jazzy** (Robot Operating System 2) Real2Sim simulator — **one command to install via a browser wizard, one click in the Web Console to launch**, running both **ONS2 (Odin-Nav-Stack2) mobile navigation** and **Fast-RUA (vision-language tool-calling tabletop manipulation)** on one 1:1 scanned-scene core.
+In one sentence: MT-Real2Sim `v0.2.1` is an **Isaac Sim 6.2** (RT2 Ray Tracing + NuRec 3D Gaussian Splatting, 3DGS) and **ROS 2 Jazzy** Real2Sim simulator — **one command to install via a browser wizard, one click in the Web Console to launch**, running both **ONS2 (Odin-Nav-Stack2) mobile navigation** and **Fast-RUA (vision-language tool-calling tabletop manipulation)** on one 1:1 scanned-scene core.
 
 It solves four core pain points:
 
@@ -64,10 +64,10 @@ It solves four core pain points:
 | Version | `v0.2.1` |
 | Branch | `master` |
 | Reference commit | `d9aec8e` (2026-12-23, publicly visible) |
-| Licence | Code `Apache-2.0`; scanned scenes & RM assets `CC BY-NC-SA 4.0` (two-track boundary) |
+| Licence | Code `Apache-2.0`; scanned scenes & RM assets `CC BY-NC-SA 4.0` |
 | Project page | [MT-Real2Sim Project Page](https://manifoldtechltd.github.io/MT-Real2Sim-Tutorial/project_page/) |
 
-This entry reflects the public `master` branch at `d9aec8e` (`v0.2.1`, 2026-12-23); the legacy `v2` branch (Isaac Sim 5.1 + ROS 1 Noetic) remains upstream for reference.
+This entry reflects the public `master` branch at `d9aec8e` (`v0.2.1`, 2026-12-23).
 
 ## How it works, step by step
 
@@ -76,7 +76,7 @@ The platform connects one-click real-world scene conversion, dual embodied-AI tr
 <div class="steps">
 
 1. **One-click real-world scene conversion**: scan a venue with ManifoldTech Q9000 and export `3dgs.ply`, `mesh.ply`, and `cloud.pcd` via MindCloudX AI. Batch conversion in the Web Console (or `tools/convert_q9000_scene.py`) generates `<name>_gaussroot.usdz` (3DGS visuals + invisible collision mesh), a 2D PGM (Portable Gray Map) occupancy map, and a ready-to-run scene YAML.
-2. **Track 1 — Mobile navigation (ONS2)**: Isaac Sim 6.2 loads the scene and selected robot (Unitree Go2, RoboMaster sentry car, `kinematic_car`, or `Spot`), streams RTX LiDAR, RGB-D (color + depth), and IMU (Inertial Measurement Unit) from `SensorSuite`, and bridges over `TCP :9090` (msgpack) to the ROS 2 Jazzy container.
+2. **Track 1 — Mobile navigation (ONS2)**: Isaac Sim 6.2 loads the scene and selected robot (Unitree Go2, RoboMaster sentry car, `kinematic_car`, or `Spot`), streams RTX LiDAR, RGB-D (color + depth), and IMU from `SensorSuite`, and bridges over `TCP :9090` (msgpack) to the ROS 2 Jazzy container.
 3. **Real-robot-identical ROS 2 bridge**: under `frame_layout: odin`, `sim_bridge_ros2` publishes `/odin1/cloud_slam` (RGB-colored point cloud), `/odin1/depth`, `/odin1/image/compressed`, `/odin1/odometry`, `/odin1/imu`, `/clock`, and TF while accepting `/cmd_vel`. Run ONS2 multi-waypoint missions directly, or use `teleop` mode to plug in custom SLAM, planning, or Reinforcement Learning (RL) stacks with zero ONS2 dependency.
 4. **Track 2 — Tabletop manipulation (Fast-RUA)**: on the same Isaac Sim 6.2 base, `r2s2r/rua/arm_sim.py` (`:18400`) runs a Franka arm in the scanned `real_table` scene and synthetic tasks with selectable single/dual Odin1 cameras (`single_odin` / `odin_plus_wrist`) and depth modes (`mesh_depth` / `lidar_depth`).
 5. **Natural-language closed loop & recording**: SAM3 (Segment Anything Model 3, `:18300`), a local Vision-Language Model (VLM, `:18080`, `Fast-RUA-4B-SFT`), and a persistent Python Harness (`find`/`measure`/`goto`/`arc`/`gripper`/`look`) execute multi-turn pick, sort, and stacking tasks while `OdinRecorder` logs frame-level episodes, replay data, and benchmark stats.

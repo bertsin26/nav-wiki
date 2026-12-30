@@ -39,7 +39,7 @@ Metric definitions: **inference count** is the number of model results received;
 | Test instruction | Inferences | Stop signal | Target visible ratio | Velocity commands | Result |
 | --- | --- | --- | --- | --- | --- |
 | move forward, then go to the green trashcan on the right (inference only) | 134 | none | 0% | 0 | inference only, no motion, no valid result |
-| Walk to the robot dog and stop 1.5 m from it (Chinese instruction; 3 inference-only runs) | 47/69/69 | none | 0% | 0 | no target visible / no stop |
+| Walk to the robot dog and stop 1.5 m from it (Chinese instruction; 3 inference-only runs) | 47/69/69 | none | 0% | 0 | no target visible or no stop |
 | Walk to the robot dog and stop 1.5 m from it (Chinese instruction; motion allowed) | 42 | yes (42nd) | 45.2% | 12 | stopped after 13.2 s; 1.5 m distance could not be verified |
 | Walk to the robot dog (Chinese instruction) | 329 | none | 1.2% | 181 | 187.4 s without stop, replaced by a new test |
 | Turn around in place (Chinese instruction) | 47 | yes | 8.5% | 14 | actually turned right only about 100°, not 180° |
@@ -62,8 +62,8 @@ The model samples/infers at 4 Hz; in real-robot logs one inference takes about 0
 
 | Test target and instruction | Inferences | Target visible ratio | Actual motion control | Result |
 | --- | --- | --- | --- | --- |
-| Robot dog: Walk forward, following the robot dog as it walks, and keep about 2 m behind it. | 1655 | 10.2% (35.9% during motion) | 87.1 s / 86 velocity commands; max 0.8 m/s | long tracking test; the model itself emitted stop 90 times (ignored in tracking mode); no avoidance/local planning |
-| Person (white shirt, black pants): Follow the person wearing a white shirt and black pants as they walk. | 364 | 43.7% (95.7% during motion) | 53.6 s / 48 velocity commands; max 0.8 m/s | video 11-44-56; follows Han to the door and cannot enter |
+| Robot dog: Walk forward, following the robot dog as it walks, and keep about 2 m behind it. | 1655 | 10.2% (35.9% during motion) | 87.1 s, 86 velocity commands; max 0.8 m/s | long tracking test; the model itself emitted stop 90 times (ignored in tracking mode); no avoidance or local planning |
+| Person (white shirt, black pants): Follow the person wearing a white shirt and black pants as they walk. | 364 | 43.7% (95.7% during motion) | 53.6 s, 48 velocity commands; max 0.8 m/s | video 11-44-56; follows Han to the door and cannot enter |
 
 - **Limits**: the model only outputs follow waypoints and the controller only tracks the trajectory; doors, obstacles or detours cannot be handled; target visibility for the robot dog is clearly lower than for a person; no ground-truth target distance, so no strict tracking success rate.
 

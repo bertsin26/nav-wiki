@@ -1,13 +1,13 @@
 ---
 title: Map Capture & Export Guide
-description: How to capture mapping data with Q9000 or Odin1 / Odin1 Lite and export .pcd and .bin maps via MindCloudX AI (XAI) (recommended) or MindCloud Studio.
+description: How to capture mapping data with Q9000, Odin1, or Odin1 Lite and export .pcd and .bin maps via MindCloudX AI (XAI) (recommended) or MindCloud Studio.
 ---
 
 # Map Capture & Export Guide
 
 > Fresh ONS2 installs default to **Mapless 3D Mode**. Whenever you are ready for repeatable waypoint patrol on a fixed site, upload a matching **`.pcd` (3D point-cloud map)** and **`.bin` (Odin relocalization map)** to switch to mapped navigation.
 
-<Figure src="/images/ons2/map-pipeline-en.svg" alt="ONS2 map capture devices and post-processing software workflow" caption="Both capture devices (Q9000 / Odin1·Odin1 Lite) feed into either MindCloudX AI (recommended) or MindCloud Studio to export .pcd + .bin." :priority="true" />
+<Figure src="/images/ons2/map-pipeline-en.svg" alt="ONS2 map capture devices and post-processing software workflow" caption="Both capture devices (Q9000, Odin1, or Odin1 Lite) feed into either MindCloudX AI (recommended) or MindCloud Studio to export .pcd + .bin." :priority="true" />
 
 ## Choosing Capture Hardware & Processing Software
 
@@ -18,8 +18,8 @@ Map creation consists of two independent choices — **capture hardware** and **
 | Stage | Option | Notes & Best Fit | Preview |
 | --- | --- | --- | --- |
 | **Capture Device (Choose One)** | **Q9000 Scanner** | Recommended for large indoor/outdoor sites and high precision; outputs `.lx` projects | <img src="/images/ons2/Q9000.webp" alt="Q9000 scanner" class="map-choice-img" /> |
-| **Capture Device (Choose One)** | **Odin1 / Odin1 Lite** | Capture directly using the onboard Odin sensor *(note: a standalone web-based Odin mapping mode is currently in development and will be documented once merged)* | <div class="map-choice-pair"><figure><img src="/images/ons2/O1.webp" alt="Odin1 sensor" /><figcaption>Odin1</figcaption></figure><figure><img src="/images/ons2/O1l.webp" alt="Odin1 Lite sensor" /><figcaption>Odin1 Lite</figcaption></figure></div> |
-| **Processing Software (Choose One)** | **MindCloudX AI (XAI) Cloud (Recommended)** | Browser-based (<https://mindcloudx.ai/>), no local GPU required, 300 free daily login credits, direct `.pcd` + `.bin` download (can also export 3DGS / Mesh for simulation) | <img src="/images/ons2/XAI.webp" alt="MindCloudX AI web interface" class="map-choice-img map-choice-img--ui" /> |
+| **Capture Device (Choose One)** | **Odin1 or Odin1 Lite** | Capture directly using the onboard Odin sensor *(note: a standalone web-based Odin mapping mode is currently in development and will be documented once merged)* | <div class="map-choice-pair"><figure><img src="/images/ons2/O1.webp" alt="Odin1 sensor" /><figcaption>Odin1</figcaption></figure><figure><img src="/images/ons2/O1l.webp" alt="Odin1 Lite sensor" /><figcaption>Odin1 Lite</figcaption></figure></div> |
+| **Processing Software (Choose One)** | **MindCloudX AI (XAI) Cloud (Recommended)** | Browser-based (<https://mindcloudx.ai/>), no local GPU required, 300 free daily login credits, direct `.pcd` + `.bin` download (can also export 3DGS or Mesh for simulation) | <img src="/images/ons2/XAI.webp" alt="MindCloudX AI web interface" class="map-choice-img map-choice-img--ui" /> |
 | **Processing Software (Choose One)** | **MindCloud Studio (Local Offline Option)** | Desktop application for air-gapped or local-only sites (discrete GPU recommended) | <img src="/images/ons2/Studio.webp" alt="MindCloud Studio desktop interface" class="map-choice-img map-choice-img--ui" /> |
 
 </div>
@@ -28,7 +28,7 @@ Map creation consists of two independent choices — **capture hardware** and **
   <strong>Want click-by-click screenshots of the XAI and MindCloud Studio UI? See the full illustrated GitHub guide: <a href="https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md" target="_blank" rel="noopener">Map Building &amp; Processing Guide (Q9000 &amp; Odin1)</a>.</strong>
 </div>
 
-## Step 1: Capture Raw Mapping Data (Q9000 or Odin1 / Odin1 Lite)
+## Step 1: Capture Raw Mapping Data (Q9000, Odin1, or Odin1 Lite)
 
 ### Option 1A · Capture with a Q9000 Scanner (Recommended for large sites)
 
@@ -40,15 +40,15 @@ Map creation consists of two independent choices — **capture hardware** and **
 Large scan folders uploaded directly from the Q9000 USB drive can stall or drop if the scanner disconnects or loses battery. Always copy the full folder to your local drive first.
 :::
 
-### Option 1B · Capture with Odin1 / Odin1 Lite
+### Option 1B · Capture with Odin1 or Odin1 Lite
 
-> **Coming soon**: Our team is adding an easier web-based workflow for capturing and building maps directly with Odin1 / Odin1 Lite. Full step-by-step instructions will be added here once the feature is released.
+> **Coming soon**: Our team is adding an easier web-based workflow for capturing and building maps directly with Odin1 or Odin1 Lite. Full step-by-step instructions will be added here once the feature is released.
 
 ## Step 2: Process & Export on MindCloudX AI (Recommended)
 
 Open **MindCloudX AI (XAI)** in your browser: <https://mindcloudx.ai/>
 
-1. **Sign in / Register**: Click **Sign in / Register** in the top-right corner (daily login grants 300 free credits, enough for a typical single-site map).
+1. **Sign in or register**: Click **Sign in or register** in the top-right corner (daily login grants 300 free credits, enough for a typical single-site map).
 2. **Upload your local project**: Click **Train Now** → **+ Upload Dataset** → select the local project folder copied in Step 1 and wait for the upload progress indicator to finish.
 3. **Create a Point Cloud training job**: Open the uploaded project → switch to the **Point Cloud** tab → click **+ Create Training** → keep default settings (**Dynamic Object Filtering** is enabled by default) → click **Start Training**.
    - If you also want to run this site inside **MT-Real2Sim**, create **3DGS** and **Mesh** jobs in the same project and export in Z-up metric coordinates.
@@ -79,7 +79,7 @@ Once you have `<site>.pcd` and `<site>.bin`:
 
 This wiki covers the primary product workflow; for deep technical steps and full UI screenshots, jump straight to our public GitHub docs:
 
-- **Full Map Building & Processing Guide (XAI / MindCloud Studio / `pcd_to_pgm.py` / GIMP)**: [Odin-Nav-Stack2 · map-tutorial.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)
+- **Full Map Building & Processing Guide (XAI, MindCloud Studio, `pcd_to_pgm.py`, or GIMP)**: [Odin-Nav-Stack2 · map-tutorial.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/map-tutorial/map-tutorial.md)
 - **Q9000 + MindCloudX AI to MT-Real2Sim Scene Conversion**: [MT-Real2Sim-Tutorial · q9000-scanning-guide.md](https://github.com/ManifoldTechLtd/MT-Real2Sim-Tutorial/blob/master/docs/guides/q9000-scanning-guide.md)
 - **Custom Robot Chassis Integration**: [New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation) (GitHub reference: [03_integrate_your_robot.md](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/03_integrate_your_robot.md))
 - **Upload maps & launch daily operation**: [Navigation Usage Guide](/en/tutorials/ons2-web-console)
