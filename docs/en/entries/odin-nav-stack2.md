@@ -149,7 +149,7 @@ The key point on the simulation side: `sim_bridge_ros2` publishes `/odin1/*` and
 
 ## Related entries
 
-- [Detailed Installation Guide](../tutorials/ons2-deploy-guide.md)
+- [Detailed Navigation Installation](../tutorials/ons2-deploy-guide.md)
 - [Navigation Usage Guide](../tutorials/ons2-web-console.md)
 - [Installer & Image Downloads](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)

@@ -11,7 +11,7 @@ description: Manifold Tech NAV WIKI 的三条分流路线与阅读方式。
 
 | 路线 | 适用场景 | 推荐入口 |
 | --- | --- | --- |
-| **01 装机部署** | 新机载电脑从 0 安装 ONS2 并调参 | [快速了解 ONS2](/zh/tutorials/ons2-overview) · [安装包下载链接](/zh/downloads/odin-installer) · [安装导航程序](/zh/tutorials/ons2-quick-start) · [开发板系统烧录](/zh/tutorials/board-system-flashing) · [安装教程详细版](/zh/tutorials/ons2-deploy-guide) · [地图采集和导出教程](/zh/tutorials/ons2-map-guide) |
+| **01 装机部署** | 新机载电脑从 0 安装 ONS2 并调参 | [快速了解 ONS2](/zh/tutorials/ons2-overview) · [安装包下载链接](/zh/downloads/odin-installer) · [安装导航程序](/zh/tutorials/ons2-quick-start) · [开发板系统烧录](/zh/tutorials/board-system-flashing) · [安装导航程序详细版](/zh/tutorials/ons2-deploy-guide) · [地图采集和导出教程](/zh/tutorials/ons2-map-guide) |
 | **02 操控运维** | 巡检打点、语音遥控、日志与诊断 | [导航使用教程](/zh/tutorials/ons2-web-console) |
 | **03 算法条目** | 查阅架构、3DGS 仿真与真机实测 | [Odin-Nav-Stack2（v0.2）](/zh/entries/odin-nav-stack2) · [SRU-Odin](/zh/entries/sru-odin) · [MT-Real2Sim](/zh/entries/mt-real2sim-tutorial) · [Manifold4D](/zh/entries/manifold4d) |
 

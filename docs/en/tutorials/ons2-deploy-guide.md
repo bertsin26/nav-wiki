@@ -1,9 +1,9 @@
 ---
-title: Detailed Installation Guide
+title: Detailed Navigation Installation
 description: Deploy ONS2 v0.3.0 in 4 steps — one-click install, visual tuning, and 3D mapping.
 ---
 
-# Detailed Installation Guide
+# Detailed Navigation Installation
 
 > Zero ROS 2 compilation. Follow 4 steps (**Prerequisites → Install → Tune → Map & Navigate**) on ONS2 `v0.3.0`.
 

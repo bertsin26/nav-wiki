@@ -48,7 +48,7 @@ const tracks = computed(() => [
     links: [
       { label: isZh.value ? '快速了解 ONS2（能做什么与选型）' : 'ONS2 Quick Overview (Capabilities)', href: to('/tutorials/ons2-overview'), primary: true },
       { label: isZh.value ? '安装导航程序' : 'Install Navigation Program', href: to('/tutorials/ons2-quick-start') },
-      { label: isZh.value ? '安装教程详细版' : 'Detailed Installation Guide', href: to('/tutorials/ons2-deploy-guide') },
+      { label: isZh.value ? '安装导航程序详细版' : 'Detailed Navigation Installation', href: to('/tutorials/ons2-deploy-guide') },
       { label: isZh.value ? '安装包下载链接' : 'Installer & Image Downloads', href: to('/downloads/odin-installer') },
       {
         label: isZh.value ? '可视化机器人调参 (/robot-tuner)' : 'Visual Robot Tuner (/robot-tuner)',

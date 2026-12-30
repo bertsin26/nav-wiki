@@ -56,7 +56,7 @@ New to ONS2? Follow these 3 steps first:
 
 For wiring, preflight checks, offline details, troubleshooting, or custom chassis integration, use these references as needed:
 
-- **[Detailed Installation Guide](/en/tutorials/ons2-deploy-guide)**: wiring, preflight checks, offline installation, visual tuning, mapped navigation, and troubleshooting.
+- **[Detailed Navigation Installation](/en/tutorials/ons2-deploy-guide)**: wiring, preflight checks, offline installation, visual tuning, mapped navigation, and troubleshooting.
 - **[Board OS Flashing Guide](/en/tutorials/board-system-flashing)**: use this first when the onboard computer does not yet have Ubuntu 24.04.
 - **[New Chassis Adaptation Guide](/en/tutorials/ons2-chassis-adaptation)**: integrate third-party or custom bases through `/cmd_vel`.
 - **[Map Capture & Export Guide](/en/tutorials/ons2-map-guide)**: capture and export `.pcd` + `.bin` maps for fixed-site Mapped 3D Patrol.

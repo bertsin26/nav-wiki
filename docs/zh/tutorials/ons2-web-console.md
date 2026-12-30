@@ -95,7 +95,7 @@ description: ONS2 :18090 浏览器控制台图文指南，配操作演示视频�
 
 ## 相关文档
 
-- 首次装机：[安装教程详细版](/zh/tutorials/ons2-deploy-guide)
+- 首次装机：[安装导航程序详细版](/zh/tutorials/ons2-deploy-guide)
 - 自定义或第三方底盘接入：[新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)
 - 下一步制作 `.pcd` 与 `.bin` 地图并切换有图 3D 巡检：[地图采集和导出教程](/zh/tutorials/ons2-map-guide)
 - 下载安装向导：[安装包下载链接](/zh/downloads/odin-installer)

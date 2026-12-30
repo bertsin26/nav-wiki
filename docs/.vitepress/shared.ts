@@ -92,8 +92,8 @@ export const ons2Column: WikiColumnItem[] = [
   {
     path: 'tutorials/ons2-deploy-guide',
     title: {
-      zh: '安装教程详细版',
-      en: 'Detailed Installation Guide'
+      zh: '安装导航程序详细版',
+      en: 'Detailed Navigation Installation'
     },
     summary: {
       zh: '图文详解硬件接线、一键装机、可视化调参，以及建图与启动 3D 导航。',

@@ -5,7 +5,7 @@ description: Flashing guide for ONS2 onboard computers, covering image selection
 
 # Board OS Flashing Guide
 
-> The goal is to bring the onboard computer to **Ubuntu 24.04**, then continue with the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
+> The goal is to bring the onboard computer to **Ubuntu 24.04**, then continue with the [Detailed Navigation Installation](/en/tutorials/ons2-deploy-guide).
 
 ## Before You Start
 
@@ -388,7 +388,7 @@ Log in (or run via `adb shell`) and verify:
 
    If `overlay` is absent, or `CONFIG_BPF_SYSCALL` or `CONFIG_CGROUP_BPF` is not `=y`, switch to a Docker+BPF-enabled image or flash a matching `boot.img` (see Troubleshooting below). If the vendor does not provide one, follow the [GitHub · AI-assisted kernel rebuild guide (copy-paste prompt + 5 guardrails)](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.md) and let an AI assistant rebuild and verify the kernel.
 
-5. Once these checks pass, continue with the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
+5. Once these checks pass, continue with the [Detailed Navigation Installation](/en/tutorials/ons2-deploy-guide).
 
 ## Troubleshooting
 

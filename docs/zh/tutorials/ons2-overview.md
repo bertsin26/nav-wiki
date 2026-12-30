@@ -56,7 +56,7 @@ description: 3 分钟了解 ONS2（v0.3.0）能做什么、支持哪些传感器
 
 需要核对接线、装前检查、离线细节、排障或接入自定义底盘时，按现场需要查阅：
 
-- **[安装教程详细版](/zh/tutorials/ons2-deploy-guide)**：接线、装前核对、离线安装、可视化调参、建图导航与排障。
+- **[安装导航程序详细版](/zh/tutorials/ons2-deploy-guide)**：接线、装前核对、离线安装、可视化调参、建图导航与排障。
 - **[开发板系统烧录教程](/zh/tutorials/board-system-flashing)**：机载电脑还没有 Ubuntu 24.04 系统时使用。
 - **[新底盘适配指南](/zh/tutorials/ons2-chassis-adaptation)**：第三方或自研底盘接入 `/cmd_vel` 时使用。
 - **[地图采集和导出教程](/zh/tutorials/ons2-map-guide)**：固定场地需要上传 `.pcd` 与 `.bin` 地图并切换有图 3D 巡检时使用。

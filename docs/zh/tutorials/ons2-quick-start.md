@@ -43,4 +43,4 @@ chmod +x ./odin-installer-*
   duration="1:15"
 />
 
-如果需要接线图、装前核对、离线安装细节或排障说明，请查看 [安装教程详细版](/zh/tutorials/ons2-deploy-guide)。
+如果需要接线图、装前核对、离线安装细节或排障说明，请查看 [安装导航程序详细版](/zh/tutorials/ons2-deploy-guide)。

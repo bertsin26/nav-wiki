@@ -43,4 +43,4 @@ chmod +x ./odin-installer-*
   duration="1:13"
 />
 
-For wiring diagrams, preflight checks, offline details, or troubleshooting, see the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
+For wiring diagrams, preflight checks, offline details, or troubleshooting, see the [Detailed Navigation Installation](/en/tutorials/ons2-deploy-guide).

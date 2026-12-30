@@ -149,7 +149,7 @@ scripts/ons2_sim_ros2.sh --map <sim-map>.yaml
 
 ## 相关条目
 
-- [安装教程详细版](../tutorials/ons2-deploy-guide.md)
+- [安装导航程序详细版](../tutorials/ons2-deploy-guide.md)
 - [导航使用教程](../tutorials/ons2-web-console.md)
 - [安装包下载链接](../downloads/odin-installer.md)
 - [MT-Real2Sim-Tutorial](./mt-real2sim-tutorial.md)

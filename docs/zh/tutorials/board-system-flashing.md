@@ -5,7 +5,7 @@ description: 面向 ONS2 机载电脑的系统烧录指南，覆盖 NVIDIA Jetso
 
 # 开发板系统烧录教程
 
-> 目标是把机载电脑刷成 ONS2 可用的 **Ubuntu 24.04**，再进入 [安装教程详细版](/zh/tutorials/ons2-deploy-guide)。
+> 目标是把机载电脑刷成 ONS2 可用的 **Ubuntu 24.04**，再进入 [安装导航程序详细版](/zh/tutorials/ons2-deploy-guide)。
 
 ## 烧录前准备
 
@@ -388,7 +388,7 @@ sudo rpi-imager --cli --sha256 <hash> <image> <device>
 
    若 `overlay` 缺失，或 `CONFIG_BPF_SYSCALL` 或 `CONFIG_CGROUP_BPF` 未显示 `=y`，请更换支持 Docker+BPF 的固件，或重刷匹配的 `boot.img`（详见下方常见问题）。若厂商没有现成镜像，按 [GitHub · AI 辅助内核重编指南（Prompt 模板与 5 条防翻车红线）](https://github.com/ManifoldTechLtd/Odin-Nav-Stack2/blob/main/docs/usage/04_arm_kernel_ai_rebuild.zh-CN.md) 让 AI 助手完成重编与验证。
 
-5. 以上检查通过后，即可前往 [安装教程详细版](/zh/tutorials/ons2-deploy-guide) 完成装机。
+5. 以上检查通过后，即可前往 [安装导航程序详细版](/zh/tutorials/ons2-deploy-guide) 完成装机。
 
 ## 常见问题
 
