@@ -22,12 +22,28 @@ function buildMeta(): WikiMeta {
   }
 }
 
+const MUSEUM_PHRASE = 'manifold navigation museum'
+const MUSEUM_PHRASE_TOKEN = '__exact_manifold_navigation_museum__'
+
+function isMuseumPhrase(text: string): boolean {
+  return (
+    text
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ') === MUSEUM_PHRASE
+  )
+}
+
 /**
  * Default MiniSearch tokenisation splits on whitespace, which makes Chinese
  * text unsearchable. Split Han runs into single characters plus bigrams so
- * queries like "导航" or "避障" match.
+ * queries like "导航" or "避障" match. The hidden museum page is tokenised as
+ * one phrase token so it only appears on an exact, case-insensitive phrase
+ * match instead of matching a bare "manifold" query.
  */
 function tokenize(text: string): string[] {
+  if (isMuseumPhrase(text)) return [MUSEUM_PHRASE_TOKEN]
   const tokens: string[] = []
   for (const chunk of text.split(/[^\p{L}\p{N}]+/u)) {
     if (!chunk) continue
