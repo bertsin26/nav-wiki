@@ -5,16 +5,6 @@ description: Single-file graphical installer for Windows, macOS, and Linux, plus
 
 # Installer & Image Downloads
 
-> Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
-
-<Figure
-  src="/images/ons2/installer-topology-en.svg?v=4"
-  alt="ONS2 one-click installer online and offline deployment topology"
-  caption="The operator PC deploys to the onboard computer over LAN SSH; online mode pulls the image on the target, while offline mode streams it directly from the host."
-  :n="1"
-  :priority="true"
-/>
-
 ## Download Installer Wizard
 
 <InstallerDownloads />
@@ -36,21 +26,9 @@ Open the [Manifold Tech version management and download portal](https://version.
   src="/images/ons2/installer-offline-source.webp"
   alt="Offline image option in Install Source and Chassis"
   caption="After selecting the offline image option, drag or choose the downloaded navigation stack archive."
-  :n="2"
+  :n="1"
 />
 
 1. In **Install Source & Chassis**, switch to **Offline Image (No Internet Required on Target)**;
-2. Drag or select the downloaded `.tar.zst` file (or paste its full local path to skip copying and speed up transfer);
+2. Drag and drop or select the downloaded `.tar.zst` file;
 3. Click Start — the wizard streams the image over LAN SSH directly to the onboard computer and completes the deployment.
-
-## How to Run
-
-- **Windows**: Double-click the `.exe` and follow the browser wizard (if SmartScreen appears, click **More info → Run anyway**).
-- **macOS / Linux**: Make executable and launch:
-
-```bash
-chmod +x ./odin-installer-*
-./odin-installer-*
-```
-
-> Full 1:15 walkthrough video, post-install tuning, and maps: [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).

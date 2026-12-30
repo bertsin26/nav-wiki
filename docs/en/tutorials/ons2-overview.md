@@ -49,7 +49,7 @@ Verify you have these items ready before starting installation:
 New to ONS2? Follow these 3 steps first:
 
 1. **[Installer & Image Downloads](/en/downloads/odin-installer)** → Download the installer wizard for your operator computer; if the onboard computer is offline, also download the offline navigation package.
-2. **[Quick Install & Start](/en/tutorials/ons2-quick-start)** → Launch the wizard and follow the one-click graphical install video.
+2. **[Install Navigation Program](/en/tutorials/ons2-quick-start)** → Launch the wizard and follow the one-click graphical install video.
 3. **[Navigation Usage Guide](/en/tutorials/ons2-web-console)** → Open the `:18090` Web Console and learn patrol waypoints, voice commands, teleop takeover, and Emergency Stop.
 
 ### Advanced Deployment & Custom Adaptation

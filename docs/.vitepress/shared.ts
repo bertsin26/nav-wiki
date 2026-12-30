@@ -104,8 +104,8 @@ export const ons2Column: WikiColumnItem[] = [
   {
     path: 'tutorials/ons2-quick-start',
     title: {
-      zh: '快速安装和使用',
-      en: 'Quick Install & Start'
+      zh: '安装导航程序',
+      en: 'Install Navigation Program'
     },
     summary: {
       zh: '零基础友好的极简上手页：下载、运行安装向导、跟着视频完成安装并打开 Web 控制台。',

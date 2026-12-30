@@ -125,17 +125,21 @@
 }
 
 .nw-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  width: 100%;
 }
 
 .nw-hero__actions .nw-btn {
-  min-width: 192px;
-  padding: 14px 26px;
-  font-size: 16px;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 15px 0;
+  font-size: 16.5px;
   font-weight: 700;
-  border-radius: 10px;
+  border-radius: 12px;
+  white-space: nowrap;
 }
 
 .nw-hero__actions .nw-btn--primary {
@@ -149,13 +153,7 @@
 
 @media (max-width: 639px) {
   .nw-hero__actions {
-    display: grid;
     grid-template-columns: 1fr;
-  }
-
-  .nw-hero__actions .nw-btn {
-    width: 100%;
-    min-width: 0;
   }
 }
 
@@ -237,7 +235,6 @@
 
 /* Sections */
 .nw-section { margin-top: 40px; }
-.nw-section--last { margin-bottom: 16px; }
 
 .nw-sec-head {
   display: flex;
@@ -348,76 +345,6 @@
 .nw-lane__links a:hover { color: var(--vp-c-brand-1) !important; }
 .nw-arrow { font-size: 13px; color: var(--vp-c-text-3); }
 .nw-lane__links a:hover .nw-arrow { color: var(--vp-c-brand-1); }
-
-/* Understated 2x2 Horizontal Image Highlights */
-.nw-highlights {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 720px) {
-  .nw-highlights { grid-template-columns: 1fr; }
-}
-
-.nw-hl-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-  padding: 10px;
-  background: var(--nw-surface);
-  border: 1px solid var(--nw-border);
-  border-radius: 10px;
-  text-decoration: none !important;
-  transition: border-color 0.15s, background-color 0.15s;
-}
-
-.nw-hl-card:hover {
-  border-color: var(--nw-border-strong);
-  background: var(--nw-surface-2);
-}
-
-.nw-hl-card__thumb {
-  flex: none;
-  width: 124px;
-  aspect-ratio: 16 / 10;
-  border-radius: 6px;
-  background: var(--nw-surface-2);
-  border: 1px solid var(--nw-border);
-  overflow: hidden;
-}
-
-.nw-hl-card__thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.nw-hl-card__info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.nw-hl-card__title {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--vp-c-text-1);
-}
-
-.nw-hl-card:hover .nw-hl-card__title {
-  color: var(--vp-c-brand-1);
-}
-
-.nw-hl-card__meta {
-  font-size: 12px;
-  color: var(--vp-c-text-3);
-}
 
 /* ------------------------------------------------------------------ *
  * StepCarousel (embla-carousel-vue)

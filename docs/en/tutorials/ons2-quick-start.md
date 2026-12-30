@@ -1,11 +1,19 @@
 ---
-title: Quick Install & Start
+title: Install Navigation Program
 description: A beginner-friendly ONS2 quick-start page covering installer download, graphical installation, and opening the Web Console.
 ---
 
-# Quick Install & Start
+# Install Navigation Program
 
-> This page keeps only the essential steps. No robotics, ROS, or Linux background is required — download, run, and follow the video in order.
+> Run from your laptop (Windows / macOS / Linux) to deploy **ONS2 v0.3.0** onto any Linux onboard computer (`arm64` / `amd64`) over LAN SSH.
+
+<Figure
+  src="/images/ons2/installer-topology-en.svg?v=4"
+  alt="ONS2 one-click installer online and offline deployment topology"
+  caption="The operator PC deploys to the onboard computer over LAN SSH; online mode pulls the image on the target, while offline mode streams it directly from the host."
+  :n="1"
+  :priority="true"
+/>
 
 ## Step 1: Download Installer Wizard & Navigation Package
 
@@ -36,13 +44,3 @@ chmod +x ./odin-installer-*
 />
 
 For wiring diagrams, preflight checks, offline details, or troubleshooting, see the [Detailed Installation Guide](/en/tutorials/ons2-deploy-guide).
-
-## Step 4: Open the Web Console After Installation (Video Coming Soon)
-
-<div class="quickstart-video-placeholder">
-  <div class="quickstart-video-placeholder__badge">Video coming soon</div>
-  <div class="quickstart-video-placeholder__title">Walkthrough video coming soon: how to open the Web Console and start navigating after installation</div>
-  <p>After the installer verification passes, open <code>http://&lt;onboard-computer-ip&gt;:18090</code> from any computer on the same LAN to enter the Web Console.</p>
-</div>
-
-Continue with the [Navigation Usage Guide](/en/tutorials/ons2-web-console) to learn patrol waypoints, voice commands, teleop takeover, and Emergency Stop.

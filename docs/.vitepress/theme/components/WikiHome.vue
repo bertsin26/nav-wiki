@@ -10,14 +10,6 @@ interface PreviewSlide {
   link: string
 }
 
-interface HighlightCard {
-  id: string
-  title: { zh: string; en: string }
-  meta: { zh: string; en: string }
-  image: { zh: string; en: string }
-  link: { zh: string; en: string }
-}
-
 const { lang } = useData()
 const isZh = computed(() => lang.value.startsWith('zh'))
 const prefix = computed(() => (isZh.value ? '/zh' : '/en'))
@@ -55,7 +47,7 @@ const tracks = computed(() => [
     desc: isZh.value ? '拿到新机载电脑，4 步完成装机与调参。' : 'Fresh onboard PC to 3D navigation in 4 steps.',
     links: [
       { label: isZh.value ? '快速了解 ONS2（能做什么与选型）' : 'ONS2 Quick Overview (Capabilities)', href: to('/tutorials/ons2-overview'), primary: true },
-      { label: isZh.value ? '快速安装和使用' : 'Quick Install & Start', href: to('/tutorials/ons2-quick-start') },
+      { label: isZh.value ? '安装导航程序' : 'Install Navigation Program', href: to('/tutorials/ons2-quick-start') },
       { label: isZh.value ? '安装教程详细版' : 'Detailed Installation Guide', href: to('/tutorials/ons2-deploy-guide') },
       { label: isZh.value ? '安装包下载链接' : 'Installer & Image Downloads', href: to('/downloads/odin-installer') },
       {
@@ -90,61 +82,6 @@ const tracks = computed(() => [
   }
 ])
 
-const highlights: HighlightCard[] = [
-  {
-    id: 'h-installer',
-    title: { zh: '安装包下载链接', en: 'Installer & Image Downloads' },
-    meta: { zh: 'ONS2 专栏 · 图形化安装向导', en: 'ONS2 · Graphical Wizard' },
-    image: {
-      zh: '/images/ons2/installer-connect.webp',
-      en: '/images/ons2/installer-connect.webp'
-    },
-    link: {
-      zh: '/downloads/odin-installer',
-      en: '/downloads/odin-installer'
-    }
-  },
-  {
-    id: 'h-tuner',
-    title: { zh: 'ONS2 可视化机器人调参', en: 'ONS2 Visual Robot Tuner' },
-    meta: { zh: 'ONS2 专栏 · Odin1 位姿与安全包络', en: 'ONS2 · Mount Pose & Envelope' },
-    image: {
-      zh: '/images/ons2/robot-tuner-zh.webp',
-      en: '/images/ons2/robot-tuner-en.webp'
-    },
-    link: {
-      zh: '/tutorials/ons2-deploy-guide#第-3-步可视化调参',
-      en: '/tutorials/ons2-deploy-guide#step-3-visual-tuning'
-    }
-  },
-  {
-    id: 'h-lingbot',
-    title: { zh: 'Lingbot-nav 空间记忆与评测', en: 'LingBot-Navi Spatial Memory' },
-    meta: { zh: '评测报告 · 跨楼层与真机基准', en: 'Report · Multi-Floor & Real Robot' },
-    image: {
-      zh: '/images/lingbot-navi/fig04-r2-real-robot.webp',
-      en: '/images/lingbot-navi/fig04-r2-real-robot.webp'
-    },
-    link: {
-      zh: '/reports/lingbot-navi',
-      en: '/reports/lingbot-navi'
-    }
-  },
-  {
-    id: 'h-lightnav',
-    title: { zh: 'LightNav-0 Go2 真机评测', en: 'LightNav-0 Go2 Benchmark' },
-    meta: { zh: '评测报告 · 语义导航与行人跟随', en: 'Report · Semantic VLN & Following' },
-    image: {
-      zh: '/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp',
-      en: '/videos/lightnav-0/vln_white_trashcan_110845_34s-poster.webp'
-    },
-    link: {
-      zh: '/reports/lightnav-0',
-      en: '/reports/lightnav-0'
-    }
-  }
-]
-
 const currentPreview = computed(() => previews[activePreview.value] ?? previews[0])
 </script>
 
@@ -163,7 +100,7 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
         </p>
         <div class="nw-hero__actions">
           <a class="nw-btn nw-btn--primary" :href="to('/tutorials/ons2-quick-start')">
-            {{ isZh ? '快速安装导航' : 'Quick Install Guide' }}
+            {{ isZh ? '安装导航程序' : 'Install Navigation Program' }}
           </a>
           <a class="nw-btn nw-btn--secondary" :href="to('/downloads/odin-installer')">
             {{ isZh ? '安装包下载链接' : 'Download Links' }}
@@ -227,34 +164,6 @@ const currentPreview = computed(() => previews[activePreview.value] ?? previews[
             </li>
           </ul>
         </article>
-      </div>
-    </section>
-
-    <!-- 3. VISUAL HIGHLIGHTS (IMAGES) -->
-    <section class="nw-section nw-section--last">
-      <div class="nw-sec-head">
-        <h2 class="nw-sec-title">{{ isZh ? '界面与实测一览' : 'Visual highlights' }}</h2>
-      </div>
-
-      <div class="nw-highlights">
-        <a
-          v-for="item in highlights"
-          :key="item.id"
-          class="nw-hl-card"
-          :href="to(isZh ? item.link.zh : item.link.en)"
-        >
-          <div class="nw-hl-card__thumb">
-            <img
-              :src="withBase(isZh ? item.image.zh : item.image.en)"
-              :alt="isZh ? item.title.zh : item.title.en"
-              loading="lazy"
-            />
-          </div>
-          <div class="nw-hl-card__info">
-            <div class="nw-hl-card__title">{{ isZh ? item.title.zh : item.title.en }}</div>
-            <div class="nw-hl-card__meta">{{ isZh ? item.meta.zh : item.meta.en }}</div>
-          </div>
-        </a>
       </div>
     </section>
   </div>

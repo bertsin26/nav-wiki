@@ -5,16 +5,6 @@ description: Windows、macOS 与 Linux 五端单文件图形安装向导下载�
 
 # 安装包下载链接
 
-> 在操作电脑（Windows、macOS 与 Linux）上运行，通过局域网 SSH 一键将 **ONS2 v0.3.0** 部署至各类 Linux 机载电脑（`arm64` 或 `amd64`）。
-
-<Figure
-  src="/images/ons2/installer-topology-zh.svg?v=4"
-  alt="ONS2 一键安装向导在线与离线部署拓扑"
-  caption="操作电脑通过局域网 SSH 部署机载电脑；在线模式由目标机拉取镜像，离线模式由主机直接流式推送镜像包。"
-  :n="1"
-  :priority="true"
-/>
-
 ## 下载安装向导
 
 <InstallerDownloads />
@@ -36,21 +26,9 @@ description: Windows、macOS 与 Linux 五端单文件图形安装向导下载�
   src="/images/ons2/installer-offline-source.webp"
   alt="安装来源与底盘配置中的离线安装包选项"
   caption="选择离线安装包后，可直接拖入或选择已下载的导航栈镜像。"
-  :n="2"
+  :n="1"
 />
 
 1. 在 **「安装来源与底盘配置」** 中切换到 **「离线安装包（机载电脑免外网）」**；
-2. 拖入或选择已下载的 `.tar.zst` 文件（也可以直接填写本机离线包完整路径，免拷贝、传输更快）；
+2. 拖入或选择已下载的 `.tar.zst` 文件；
 3. 点击开始安装，向导会通过局域网 SSH 将镜像流式推送至机载电脑并完成部署。
-
-## 运行方法
-
-- **Windows**：下载 `.exe` 后直接双击，浏览器自动打开安装向导（如遇 SmartScreen 点「更多信息 → 仍要运行」）。
-- **macOS 与 Linux**：终端赋权并运行：
-
-```bash
-chmod +x ./odin-installer-*
-./odin-installer-*
-```
-
-> 完整的 1:15 实操视频、安装后调参与上传地图步骤见 [安装教程详细版](/zh/tutorials/ons2-deploy-guide)。
